@@ -1,0 +1,10 @@
+{
+  "name": "soncikis",
+  "private": true,
+  "type": "module",
+  "description": "SON ÇIKIŞ — online odalar için sinyal fonksiyonu (api/room.js)",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@vercel/functions": "^3.10.0"
+  }
+}

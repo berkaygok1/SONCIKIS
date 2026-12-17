@@ -12,6 +12,21 @@ Harici kütüphane, görsel ya da ses dosyası yoktur: tüm grafik prosedürel C
 | 3 | Buz Deposu | Kaygan buz zemin + iki çapraz lazer | ×1.5 | Dökümhane'den $180+ ile kaç |
 | 4 | Kara Çekirdek | Çeken kara delikler + hızlı lazer, dar portal | ×1.8 | Buz Deposu'ndan $220+ ile kaç |
 
+## Online odalar
+Menüden **ONLİNE** → **ODA KUR** ile 4 harfli bir kod al ve arkadaşlarına gönder; onlar aynı ekrandan kodu girip **KATIL**'a basar. En fazla 6 oyuncu; boş yerleri botlar doldurur.
+
+- Oyunu odayı kuran oyuncunun cihazı yönetir (oda sahibi otoriter). Katılımcılar girdilerini gönderir, saniyede 20 anlık görüntü alıp ara değerleyerek çizer.
+- Oyun trafiği oyuncular arasında doğrudan (WebRTC) akar. Sunucu yalnızca tanıştırma (sinyalleşme) yapar: `api/room.js`, Vercel Runtime Cache'te oda kodunu ve bağlantı tekliflerini birkaç dakika saklar. Ek veritabanı gerekmez.
+- Bazı katı mobil operatör ağlarında doğrudan bağlantı kurulamayabilir (TURN sunucusu yok); bu durumda oyun bunu açıkça bildirir.
+- GitHub Pages'ten açılan kopya da online oynayabilir: sinyal isteklerini `https://soncikis.vercel.app/api/room` adresine gönderir (CORS açık).
+
+## Grafik
+- Işık haritası: sahne karanlık, neon şeritler, kristaller, portal, lazerler, lav ve oyuncular gerçek ışık kaynağı gibi aydınlatır
+- Parlak zeminlerde (özellikle Buz Deposu) yansımalar, yerel oyuncuyu izleyen ve vuruşlarda tepki veren kamera
+- Hacimli gölgelendirilmiş karakterler, diz/dirsek hareketli koşu döngüsü, nefes alma, dash'te uzama, vuruşta parlama
+- Kristal kırıntıları, duman, ışık parlamaları
+- Otomatik kalite: cihaz yetişemezse önce yansımalar, sonra ışıklandırma kapanır
+
 ## Oynama
 - **Mobil:** Telefonu yatay tut (dikey tutulursa sahne kendini 90° döndürür). Sol yarıda dinamik joystick, sağ altta DASH butonu veya sağ yarıda hızlı kaydırma.
 - **Masaüstü:** WASD / Yön tuşları, Space / Shift = Dash, Enter = Oyna, M = Ses aç/kapa.
@@ -38,4 +53,6 @@ Alternatif: *Source: Deploy from a branch* seçip bu dalı ve `/ (root)` klasör
 - `Renderer` → yalnızca okur ve çizer: kare dünya düzlemini 2:1 izometrik elmas olarak, arena temasıyla çizer (statik katmanlar önbellekli)
 - `AudioFX` → Web Audio API ile prosedürel sesler
 - `UI` / `Game` → menü, bölümler, mağaza, sonuç ekranı ve durum makinesi; ilerleme `localStorage`'da
+- `NetHost` / `NetClient` → WebRTC veri kanalları; `RemoteInput` uzak oyuncunun girdisini motora verir
+- `api/room.js` → Vercel Function: oda kodu ve WebRTC sinyalleşmesi (Runtime Cache)
 - `manifest.webmanifest` + `sw.js` → yüklenebilir, çevrimdışı çalışan PWA
