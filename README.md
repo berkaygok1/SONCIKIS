@@ -13,6 +13,11 @@ Harici kütüphane, görsel ya da ses dosyası yoktur: tüm grafik prosedürel C
 | 4 | Kara Çekirdek | Çeken kara delikler + hızlı lazer, dar portal | ×1.8 | Buz Deposu'ndan $220+ ile kaç |
 | 5 | Langırt Salonu | Değeni fırlatan tamponlar + iki çift ışınlanma pedi | ×2 | Kara Çekirdek'ten $250+ ile kaç |
 | 6 | Pres Fabrikası | İleri geri kayan pres blokları + inen hidrolik damgalar | ×2.2 | Langırt Salonu'ndan $280+ ile kaç |
+| 7 | Kum Fırtınası | Yavaşlatan bataklık kumu + arenada gezen iki kum hortumu | ×2.4 | Pres Fabrikası'ndan $300+ ile kaç |
+| 8 | Elektrik Santrali | Sırayla elektriklenen dört şerit | ×2.6 | Kum Fırtınası'ndan $320+ ile kaç |
+
+## Açılış ve logo
+Oyun açılırken amblem canlanır: 45 çentikli altın sayaç halkası çizilir, portal açılır, koşucu dash atarak portalın önüne gelir ve altın kristaller belirir. Ardından logo gelir; **dokununca** (ses de açılır) menüye geçilir. Uygulama ikonları aynı amblemden üretilir.
 
 ## Oyun modları
 Menüdeki **MOD** düğmesinden seçilir; online odada odayı kuranın modu oynanır.
@@ -23,6 +28,7 @@ Menüdeki **MOD** düğmesinden seçilir; online odada odayı kuranın modu oyna
 | Kaos | 45 sn | Klasik + güç kutuları: **Kalkan** (bir darbeyi emer), **Mıknatıs** (ganimeti çeker), **Turbo** (hız ×1.35, DASH iki kat hızlı dolar), **Şok** (çevredekileri savurur, %20 saçtırır). |
 | Blitz | 30 sn | Kristaller iki kat hızlı doğar, DASH 1 sn'de dolar, portal son 10 sn. Güç kutuları açık. |
 | Altın Taç | 60 sn | Portal ve yanma yok. Tacı taşıyan her saniye $12 × çarpan kazanır; taşıyana çarpan tacı düşürür. Süre sonunda herkes elindekini kasaya koyar, taçlıya bonus. |
+| Düello 1v1 | 45 sn | Sen ve tek rakip (tek başına: en sert botlardan biri; online: odaya ilk katılan). Portaldan daha çok ganimet kaçıran kazanır, kazanana +%50. Güç kutuları açık. |
 | Takım 3v3 | 45 sn | MAVİ ve KIRMIZI takım; takım arkadaşına çarpılmaz. Portaldan kaçırılan toplam ganimeti yüksek olan takım kazanır, kazanan takımdaki kaçanlara +%50. |
 
 ## Online odalar
