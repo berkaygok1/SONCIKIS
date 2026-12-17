@@ -7,7 +7,7 @@
      ya da oyunun başka bir yoldaki kopyasına dokunulmaz.
    - Kurulum önce ayrı bir hazırlık önbelleğine yazar; yalnızca başarılı olursa asıl önbelleğe aktarır,
      böylece başarısız bir güncelleme çalışan sürümün dosyalarını asla silmez. */
-const VERSION = 'v10';
+const VERSION = 'v11';
 const SCOPE = new URL(self.registration.scope).pathname;          // ör. /SONCIKIS/
 const PREFIX = 'soncikis:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;

@@ -11,13 +11,31 @@ Harici kütüphane, görsel ya da ses dosyası yoktur: tüm grafik prosedürel C
 | 2 | Dökümhane | Sırayla patlayan lav ızgaraları + yürüyen bantlar | ×1.25 | Neon Kasa'dan $150+ ile kaç |
 | 3 | Buz Deposu | Kaygan buz zemin + iki çapraz lazer | ×1.5 | Dökümhane'den $180+ ile kaç |
 | 4 | Kara Çekirdek | Çeken kara delikler + hızlı lazer, dar portal | ×1.8 | Buz Deposu'ndan $220+ ile kaç |
+| 5 | Langırt Salonu | Değeni fırlatan tamponlar + iki çift ışınlanma pedi | ×2 | Kara Çekirdek'ten $250+ ile kaç |
+| 6 | Pres Fabrikası | İleri geri kayan pres blokları + inen hidrolik damgalar | ×2.2 | Langırt Salonu'ndan $280+ ile kaç |
+
+## Oyun modları
+Menüdeki **MOD** düğmesinden seçilir; online odada odayı kuranın modu oynanır.
+
+| Mod | Süre | Kural |
+|-----|------|-------|
+| Klasik | 45 sn | Topla, çarp, son 15 sn'de açılan portaldan kaç; dışarıda kalanın parası yanar. |
+| Kaos | 45 sn | Klasik + güç kutuları: **Kalkan** (bir darbeyi emer), **Mıknatıs** (ganimeti çeker), **Turbo** (hız ×1.35, DASH iki kat hızlı dolar), **Şok** (çevredekileri savurur, %20 saçtırır). |
+| Blitz | 30 sn | Kristaller iki kat hızlı doğar, DASH 1 sn'de dolar, portal son 10 sn. Güç kutuları açık. |
+| Altın Taç | 60 sn | Portal ve yanma yok. Tacı taşıyan her saniye $12 × çarpan kazanır; taşıyana çarpan tacı düşürür. Süre sonunda herkes elindekini kasaya koyar, taçlıya bonus. |
+| Takım 3v3 | 45 sn | MAVİ ve KIRMIZI takım; takım arkadaşına çarpılmaz. Portaldan kaçırılan toplam ganimeti yüksek olan takım kazanır, kazanan takımdaki kaçanlara +%50. |
 
 ## Online odalar
 Menüden **ONLİNE** → **ODA KUR** ile 4 harfli bir kod al ve arkadaşlarına gönder; onlar aynı ekrandan kodu girip **KATIL**'a basar. En fazla 6 oyuncu; boş yerleri botlar doldurur.
 
 - Oyunu odayı kuran oyuncunun cihazı yönetir (oda sahibi otoriter). Katılımcılar girdilerini gönderir, saniyede 20 anlık görüntü alıp ara değerleyerek çizer.
 - Oyun trafiği oyuncular arasında doğrudan (WebRTC) akar. Sunucu yalnızca tanıştırma (sinyalleşme) yapar: `api/room.js`, Vercel Runtime Cache'te oda kodunu ve bağlantı tekliflerini birkaç dakika saklar. Ek veritabanı gerekmez.
-- Bazı katı mobil operatör ağlarında doğrudan bağlantı kurulamayabilir (TURN sunucusu yok); bu durumda oyun bunu açıkça bildirir.
+- Katılan oyuncu her aşamayı görür (istek gönderildi → oda sahibi kabul etti → bağlanıyor). Oda sahibi oyunu arka plana alırsa (ör. kodu WhatsApp'tan paylaşırken) katılım bekler; oyun bunu iki tarafa da yazar. Oda sahibi oyuna dönünce bağlantı kendiliğinden kurulur.
+- Mobil veri (operatör) ağları doğrudan bağlantıyı sık engeller. Bunun için bir **TURN** (aktarma) sunucusu tanımlanabilir: Vercel projesinin *Settings → Environment Variables* bölümüne
+  - Cloudflare Realtime TURN için `CF_TURN_KEY_ID` ve `CF_TURN_API_TOKEN` (Cloudflare panelinde *Realtime → TURN Server* altında ücretsiz anahtar oluşturulur), **ya da**
+  - herhangi bir TURN sunucusu için `TURN_URLS` (virgülle ayrılmış `turn:`/`turns:` adresleri), `TURN_USERNAME`, `TURN_CREDENTIAL`
+
+  eklenip yeniden yayınlanır. `api/room.js` geçici kimlik bilgilerini oyunculara dağıtır; tanımlı değilse yalnızca STUN ile denenir.
 - GitHub Pages'ten açılan kopya da online oynayabilir: sinyal isteklerini `https://soncikis.vercel.app/api/room` adresine gönderir (CORS açık).
 
 ## Grafik
