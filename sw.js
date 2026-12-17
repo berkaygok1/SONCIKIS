@@ -4,10 +4,15 @@
    - Diğer istekler önbelleğe alınmaz (önbellek sınırsız büyümez).
    Yalnızca başarılı (res.ok) yanıtlar saklanır; yalnızca bu oyunun eski önbellekleri silinir. */
 const PREFIX = 'soncikis-';
-const CACHE = PREFIX + 'v5';
+const CACHE = PREFIX + 'v6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const CORE = './index.html';
 const ASSET_PATHS = new Set(ASSETS.map(a => new URL(a, self.registration.scope).pathname));
+
+/** Yalnızca bu oyunun önbelleğinde arar (aynı alan adındaki diğer uygulamaların önbelleklerinde değil). */
+function lookup(key) { return caches.open(CACHE).then(c => c.match(key)).catch(() => undefined); }
+/** Dosya anahtarı sorgu dizesi olmadan saklanır: aynı dosyanın varyantları tek kayıt olur. */
+function assetKey(url) { return url.origin + url.pathname; }
 
 /** Önbelleğe yazar; hata yanıtlarını ve yazma hatalarını yutar (oyunu asla bozmaz). */
 function store(key, res) {
@@ -41,13 +46,14 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).then(res => {
       e.waitUntil(store(CORE, res.clone()));
       return res;
-    }).catch(() => caches.match(CORE).then(hit => hit || Response.error())));
+    }).catch(() => lookup(CORE).then(hit => hit || Response.error())));
     return;
   }
   if (!ASSET_PATHS.has(url.pathname)) return; // bilinmeyen dosyalar doğrudan ağdan
   // stale-while-revalidate: önbellek anında yanıt verir, ağ kopyası sonraki açılış için saklanır
-  const network = fetch(req).then(res => { e.waitUntil(store(req, res.clone())); return res; });
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => {
+  const key = assetKey(url);
+  const network = fetch(req).then(res => { e.waitUntil(store(key, res.clone())); return res; });
+  e.respondWith(lookup(key).then(hit => {
     if (hit) { e.waitUntil(network.catch(() => {})); return hit; }
     return network;
   }));
