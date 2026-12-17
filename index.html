@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="screen-orientation" content="landscape">
 <title>SON ÇIKIŞ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="claude:search" content="SON ÇIKIŞ, yatay oynanan 45 saniyelik izometrik arcade extraction oyunu. Neon fütüristik kasa odasında altın kristaller toplanır, rakiplere dash ile omuz atılarak ganimetleri saçılır ve son 15 saniyede daralan çıkış portalına kaçılır. Beş farklı kişilikte botla oynanır; joystick, dash butonu ve klavye desteği, kostüm ve iz mağazası vardır. A landscape isometric neon heist battle arena game with loot, dashing and an escape portal.">
 <style>
 :root{--u:6px;--cyan:#2ef2ff;--mag:#c64bff;--gold:#ffc93c;--red:#ff3b5c;--green:#3dff8f}
@@ -70,6 +73,16 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   background:rgba(10,18,36,.9);border:2px solid rgba(46,242,255,.55);box-shadow:0 0 calc(var(--u)*5) rgba(46,242,255,.18),inset 0 0 calc(var(--u)*4) rgba(46,242,255,.12);transition:transform .08s}
 .btn-secondary:active{transform:scale(.97)}
 .hint{font-size:calc(var(--u)*2.3);color:#7f90b5;text-align:center;line-height:1.5}
+#menu .col{gap:calc(var(--u)*2)}
+#menu .rule{padding:calc(var(--u)*.9) calc(var(--u)*2.6)}
+#menu .rule span{font-size:calc(var(--u)*2.45)}
+#menu .rule b{font-size:calc(var(--u)*3.2)}
+#menu .rule svg{flex-basis:calc(var(--u)*7);width:calc(var(--u)*7);height:calc(var(--u)*7)}
+#menu .btns{gap:calc(var(--u)*1.8)}
+#menu .btn-primary{height:calc(var(--u)*11.5)}
+#menu .btn-secondary{height:calc(var(--u)*8.6);font-size:calc(var(--u)*3.4)}
+#menu .arena-pill{padding:calc(var(--u)*1.1) calc(var(--u)*3)}
+#menu .hint{font-size:calc(var(--u)*2.1);line-height:1.4}
 .hint b{color:#b7c6e6}
 
 /* ---------- MAĞAZA ---------- */
@@ -134,6 +147,38 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .res-bank svg{width:calc(var(--u)*6.5);height:calc(var(--u)*6.5)}
 .res-bank b{font-size:calc(var(--u)*5.4);color:var(--gold);font-weight:900}
 
+.corner-r{display:flex;gap:calc(var(--u)*1.6);align-items:center}
+.install{height:calc(var(--u)*9.5);padding:0 calc(var(--u)*3);border-radius:calc(var(--u)*2.6);font-size:calc(var(--u)*3);font-weight:900;letter-spacing:.06em;
+  color:#062014;background:linear-gradient(180deg,#9dffc6,#3dff8f);box-shadow:0 0 calc(var(--u)*4) rgba(61,255,143,.35)}
+.arena-pill{width:100%;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*3);
+  border-radius:calc(var(--u)*2.6);background:rgba(10,16,32,.9);border:1px solid var(--ac,#2ef2ff);font-size:calc(var(--u)*3);font-weight:900;color:#e8f4ff;letter-spacing:.06em}
+.arena-pill small{color:var(--ac,#2ef2ff);font-size:calc(var(--u)*2.5)}
+.row2{display:flex;gap:calc(var(--u)*2.4);width:100%}
+.row2>button{flex:1;min-width:0}
+.btn-secondary.gold{color:var(--gold);border-color:rgba(255,201,60,.65);box-shadow:0 0 calc(var(--u)*5) rgba(255,180,40,.2),inset 0 0 calc(var(--u)*4) rgba(255,180,40,.1)}
+#levels{background:linear-gradient(180deg,rgba(5,8,18,.95),rgba(7,11,24,.94));grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--u)*3);align-items:stretch}
+#levels .shop-head{grid-column:1/-1}
+.lv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*2.4);min-height:0}
+.lv{position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*.8);padding:calc(var(--u)*1.6);border-radius:calc(var(--u)*3);text-align:left;min-height:0;
+  background:rgba(14,21,40,.95);border:1.5px solid rgba(255,255,255,.08);transition:transform .08s}
+.lv:active{transform:scale(.97)}
+.lv.sel{border-color:var(--ac);box-shadow:0 0 calc(var(--u)*4) var(--acg)}
+.lv canvas{width:100%;flex:1;min-height:0;display:block;object-fit:contain;border-radius:calc(var(--u)*2)}
+.lv .no{font-size:calc(var(--u)*2.3);font-weight:900;letter-spacing:.2em;color:var(--ac)}
+.lv .nm{font-size:calc(var(--u)*3.8);font-weight:900;color:#fff;line-height:1}
+.lv .tg{font-size:calc(var(--u)*2.3);font-weight:900;color:#ffb11f;letter-spacing:.06em}
+.lv .ds{font-size:calc(var(--u)*2.3);color:#a9b8d8;line-height:1.3;min-height:3.9em}
+.lv .ft{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*2.4);font-weight:900}
+.lv .ft .m{color:var(--gold)}.lv .ft .b{color:#7f90b5}
+.lv .go{margin-top:calc(var(--u)*.4);padding:calc(var(--u)*1) 0;border-radius:calc(var(--u)*1.8);text-align:center;font-size:calc(var(--u)*2.9);font-weight:900;
+  color:#062014;background:var(--ac)}
+.lv.locked canvas{filter:grayscale(1) brightness(.45)}
+.lv.locked .go{background:rgba(255,255,255,.07);color:#8fa3c7;font-size:calc(var(--u)*2.3);line-height:1.25;padding:calc(var(--u)*.8) calc(var(--u)*1)}
+.lv .lock{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);font-size:calc(var(--u)*8)}
+.lv-hint{text-align:center;font-size:calc(var(--u)*2.5);color:#7f90b5}
+.res-arena{font-size:calc(var(--u)*2.6);font-weight:900;letter-spacing:.24em;color:var(--ac,#2ef2ff)}
+.res-unlock{padding:calc(var(--u)*1.2) calc(var(--u)*4);border-radius:999px;font-size:calc(var(--u)*3);font-weight:900;color:#062014;
+  background:linear-gradient(180deg,#fff0a6,#ffc93c);box-shadow:0 0 calc(var(--u)*5) rgba(255,180,40,.5);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 #skipBtn{position:absolute;z-index:4;left:50%;bottom:calc(var(--u)*4);transform:translateX(-50%);padding:calc(var(--u)*2.2) calc(var(--u)*6);border-radius:999px;
   font-size:calc(var(--u)*3.6);font-weight:900;letter-spacing:.08em;color:#062014;background:linear-gradient(180deg,#9dffc6,#3dff8f);
   box-shadow:0 0 calc(var(--u)*6) rgba(61,255,143,.5),0 calc(var(--u)*.9) 0 #14713c;animation:pulse 1.2s infinite}
@@ -151,9 +196,12 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       <svg viewBox="0 0 40 40"><path d="M14 9h12l-3 5h-6z" fill="#b8741a" stroke="#4a2600" stroke-width="1.6"/><path d="M12 15c-6 5-8 12-6 17 2 4 7 5 14 5s12-1 14-5c2-5 0-12-6-17z" fill="#f0b23a" stroke="#4a2600" stroke-width="1.8"/><rect x="13" y="13" width="14" height="3.4" rx="1.5" fill="#7a3f06"/><text x="20" y="31" text-anchor="middle" font-size="13" font-weight="900" fill="#5a2c00" font-family="Arial">$</text></svg>
       <span>KASA</span><b id="menuBank">$0</b>
     </div>
-    <button id="menuSound" class="icon-btn corner-r" aria-label="Ses">
+    <div class="corner-r">
+    <button id="installBtn" class="install hidden">⬇ YÜKLE</button>
+    <button id="menuSound" class="icon-btn" aria-label="Ses">
       <svg viewBox="0 0 24 24" fill="none" stroke="#2ef2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="rgba(46,242,255,.25)"/><g class="wave"><path d="M16 9.5a4 4 0 0 1 0 5"/><path d="M18.5 7a7.5 7.5 0 0 1 0 10"/></g><g class="xmark" stroke="#ff3b5c"><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></g></svg>
     </button>
+    </div>
     <div class="col">
       <div class="logo">
         <div class="logo-top">SON</div>
@@ -178,11 +226,26 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
         </div>
       </div>
       <div class="btns">
+        <button id="arenaPill" class="arena-pill"><span id="arenaPillTxt">BÖLÜM 1 · NEON KASA</span><small>DEĞİŞTİR ›</small></button>
         <button id="playBtn" class="btn-primary">OYNA</button>
-        <button id="shopBtn" class="btn-secondary">KOSTÜM / İZ</button>
+        <div class="row2">
+          <button id="levelsBtn" class="btn-secondary gold">BÖLÜMLER</button>
+          <button id="shopBtn" class="btn-secondary">KOSTÜM / İZ</button>
+        </div>
       </div>
       <div class="hint"><b>Mobil:</b> Telefonu yatay tut • Sol joystick • DASH butonu veya hızlı kaydır<br><b>PC:</b> WASD / Yön tuşları • Space / Shift = Dash • M = Ses<br><span id="menuStats"></span></div>
     </div>
+  </div>
+
+  <!-- ===== BÖLÜMLER ===== -->
+  <div id="levels" class="screen hidden">
+    <div class="shop-head">
+      <button id="levelsBack" class="icon-btn back" aria-label="Geri">‹</button>
+      <h2>BÖLÜMLER</h2>
+      <div class="chip"><b id="levelsBank">$0</b></div>
+    </div>
+    <div id="lvGrid" class="lv-grid"></div>
+    <div class="lv-hint">Her bölümü açmak için bir öncekinden belirtilen ganimetle <b>kaç</b>. Üst bölümlerde ganimet çarpanı daha yüksek!</div>
   </div>
 
   <!-- ===== MAĞAZA ===== -->
@@ -206,7 +269,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   <!-- ===== TUR SONU ===== -->
   <div id="results" class="screen hidden">
     <div class="col">
+      <div id="resArena" class="res-arena"></div>
       <div id="resTitle" class="res-title win">KAÇTIN!</div>
+      <div id="resUnlock" class="res-unlock hidden"></div>
       <div id="resSub" class="res-sub"></div>
       <div id="resGainBox" class="res-gain"><span>NET GANİMET</span><b id="resGain">+$0</b></div>
       <div class="res-bank">
@@ -215,7 +280,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       </div>
       <div class="btns">
         <button id="againBtn" class="btn-primary">TEKRAR OYNA</button>
-        <button id="menuBtn" class="btn-secondary">MENÜ</button>
+        <div class="row2">
+          <button id="nextBtn" class="btn-secondary gold hidden">SONRAKİ ›</button>
+          <button id="menuBtn" class="btn-secondary">MENÜ</button>
+        </div>
       </div>
     </div>
     <div class="col">
@@ -358,9 +426,58 @@ const BOT_DEFS = [
     look: { body: '#cfd8ea', body2: '#7d8aa6', accent: '#ff3b5c', hair: '#1b1f2e', pants: '#2a3040', skin: '#d9a882', shoe: '#ff3b5c', pack: '#353c50' } },
 ];
 
+/* ---------- ARENALAR (bölümler) ----------
+   Her arena: yerleşim, tehlikeler, fizik, ganimet çarpanı, kilit koşulu ve görsel tema. */
+const THEMES = {
+  vault: { deco: 'vault', bg: ['#16203d', '#0a0f20', '#04060d'], rim: '#0e1426', floor: ['#2d3854', '#151b2c'], seam: 'rgba(46,242,255,0.06)',
+    wallL: ['#232c47', '#10162a'], wallR: ['#2e3a5c', '#151c31'], cap: '#3c4a6e', end: '#1a2236', rail: ['#283250', '#0e1324', '#1c2438', '#0b0f1c'], railCap: '#3a4768',
+    neonA: '#2ef2ff', neonB: '#c64bff', pillar: ['#33405f', '#1a2236', '#252f4a', '#111727', '#5a6a92', '#3e4b6d'], pillarNeon: '#2ef2ff', pillarEdge: '#c64bff',
+    motes: ['#2ef2ff', '#c64bff', '#ffd23f'], moteDir: -1, panel: [6, 10, 26] },
+  foundry: { deco: 'foundry', bg: ['#3a160a', '#1a0a06', '#080302'], rim: '#170c08', floor: ['#3e2e27', '#1a110d'], seam: 'rgba(255,120,40,0.08)',
+    wallL: ['#3a2620', '#150c09'], wallR: ['#4a3026', '#1c100c'], cap: '#5e4134', end: '#24150f', rail: ['#3e2a20', '#150b07', '#2e1f17', '#110805'], railCap: '#5a3e30',
+    neonA: '#ff8a1f', neonB: '#ff3b2f', pillar: ['#4a352c', '#24170f', '#3a281f', '#1a0f0a', '#76584a', '#553e32'], pillarNeon: '#ffb11f', pillarEdge: '#ff3b2f',
+    motes: ['#ff8a1f', '#ffd23f', '#ff3b2f'], moteDir: -1, panel: [26, 12, 6] },
+  ice: { deco: 'ice', bg: ['#123652', '#0a1d2e', '#040b12'], rim: '#0c2230', floor: ['#4f90ab', '#1c4256'], seam: 'rgba(255,255,255,0.09)',
+    wallL: ['#2c5a72', '#12303f'], wallR: ['#3a6f8a', '#173a4c'], cap: '#8cc2d8', end: '#1c4256', rail: ['#3a6f8a', '#12303f', '#2c5a72', '#0d2533'], railCap: '#8cc2d8',
+    neonA: '#bff6ff', neonB: '#5ad1ff', pillar: ['#a6dcf0', '#4f93ad', '#7cc0da', '#3a7d97', '#eefbff', '#c2eaf7'], pillarNeon: '#ffffff', pillarEdge: '#5ad1ff',
+    motes: ['#ffffff', '#dff8ff', '#9fe6ff'], moteDir: 1, panel: [8, 22, 34] },
+  core: { deco: 'core', bg: ['#2a0f45', '#130824', '#05020b'], rim: '#120a1e', floor: ['#30204a', '#120a1f'], seam: 'rgba(176,75,255,0.09)',
+    wallL: ['#2a1a40', '#0f0819'], wallR: ['#36224f', '#140b22'], cap: '#4c356c', end: '#1a1028', rail: ['#36224f', '#0f0819', '#2a1a40', '#0b0613'], railCap: '#4c356c',
+    neonA: '#b04bff', neonB: '#ffd23f', pillar: ['#3e2c5c', '#1a1128', '#2e2048', '#120b1c', '#66508e', '#4a3970'], pillarNeon: '#ffd23f', pillarEdge: '#b04bff',
+    motes: ['#b04bff', '#ffd23f', '#ff7cf5'], moteDir: -1, panel: [16, 8, 28] },
+};
+const DEFAULT_PORTAL_SPOTS = [{ x: 112, y: 112 }, { x: 748, y: 112 }, { x: 112, y: 748 }, { x: 748, y: 748 }, { x: 430, y: 100 }];
+const CORNER_PORTAL_SPOTS = [{ x: 112, y: 112 }, { x: 748, y: 112 }, { x: 112, y: 748 }, { x: 748, y: 748 }];
+const DEFAULT_SPAWNS = [{ x: 730, y: 730 }, { x: 430, y: 85 }, { x: 85, y: 430 }, { x: 775, y: 430 }, { x: 430, y: 775 }, { x: 130, y: 130 }];
+const ARENAS = [
+  { id: 'vault', no: 1, name: 'NEON KASA', tag: 'DÖNEN LAZER', mult: 1, theme: THEMES.vault,
+    desc: 'Merkezde dönen lazer bariyeri. Ortadaki büyük kristaller değerli ama riskli.',
+    pillars: [{ x: 175, y: 175, w: 60, h: 60 }, { x: 625, y: 175, w: 60, h: 60 }, { x: 175, y: 625, w: 60, h: 60 }, { x: 625, y: 625, w: 60, h: 60 }],
+    lasers: [{ x: 430, y: 430, len: 250, speed: 1.75, idle: 4.2, warn: 1.15, active: 1.5, start: 5 }] },
+  { id: 'foundry', no: 2, name: 'DÖKÜMHANE', tag: 'LAV + YÜRÜYEN BANT', mult: 1.25, theme: THEMES.foundry, unlock: { from: 'vault', loot: 150 },
+    desc: 'Lav ızgaraları sırayla patlar, yürüyen bantlar seni ve paraları sürükler.',
+    pillars: [{ x: 120, y: 400, w: 56, h: 60 }, { x: 684, y: 400, w: 56, h: 60 }],
+    portalSpots: CORNER_PORTAL_SPOTS,
+    vents: [{ x: 430, y: 430, r: 58, start: 3, cycle: 4 }].concat([0, 1, 2, 3, 4, 5].map(i => ({
+      x: 430 + Math.cos(i * Math.PI / 3) * 175, y: 430 + Math.sin(i * Math.PI / 3) * 175, r: 44, start: i % 2 ? 6.6 : 4.2, cycle: 5.2 }))),
+    conveyors: [{ x: 240, y: 118, w: 380, h: 66, dx: 1, dy: 0, speed: 130 }, { x: 240, y: 676, w: 380, h: 66, dx: -1, dy: 0, speed: 130 }] },
+  { id: 'ice', no: 3, name: 'BUZ DEPOSU', tag: 'BUZ + ÇİFT LAZER', mult: 1.5, theme: THEMES.ice, ice: true, unlock: { from: 'foundry', loot: 180 },
+    desc: 'Kaygan buz zeminde durmak zor! İki çapraz lazer sırayla süpürür.',
+    pillars: [{ x: 560, y: 190, w: 60, h: 60 }, { x: 240, y: 610, w: 60, h: 60 }],
+    lasers: [{ x: 290, y: 290, len: 175, speed: 2.1, idle: 3.2, warn: 1.0, active: 1.4, start: 4 },
+      { x: 570, y: 570, len: 175, speed: 2.1, idle: 3.2, warn: 1.0, active: 1.4, start: 6.3 }] },
+  { id: 'core', no: 4, name: 'KARA ÇEKİRDEK', tag: 'KARA DELİK', mult: 1.8, theme: THEMES.core, portalR: 62, unlock: { from: 'ice', loot: 220 },
+    desc: 'İki kara delik her şeyi içine çeker; çekirdeğe değen savrulur. Portal daha dar.',
+    pillars: [{ x: 402, y: 122, w: 56, h: 56 }, { x: 122, y: 402, w: 56, h: 56 }, { x: 682, y: 402, w: 56, h: 56 }, { x: 402, y: 682, w: 56, h: 56 }],
+    portalSpots: CORNER_PORTAL_SPOTS,
+    lasers: [{ x: 430, y: 430, len: 205, speed: 2.3, idle: 3.6, warn: 1.0, active: 1.5, start: 4.5 }],
+    wells: [{ x: 250, y: 610, r: 165, core: 30, start: 3 }, { x: 610, y: 250, r: 165, core: 30, start: 5.5 }] },
+];
+const arenaById = id => ARENAS.find(a => a.id === id) || ARENAS[0];
+
 const Store = {
   KEY: 'sonCikis_save_v1', data: null,
-  defaults() { return { bank: 0, best: 0, games: 0, escapes: 0, skin: 'neon', trail: 'cyan', ownedSkins: ['neon'], ownedTrails: ['cyan'], muted: false }; },
+  defaults() { return { bank: 0, best: 0, games: 0, escapes: 0, skin: 'neon', trail: 'cyan', ownedSkins: ['neon'], ownedTrails: ['cyan'], muted: false, arena: 'vault', unlocked: ['vault'], bestA: {} }; },
   load() {
     let d = null;
     try { const raw = localStorage.getItem(this.KEY); d = raw ? JSON.parse(raw) : null; } catch (_) { d = null; }
@@ -369,6 +486,10 @@ const Store = {
     if (!Array.isArray(this.data.ownedTrails)) this.data.ownedTrails = ['cyan'];
     if (!SKINS.some(s => s.id === this.data.skin)) this.data.skin = 'neon';
     if (!TRAILS.some(t => t.id === this.data.trail)) this.data.trail = 'cyan';
+    if (!Array.isArray(this.data.unlocked)) this.data.unlocked = ['vault'];
+    if (!this.data.unlocked.includes('vault')) this.data.unlocked.unshift('vault');
+    if (!this.data.bestA || typeof this.data.bestA !== 'object') this.data.bestA = {};
+    if (!this.data.unlocked.includes(this.data.arena)) this.data.arena = 'vault';
   },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (_) { /* gizli mod vb. */ } },
 };
@@ -491,18 +612,31 @@ function steer(p, tx, ty, e, brave, shy) {
     }
     if (od < rad + 4) { sx -= ox / od * 1.2; sy -= oy / od * 1.2; }
   }
-  // Lazer tehlikesi
-  const L = e.laser, dcx = p.x - e.cx, dcy = p.y - e.cy, dc = Math.hypot(dcx, dcy) || 1;
-  const danger = L.phase !== 'idle' || L.t < 0.55;
-  if (danger) {
+  // Lazerler
+  for (const L of e.lasers) {
+    if (L.phase === 'idle' && L.t >= 0.55) continue;
+    const dcx = p.x - L.cx, dcy = p.y - L.cy, dc = Math.hypot(dcx, dcy) || 1;
     if (!brave) {
-      const R = e.laserLen + p.r + 22, nx = dcx / dc, ny = dcy / dc;
+      const R = L.len + p.r + 22, nx = dcx / dc, ny = dcy / dc;
       if (dc < R) { const w = (1 - dc / R) * 3 + 0.7; sx += nx * w; sy += ny * w; }
       else if (dc < R + 34) { const inward = -(sx * nx + sy * ny); if (inward > 0) { sx += nx * inward * 1.05; sy += ny * inward * 1.05; } }
     } else if (L.phase !== 'idle') {
-      const s = e.laserSeg(), r = distToSeg(p.x, p.y, s.ax, s.ay, s.bx, s.by);
+      const s = e.laserSeg(L), r = distToSeg(p.x, p.y, s.ax, s.ay, s.bx, s.by);
       if (r.d < 72) { const u = unit(p.x - r.cx, p.y - r.cy), w = (1 - r.d / 72) * 2.6; sx += u.x * w; sy += u.y * w; }
     }
+  }
+  // Lav ızgaraları
+  for (const v of e.vents) {
+    if (v.phase === 'idle' && v.t > 0.6) continue;
+    const dx2 = p.x - v.x, dy2 = p.y - v.y, d2 = Math.hypot(dx2, dy2) || 1, R = v.r + p.r + 18, nx = dx2 / d2, ny = dy2 / d2;
+    if (d2 < R) { const w = (1 - d2 / R) * 3.2 + 0.6; sx += nx * w; sy += ny * w; }
+    else if (d2 < R + 26) { const inward = -(sx * nx + sy * ny); if (inward > 0) { sx += nx * inward * 1.05; sy += ny * inward * 1.05; } }
+  }
+  // Kara delikler
+  for (const w of e.wells) {
+    const dx2 = p.x - w.x, dy2 = p.y - w.y, d2 = Math.hypot(dx2, dy2) || 1;
+    const R = w.phase === 'pull' ? w.r * 0.85 : w.core + p.r + 40;
+    if (d2 < R) { const k = (1 - d2 / R) * (w.phase === 'pull' ? 2.6 : 2) + 0.4; sx += dx2 / d2 * k; sy += dy2 / d2 * k; }
   }
   // Hafif kişisel alan: botlar tek bir yığın halinde toplanmasın
   for (const o of e.players) {
@@ -580,13 +714,19 @@ class BotBrain extends InputSource {
   }
   bestCrystal(p, e, others, opts) {
     let best = null, bs = 0;
-    const L = e.laser, danger = !this.brave && (L.phase !== 'idle' || L.t < 0.8), P = e.portal;
+    const P = e.portal;
+    const danger = c => {
+      for (const L of e.lasers) if (!this.brave && (L.phase !== 'idle' || L.t < 0.8) && Math.hypot(c.x - L.cx, c.y - L.cy) < L.len + 30) return true;
+      for (const v of e.vents) if ((v.phase !== 'idle' || v.t < 0.8) && Math.hypot(c.x - v.x, c.y - v.y) < v.r + 22) return true;
+      for (const w of e.wells) if (Math.hypot(c.x - w.x, c.y - w.y) < (w.phase === 'pull' ? w.r * 0.7 : w.core + 40)) return true;
+      return false;
+    };
     for (const c of e.crystals) {
       const d = Math.hypot(c.x - p.x, c.y - p.y), dc = Math.hypot(c.x - e.cx, c.y - e.cy);
-      if (opts.edgeOnly && dc < e.laserLen + 30) continue;
+      if (opts.edgeOnly && dc < e.safeR) continue;
       let s = (opts.bigBias ? Math.pow(c.value, 1.35) : c.value) / (d + 70);
       if (opts.medium && c.big) s *= 0.55;
-      if (danger && dc < e.laserLen + 30) s *= 0.04;
+      if (danger(c)) s *= 0.04;
       if (opts.crowd) for (const o of others) if (Math.hypot(o.x - c.x, o.y - c.y) < 110) s *= 0.35;
       for (const o of others) if (Math.hypot(o.x - c.x, o.y - c.y) < d * 0.5) { s *= 0.6; break; }
       if (opts.portalBias && P.open) s /= 1 + Math.hypot(c.x - P.x, c.y - P.y) / 260;
@@ -697,10 +837,10 @@ class BotBrain extends InputSource {
     if (coin) { this.setT(e, coin.x, coin.y); return; }
     const c = this.bestCrystal(p, e, others, { bigBias: true });
     if (c) this.setT(e, c.x, c.y); else this.wander(p, e, false);
-    const L = e.laser;
-    if (L.phase === 'active' && ready) {
-      const s = e.laserSeg(), r = distToSeg(p.x, p.y, s.ax, s.ay, s.bx, s.by);
-      if (r.d < 75) this.dashReq = unit(p.x - r.cx, p.y - r.cy);
+    for (const L of e.lasers) {
+      if (L.phase !== 'active' || !ready) continue;
+      const s = e.laserSeg(L), r = distToSeg(p.x, p.y, s.ax, s.ay, s.bx, s.by);
+      if (r.d < 75) { this.dashReq = unit(p.x - r.cx, p.y - r.cy); break; }
     }
     if (!this.dashReq) for (const o of others) if (o.carried >= 80 && ready && canHit(o, 115) && Math.random() < 0.35) { this.dashReq = aimAt(o); break; }
   }
@@ -729,25 +869,33 @@ class GameEngine {
   constructor() {
     this.A = Object.assign({}, CFG.ARENA);
     this.cx = this.A.x + this.A.w / 2; this.cy = this.A.y + this.A.h / 2;
-    this.laserLen = CFG.LASER.len;
-    this.pillars = [
-      { x: 175, y: 175, w: 60, h: 60 }, { x: 625, y: 175, w: 60, h: 60 },
-      { x: 175, y: 625, w: 60, h: 60 }, { x: 625, y: 625, w: 60, h: 60 },
-    ];
-    this.portalSpots = [{ x: 112, y: 112 }, { x: 748, y: 112 }, { x: 112, y: 748 }, { x: 748, y: 748 }, { x: 430, y: 100 }];
-    this.spawnSpots = [{ x: 730, y: 730 }, { x: 430, y: 85 }, { x: 85, y: 430 }, { x: 775, y: 430 }, { x: 430, y: 775 }, { x: 130, y: 130 }];
+    this.safeR = 270;
     this.players = []; this.crystals = []; this.coins = []; this.events = []; this.state = 'idle';
-    this.laser = { phase: 'idle', t: 5, angle: 0, dir: 1 };
-    this.portal = { open: false, x: 0, y: 0, r: CFG.PORTAL_R_MAX, openT: 0 };
+    this.lasers = []; this.vents = []; this.wells = []; this.conveyors = [];
     this.time = CFG.ROUND_TIME; this.hitStop = 0;
+    this.loadArena(ARENAS[0]);
+    this.portal = { open: false, x: 0, y: 0, r: this.portalRMax, openT: 0 };
+  }
+  loadArena(def) {
+    this.arena = def;
+    this.pillars = def.pillars.map(r => Object.assign({}, r));
+    this.portalSpots = def.portalSpots || DEFAULT_PORTAL_SPOTS;
+    this.spawnSpots = def.spawnSpots || DEFAULT_SPAWNS;
+    this.portalRMax = def.portalR || CFG.PORTAL_R_MAX;
+    this.ice = !!def.ice; this.mult = def.mult || 1;
+    this.conveyors = (def.conveyors || []).map(c => Object.assign({}, c));
   }
   emit(ev) { this.events.push(ev); }
-  setup(players, seed) {
+  setup(players, seed, def) {
+    if (def) this.loadArena(def);
     this.rng = new RNG(seed);
     this.players = players; this.crystals = []; this.coins = []; this.events = []; this.uid = 1;
     this.time = CFG.ROUND_TIME; this.elapsed = 0; this.state = 'ready'; this.hitStop = 0;
-    this.laser = { phase: 'idle', t: 5.0, angle: 0, dir: 1 };
-    this.portal = { open: false, x: 0, y: 0, r: CFG.PORTAL_R_MAX, openT: 0 };
+    const d = this.arena;
+    this.lasers = (d.lasers || []).map(l => ({ cx: l.x, cy: l.y, len: l.len, speed: l.speed, idle: l.idle, warn: l.warn, active: l.active, phase: 'idle', t: l.start, angle: 0, dir: 1 }));
+    this.vents = (d.vents || []).map(v => ({ x: v.x, y: v.y, r: v.r, cycle: v.cycle, phase: 'idle', t: v.start }));
+    this.wells = (d.wells || []).map(w => ({ x: w.x, y: w.y, r: w.r, core: w.core, phase: 'idle', t: w.start, pull: 2.6, rest: 2.6 }));
+    this.portal = { open: false, x: 0, y: 0, r: this.portalRMax, openT: 0 };
     this.spawnT = { small: 0.85, big: 3.2 }; this.lastSec = Math.ceil(this.time);
     const spots = this.spawnSpots.slice(), first = spots.shift();
     for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(this.rng.next() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
@@ -765,9 +913,9 @@ class GameEngine {
     return this.pillars.some(r => x > r.x - pad && x < r.x + r.w + pad && y > r.y - pad && y < r.y + r.h + pad);
   }
   clearPath(ax, ay, bx, by, pad) { return !this.pillars.some(r => segHitsRect(ax, ay, bx, by, r, pad)); }
-  laserSeg() {
-    const L = this.laser, ux = Math.cos(L.angle), uy = Math.sin(L.angle), l = this.laserLen;
-    return { ax: this.cx - ux * l, ay: this.cy - uy * l, bx: this.cx + ux * l, by: this.cy + uy * l };
+  laserSeg(L) {
+    const ux = Math.cos(L.angle), uy = Math.sin(L.angle), l = L.len;
+    return { ax: L.cx - ux * l, ay: L.cy - uy * l, bx: L.cx + ux * l, by: L.cy + uy * l };
   }
   spawnCrystal(big) {
     const A = this.A, R = this.rng;
@@ -780,10 +928,11 @@ class GameEngine {
       }
       if (this.blocked(x, y, 24)) continue;
       if (this.crystals.some(c => Math.hypot(c.x - x, c.y - y) < 46)) continue;
+      if (this.wells.some(w => Math.hypot(w.x - x, w.y - y) < w.core + 30)) continue;
       if (this.portal.open && Math.hypot(x - this.portal.x, y - this.portal.y) < this.portal.r + 24) continue;
       if (this.players.some(p => !p.escaped && Math.hypot(p.x - x, p.y - y) < 44)) continue;
-      const value = big ? 50 + 10 * R.int(0, 5) : 10 + R.int(0, 10);
-      this.crystals.push({ id: this.uid++, x, y, big, value, r: big ? 18 : 11, phase: R.next() * TAU });
+      const base = big ? 50 + 10 * R.int(0, 5) : 10 + R.int(0, 10);
+      this.crystals.push({ id: this.uid++, x, y, big, value: Math.round(base * this.mult), r: big ? 18 : 11, phase: R.next() * TAU });
       return true;
     }
     return false;
@@ -793,14 +942,15 @@ class GameEngine {
     this.time -= dt; this.elapsed += dt;
     const sec = Math.ceil(this.time);
     if (sec !== this.lastSec) { this.lastSec = sec; this.emit({ type: 'second', t: sec }); }
-    this.updatePortal(dt); this.updateLaser(dt);
+    this.updatePortal(dt); this.updateHazards(dt);
     // Önce tüm aksiyonları topla (deterministik / ağ dostu), sonra uygula
     const acts = this.players.map(p => (p.escaped || !p.input) ? null : p.input.getAction(p, this, dt));
     this.players.forEach((p, i) => { if (p.escaped) p.escapeT += dt; else this.applyAction(p, acts[i] || { moveX: 0, moveY: 0, dash: false }, dt); });
+    this.applyFields(dt);
     this.collidePlayers();
     this.updateCoins(dt);
     this.pickups();
-    this.checkLaserHits();
+    this.checkHazardHits();
     this.checkPortal();
     this.spawnTick(dt);
     if (this.time <= 0 || this.players.every(p => p.escaped)) this.finish();
@@ -811,7 +961,7 @@ class GameEngine {
     if (ml > 1) { mx /= ml; my /= ml; }
     if (ml > 0.2) { p.lastDX = mx / ml; p.lastDY = my / ml; }
     let bounce = 0;
-    if (p.stun > 0) { const f = Math.exp(-4.5 * dt); p.vx *= f; p.vy *= f; bounce = 0.5; }
+    if (p.stun > 0) { const f = Math.exp((this.ice ? -1.6 : -4.5) * dt); p.vx *= f; p.vy *= f; bounce = 0.5; }
     else {
       if (a.dash && p.dashCD <= 0 && p.dashT <= 0) {
         let dx = a.aimX != null ? a.aimX : mx, dy = a.aimY != null ? a.aimY : my;
@@ -825,17 +975,37 @@ class GameEngine {
         p.dashT -= dt;
         const sp = CFG.DASH_SPEED * (1 - 0.2 * Math.min(1, p.carried / CFG.SLOW_CAP));
         p.vx = p.dashX * sp; p.vy = p.dashY * sp;
-        if (p.dashT <= 0) { p.vx *= 0.45; p.vy *= 0.45; }
+        if (p.dashT <= 0) { const keep = this.ice ? 0.8 : 0.45; p.vx *= keep; p.vy *= keep; }
       } else {
-        const sp = p.speed(), k = Math.min(1, CFG.ACCEL * dt);
+        const sp = p.speed(), k = Math.min(1, CFG.ACCEL * (this.ice ? 0.2 : 1) * dt);
         p.vx += (mx * sp - p.vx) * k; p.vy += (my * sp - p.vy) * k;
       }
     }
     p.x += p.vx * dt; p.y += p.vy * dt;
-    this.collideWorld(p, p.r, bounce);
+    this.collideWorld(p, p.r, this.ice ? Math.max(bounce, 0.35) : bounce);
     const spd = Math.hypot(p.vx, p.vy);
     if (Math.abs(p.vx) > 15 && p.stun <= 0) p.facing = p.vx > 0 ? 1 : -1;
     p.anim += spd * dt * 0.055; p.moving = Math.min(1, spd / 150);
+  }
+  /** Yürüyen bantlar ve kara delik çekimi: oyunculara ve paralara yer değiştirme uygular. */
+  applyFields(dt) {
+    if (!this.conveyors.length && !this.wells.length) return;
+    for (const p of this.players) if (!p.escaped) this.fieldMove(p, dt, p.r, 0);
+    for (let i = this.coins.length - 1; i >= 0; i--) {
+      const c = this.coins[i]; this.fieldMove(c, dt, 8, 0.5);
+      if (this.wells.some(w => Math.hypot(c.x - w.x, c.y - w.y) < w.core)) this.coins.splice(i, 1);
+    }
+  }
+  fieldMove(o, dt, r, bounce) {
+    for (const cv of this.conveyors) {
+      if (o.x > cv.x && o.x < cv.x + cv.w && o.y > cv.y && o.y < cv.y + cv.h && !(o.z > 4)) { o.x += cv.dx * cv.speed * dt; o.y += cv.dy * cv.speed * dt; }
+    }
+    for (const w of this.wells) {
+      if (w.phase !== 'pull') continue;
+      const dx = w.x - o.x, dy = w.y - o.y, d = Math.hypot(dx, dy);
+      if (d < w.r && d > 1) { const sp = 175 * (1 - d / w.r) + 45; o.x += dx / d * sp * dt; o.y += dy / d * sp * dt; }
+    }
+    this.collideWorld(o, r, bounce);
   }
   collideWorld(o, r, bounce) {
     const A = this.A;
@@ -904,7 +1074,7 @@ class GameEngine {
       if (c.life <= 0) { this.coins.splice(i, 1); continue; }
       c.vz -= 1100 * dt; c.z += c.vz * dt;
       if (c.z <= 0) { c.z = 0; if (c.vz < 0) { c.vz = -c.vz * 0.42; if (c.vz < 60) c.vz = 0; } }
-      const fr = c.z > 0 ? Math.exp(-0.8 * dt) : Math.exp(-4 * dt);
+      const fr = c.z > 0 ? Math.exp(-0.8 * dt) : Math.exp((this.ice ? -1.2 : -4) * dt);
       c.vx *= fr; c.vy *= fr; c.x += c.vx * dt; c.y += c.vy * dt;
       this.collideWorld(c, 8, 0.5);
       c.spin += dt * (5 + Math.hypot(c.vx, c.vy) * 0.03);
@@ -930,31 +1100,62 @@ class GameEngine {
       }
     }
   }
-  updateLaser(dt) {
-    const L = this.laser, C = CFG.LASER;
-    L.t -= dt;
-    if (L.phase === 'idle') {
-      if (L.t <= 0) { L.phase = 'warn'; L.t = C.warn; L.angle = this.rng.range(0, Math.PI); L.dir = this.rng.next() < 0.5 ? -1 : 1; this.emit({ type: 'laserWarn' }); }
-    } else if (L.phase === 'warn') {
-      if (L.t <= 0) { L.phase = 'active'; L.t = C.active; this.emit({ type: 'laserOn' }); }
-    } else {
-      L.angle += C.speed * L.dir * dt;
-      if (L.t <= 0) { L.phase = 'idle'; L.t = C.idle + this.rng.range(0, 1.5); }
+  updateHazards(dt) {
+    const R = this.rng;
+    this.lasers.forEach((L, i) => {
+      L.t -= dt;
+      if (L.phase === 'idle') {
+        if (L.t <= 0) { L.phase = 'warn'; L.t = L.warn; L.angle = R.range(0, Math.PI); L.dir = R.next() < 0.5 ? -1 : 1; this.emit({ type: 'laserWarn', li: i, x: L.cx, y: L.cy }); }
+      } else if (L.phase === 'warn') {
+        if (L.t <= 0) { L.phase = 'active'; L.t = L.active; this.emit({ type: 'laserOn', li: i, x: L.cx, y: L.cy }); }
+      } else {
+        L.angle += L.speed * L.dir * dt;
+        if (L.t <= 0) { L.phase = 'idle'; L.t = L.idle + R.range(0, 1.5); }
+      }
+    });
+    for (const v of this.vents) {
+      v.t -= dt;
+      if (v.t > 0) continue;
+      if (v.phase === 'idle') { v.phase = 'warn'; v.t = 0.9; this.emit({ type: 'ventWarn', x: v.x, y: v.y }); }
+      else if (v.phase === 'warn') { v.phase = 'active'; v.t = 1.0; this.emit({ type: 'ventOn', x: v.x, y: v.y }); }
+      else { v.phase = 'idle'; v.t = v.cycle - 1.9; }
+    }
+    for (const w of this.wells) {
+      w.t -= dt;
+      if (w.t > 0) continue;
+      if (w.phase === 'idle') { w.phase = 'pull'; w.t = w.pull; this.emit({ type: 'wellOn', x: w.x, y: w.y }); }
+      else { w.phase = 'idle'; w.t = w.rest; }
     }
   }
-  checkLaserHits() {
-    if (this.laser.phase !== 'active') return;
-    const s = this.laserSeg(), C = CFG.LASER;
+  hazardHit(p, nx, ny, kind, knock, ratio, stun) {
+    p.vx = nx * knock; p.vy = ny * knock; p.stun = stun; p.invuln = 1.0; p.dashT = 0;
+    const amt = p.carried > 0 ? Math.max(Math.min(5, p.carried), Math.floor(p.carried * ratio)) : 0;
+    p.carried -= amt; this.spill(p.x, p.y, amt, nx, ny, p.id);
+    this.emit({ type: 'laserHit', kind, pid: p.id, x: p.x, y: p.y, amount: amt });
+  }
+  checkHazardHits() {
     for (const p of this.players) {
       if (p.escaped || p.invuln > 0) continue;
-      const r = distToSeg(p.x, p.y, s.ax, s.ay, s.bx, s.by);
-      if (r.d < p.r + C.width) {
-        let n = unit(p.x - r.cx, p.y - r.cy);
-        if (r.d < 0.01) n = unit(-(s.by - s.ay), s.bx - s.ax);
-        p.vx = n.x * 430; p.vy = n.y * 430; p.stun = 0.35; p.invuln = 1.0; p.dashT = 0;
-        const amt = p.carried > 0 ? Math.max(Math.min(5, p.carried), Math.floor(p.carried * C.spill)) : 0;
-        p.carried -= amt; this.spill(p.x, p.y, amt, n.x, n.y, p.id);
-        this.emit({ type: 'laserHit', pid: p.id, x: p.x, y: p.y, amount: amt });
+      let done = false;
+      for (const L of this.lasers) {
+        if (L.phase !== 'active') continue;
+        const s = this.laserSeg(L), r = distToSeg(p.x, p.y, s.ax, s.ay, s.bx, s.by);
+        if (r.d < p.r + CFG.LASER.width) {
+          let n = unit(p.x - r.cx, p.y - r.cy);
+          if (r.d < 0.01) n = unit(-(s.by - s.ay), s.bx - s.ax);
+          this.hazardHit(p, n.x, n.y, 'laser', 430, CFG.LASER.spill, 0.35); done = true; break;
+        }
+      }
+      if (done) continue;
+      for (const v of this.vents) {
+        if (v.phase !== 'active') continue;
+        const d = Math.hypot(p.x - v.x, p.y - v.y);
+        if (d < v.r + p.r * 0.4) { const n = unit(p.x - v.x, p.y - v.y); this.hazardHit(p, n.x, n.y, 'fire', 460, 0.18, 0.4); done = true; break; }
+      }
+      if (done) continue;
+      for (const w of this.wells) {
+        const d = Math.hypot(p.x - w.x, p.y - w.y);
+        if (d < w.core + p.r * 0.6) { const n = unit(p.x - w.x, p.y - w.y); this.hazardHit(p, n.x, n.y, 'well', 600, 0.25, 0.55); break; }
       }
     }
   }
@@ -963,10 +1164,10 @@ class GameEngine {
     if (!P.open && this.time <= CFG.PORTAL_TIME) {
       const s = this.rng.pick(this.portalSpots);
       P.open = true; P.x = s.x; P.y = s.y; P.openT = 0;
-      this.crystals = this.crystals.filter(c => Math.hypot(c.x - P.x, c.y - P.y) > CFG.PORTAL_R_MAX + 10);
+      this.crystals = this.crystals.filter(c => Math.hypot(c.x - P.x, c.y - P.y) > this.portalRMax + 10);
       this.emit({ type: 'portalOpen', x: P.x, y: P.y });
     }
-    if (P.open) { P.openT += dt; P.r = CFG.PORTAL_R_MIN + (CFG.PORTAL_R_MAX - CFG.PORTAL_R_MIN) * clamp(this.time / CFG.PORTAL_TIME, 0, 1); }
+    if (P.open) { P.openT += dt; P.r = CFG.PORTAL_R_MIN + (this.portalRMax - CFG.PORTAL_R_MIN) * clamp(this.time / CFG.PORTAL_TIME, 0, 1); }
   }
   checkPortal() {
     const P = this.portal; if (!P.open || P.openT < 0.25) return;
@@ -1222,33 +1423,37 @@ class Renderer {
   }
   neonW(g, a, b, col, w, alpha) { const p = isoP(a[0], a[1]), q = isoP(b[0], b[1]); this.neon(g, p.x, p.y - (a[2] || 0), q.x, q.y - (b[2] || 0), col, w, alpha); }
   buildStatic() {
-    const L = this.layout, W = L.W, H = L.H, k = this.s * this.dpr, S = CFG.ARENA.w, e = this.game.engine;
+    const L = this.layout, W = L.W, H = L.H, k = this.s * this.dpr, S = CFG.ARENA.w, e = this.game.engine, A = e.arena, th = A.theme;
+    this.builtFor = A.id;
     const mk = (cv) => { cv.width = Math.max(1, Math.round(W * k)); cv.height = Math.max(1, Math.round(H * k)); const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return g; };
     const g = mk(this.static || (this.static = document.createElement('canvas')));
-    const R = mulberry32(1337);
-    // --- arka plan: derin kasa boşluğu + makine panelleri
+    const R = mulberry32(1337 + A.no * 101);
+    // toz / kar / kıvılcım renkleri temaya göre
+    for (const m of this.motes) { m.c = th.motes[Math.floor(Math.random() * th.motes.length)]; m.vy = th.moteDir > 0 ? 10 + Math.random() * 22 : -4 - Math.random() * 12; }
+    // --- arka plan
     let gr = g.createRadialGradient(W / 2, 330, 60, W / 2, 330, W * 0.75);
-    gr.addColorStop(0, '#16203d'); gr.addColorStop(0.6, '#0a0f20'); gr.addColorStop(1, '#04060d');
+    gr.addColorStop(0, th.bg[0]); gr.addColorStop(0.6, th.bg[1]); gr.addColorStop(1, th.bg[2]);
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const pc = th.panel;
     for (let y = -10; y < H; y += 64) for (let x = (y / 64 % 2) * 48 - 48; x < W; x += 96) {
-      const sh = 9 + R() * 8 | 0; g.fillStyle = `rgba(${sh + 6},${sh + 10},${sh + 26},0.55)`; g.fillRect(x + 3, y + 3, 90, 58);
+      const sh = 6 + R() * 8 | 0; g.fillStyle = `rgba(${pc[0] + sh},${pc[1] + sh},${pc[2] + sh},0.55)`; g.fillRect(x + 3, y + 3, 90, 58);
       g.strokeStyle = 'rgba(255,255,255,0.03)'; g.lineWidth = 1; g.strokeRect(x + 3.5, y + 3.5, 89, 57);
       if (R() < 0.25) { g.fillStyle = 'rgba(0,0,0,0.35)'; for (let i = 0; i < 5; i++) g.fillRect(x + 14, y + 14 + i * 8, 64, 3); }
-      if (R() < 0.1) { const c = R() < 0.5 ? '#2ef2ff' : '#c64bff'; g.fillStyle = hexA(c, 0.5); g.fillRect(x + 72, y + 10, 10, 4); g.globalAlpha = 0.4; g.drawImage(glowSprite(c), x + 57, y - 4, 40, 32); g.globalAlpha = 1; }
+      if (R() < 0.1) { const c = R() < 0.5 ? th.neonA : th.neonB; g.fillStyle = hexA(c, 0.5); g.fillRect(x + 72, y + 10, 10, 4); g.globalAlpha = 0.4; g.drawImage(glowSprite(c), x + 57, y - 4, 40, 32); g.globalAlpha = 1; }
     }
     g.lineCap = 'round';
-    for (const [y, c] of [[30, '#1c2546'], [48, '#2a1c46'], [H - 26, '#1c2546']]) {
+    for (const [y, c] of [[30, shade(th.wallR[0], -0.2)], [48, shade(th.wallL[0], -0.1)], [H - 26, shade(th.wallR[0], -0.2)]]) {
       g.strokeStyle = c; g.lineWidth = 12; g.beginPath(); g.moveTo(-10, y); g.lineTo(W + 10, y); g.stroke();
       g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-10, y - 3); g.lineTo(W + 10, y - 3); g.stroke();
     }
     // --- dış platform ve zemin (izometrik dönüşüm altında)
     g.save(); this.isoT(g);
     g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(-90, -90, S + 180, S + 180);
-    g.fillStyle = '#0e1426'; g.fillRect(-60, -60, S + 120, S + 120);
+    g.fillStyle = th.rim; g.fillRect(-60, -60, S + 120, S + 120);
     g.strokeStyle = 'rgba(255,255,255,0.035)'; g.lineWidth = 2;
     for (let i = -60; i <= S + 60; i += 30) { g.beginPath(); g.moveTo(i, -60); g.lineTo(i, 0); g.moveTo(-60, i); g.lineTo(0, i); g.moveTo(i, S); g.lineTo(i, S + 60); g.moveTo(S, i); g.lineTo(S + 60, i); g.stroke(); }
     gr = g.createRadialGradient(S / 2, S / 2, 40, S / 2, S / 2, S * 0.78);
-    gr.addColorStop(0, '#2d3854'); gr.addColorStop(1, '#151b2c');
+    gr.addColorStop(0, th.floor[0]); gr.addColorStop(1, th.floor[1]);
     g.fillStyle = gr; g.fillRect(0, 0, S, S);
     const T = 86;
     for (let x = 0; x < S; x += T) for (let y = 0; y < S; y += T) {
@@ -1256,36 +1461,79 @@ class Renderer {
       g.fillStyle = v < 0.5 ? `rgba(255,255,255,${v * 0.045})` : `rgba(0,0,0,${(v - 0.5) * 0.24})`; g.fillRect(x, y, T, T);
       g.fillStyle = 'rgba(255,255,255,0.055)'; g.fillRect(x, y, T, 2); g.fillRect(x, y, 2, T);
       g.fillStyle = 'rgba(0,0,0,0.42)'; g.fillRect(x, y + T - 2.5, T, 2.5); g.fillRect(x + T - 2.5, y, 2.5, T);
-      g.fillStyle = 'rgba(255,255,255,0.09)';
-      for (const [rx, ry] of [[7, 7], [T - 7, 7], [7, T - 7], [T - 7, T - 7]]) { g.beginPath(); g.arc(x + rx, y + ry, 2, 0, TAU); g.fill(); }
-      if (R() < 0.12) { g.fillStyle = 'rgba(0,0,0,0.32)'; for (let i = 16; i < T - 12; i += 8) g.fillRect(x + 14, y + i, T - 28, 3); }
-      else if (R() < 0.08) { g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 2; g.strokeRect(x + 14, y + 14, T - 28, T - 28); }
+      if (th.deco !== 'ice') {
+        g.fillStyle = 'rgba(255,255,255,0.09)';
+        for (const [rx, ry] of [[7, 7], [T - 7, 7], [7, T - 7], [T - 7, T - 7]]) { g.beginPath(); g.arc(x + rx, y + ry, 2, 0, TAU); g.fill(); }
+      }
+      const r2 = R();
+      if (th.deco === 'vault') {
+        if (r2 < 0.12) { g.fillStyle = 'rgba(0,0,0,0.32)'; for (let i = 16; i < T - 12; i += 8) g.fillRect(x + 14, y + i, T - 28, 3); }
+        else if (r2 < 0.2) { g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 2; g.strokeRect(x + 14, y + 14, T - 28, T - 28); }
+      } else if (th.deco === 'foundry') {
+        if (r2 < 0.22) { // erimiş metal çatlakları
+          g.strokeStyle = 'rgba(255,120,30,0.55)'; g.lineWidth = 2; g.beginPath(); let px = x + 10 + R() * 20, py = y + 10 + R() * 20; g.moveTo(px, py);
+          for (let i = 0; i < 4; i++) { px += 8 + R() * 14; py += (R() - 0.3) * 18; g.lineTo(Math.min(px, x + T - 6), clamp(py, y + 6, y + T - 6)); }
+          g.stroke(); g.strokeStyle = 'rgba(255,200,80,0.35)'; g.lineWidth = 0.8; g.stroke();
+        } else if (r2 < 0.32) { g.fillStyle = 'rgba(0,0,0,0.3)'; for (let i = 16; i < T - 12; i += 8) g.fillRect(x + 14, y + i, T - 28, 3); }
+      } else if (th.deco === 'ice') {
+        g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.4;
+        for (let i = 0; i < 2; i++) { const ox = x + R() * T, oy = y + R() * T, l = 14 + R() * 30; g.beginPath(); g.moveTo(ox, oy); g.lineTo(Math.min(x + T, ox + l), Math.min(y + T, oy + l * 0.4)); g.stroke(); }
+        if (r2 < 0.25) { g.fillStyle = 'rgba(255,255,255,0.06)'; g.beginPath(); g.ellipse(x + T / 2, y + T / 2, T * 0.32, T * 0.18, 0.6, 0, TAU); g.fill(); }
+      } else if (th.deco === 'core') {
+        if (r2 < 0.18) {
+          g.strokeStyle = 'rgba(176,75,255,0.22)'; g.lineWidth = 1.6; g.beginPath(); g.arc(x + T / 2, y + T / 2, 22, 0, TAU); g.stroke();
+          for (let i = 0; i < 6; i++) { const a = i * TAU / 6; g.beginPath(); g.moveTo(x + T / 2 + Math.cos(a) * 14, y + T / 2 + Math.sin(a) * 14); g.lineTo(x + T / 2 + Math.cos(a) * 22, y + T / 2 + Math.sin(a) * 22); g.stroke(); }
+        }
+      }
     }
-    g.strokeStyle = 'rgba(46,242,255,0.06)'; g.lineWidth = 3;
+    g.strokeStyle = th.seam; g.lineWidth = 3;
     for (let i = T * 2; i < S; i += T * 2) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); }
-    // merkez tehlike bölgesi
-    const cx = S / 2, cy = S / 2, lr = CFG.LASER.len;
-    g.fillStyle = 'rgba(255,40,70,0.04)'; g.beginPath(); g.arc(cx, cy, lr + 14, 0, TAU); g.fill();
-    g.save(); g.setLineDash([22, 16]); g.strokeStyle = 'rgba(255,60,80,0.28)'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, lr + 14, 0, TAU); g.stroke(); g.restore();
-    for (let i = 0; i < 12; i++) {
-      const a = i * TAU / 12, x = cx + Math.cos(a) * (lr + 34), y = cy + Math.sin(a) * (lr + 34);
-      g.save(); g.translate(x, y); g.rotate(a + Math.PI / 2);
-      g.fillStyle = 'rgba(255,200,60,0.32)'; g.beginPath(); g.moveTo(-11, 5); g.lineTo(0, -6); g.lineTo(11, 5); g.lineTo(6, 5); g.lineTo(0, -1); g.lineTo(-6, 5); g.closePath(); g.fill();
-      g.restore();
+    // lazer tabanları
+    for (const Lz of (A.lasers || [])) {
+      const cx = Lz.x, cy = Lz.y, lr = Lz.len;
+      g.fillStyle = 'rgba(255,40,70,0.045)'; g.beginPath(); g.arc(cx, cy, lr + 14, 0, TAU); g.fill();
+      g.save(); g.setLineDash([22, 16]); g.strokeStyle = 'rgba(255,60,80,0.3)'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, lr + 14, 0, TAU); g.stroke(); g.restore();
+      const n = Math.max(8, Math.round(lr / 22));
+      for (let i = 0; i < n; i++) {
+        const a = i * TAU / n + TAU / (n * 2), x = cx + Math.cos(a) * (lr + 34), y = cy + Math.sin(a) * (lr + 34);
+        g.save(); g.translate(x, y); g.rotate(a + Math.PI / 2);
+        g.fillStyle = 'rgba(255,200,60,0.32)'; g.beginPath(); g.moveTo(-11, 5); g.lineTo(0, -6); g.lineTo(11, 5); g.lineTo(6, 5); g.lineTo(0, -1); g.lineTo(-6, 5); g.closePath(); g.fill();
+        g.restore();
+      }
+      this.hazardRing(g, cx, cy, 48, 64);
     }
-    g.save(); g.beginPath(); g.arc(cx, cy, 64, 0, TAU); g.arc(cx, cy, 48, 0, TAU, true); g.clip();
-    g.fillStyle = '#17171a'; g.fillRect(cx - 70, cy - 70, 140, 140);
-    g.strokeStyle = '#d9a400'; g.lineWidth = 8;
-    for (let i = -140; i < 140; i += 18) { g.beginPath(); g.moveTo(cx + i, cy - 80); g.lineTo(cx + i + 80, cy + 80); g.stroke(); }
-    g.restore();
-    g.fillStyle = '#1a2133'; g.beginPath(); g.arc(cx, cy, 48, 0, TAU); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, 40, 0, TAU); g.stroke();
+    // lav ızgaraları
+    for (const v of (A.vents || [])) {
+      this.hazardRing(g, v.x, v.y, v.r, v.r + 12);
+      g.fillStyle = '#120807'; g.beginPath(); g.arc(v.x, v.y, v.r, 0, TAU); g.fill();
+      g.save(); g.beginPath(); g.arc(v.x, v.y, v.r - 4, 0, TAU); g.clip();
+      g.fillStyle = 'rgba(255,90,20,0.35)'; g.fillRect(v.x - v.r, v.y - v.r, v.r * 2, v.r * 2);
+      g.fillStyle = '#2a1a14'; for (let i = -v.r; i < v.r; i += 11) g.fillRect(v.x + i, v.y - v.r, 5, v.r * 2);
+      g.restore();
+      g.strokeStyle = '#5a3a2c'; g.lineWidth = 3; g.beginPath(); g.arc(v.x, v.y, v.r, 0, TAU); g.stroke();
+    }
+    // yürüyen bant tabanları
+    for (const cv of (A.conveyors || [])) {
+      g.fillStyle = '#16100d'; g.fillRect(cv.x - 6, cv.y - 6, cv.w + 12, cv.h + 12);
+      g.fillStyle = '#2b2522'; g.fillRect(cv.x, cv.y, cv.w, cv.h);
+      g.save(); g.beginPath(); g.rect(cv.x - 6, cv.y - 6, cv.w + 12, cv.h + 12); g.rect(cv.x, cv.y, cv.w, cv.h); g.clip('evenodd');
+      g.strokeStyle = '#ffb11f'; g.lineWidth = 6;
+      for (let i = -20; i < cv.w + cv.h + 20; i += 16) { g.beginPath(); g.moveTo(cv.x - 6 + i, cv.y - 6); g.lineTo(cv.x - 6 + i - 14, cv.y + cv.h + 6); g.stroke(); }
+      g.restore();
+      g.fillStyle = 'rgba(0,0,0,0.35)'; for (let i = 8; i < cv.h; i += 12) g.fillRect(cv.x, cv.y + i, cv.w, 2);
+    }
+    // kara delik çukurları
+    for (const w of (A.wells || [])) {
+      g.save(); g.setLineDash([10, 12]); g.strokeStyle = 'rgba(176,75,255,0.3)'; g.lineWidth = 3; g.beginPath(); g.arc(w.x, w.y, w.r, 0, TAU); g.stroke(); g.restore();
+      for (let i = 1; i <= 3; i++) { g.strokeStyle = `rgba(176,75,255,${0.08 * i})`; g.lineWidth = 2; g.beginPath(); g.arc(w.x, w.y, w.core + (w.r - w.core) * (1 - i / 4), 0, TAU); g.stroke(); }
+      g.fillStyle = '#05020a'; g.beginPath(); g.arc(w.x, w.y, w.core + 10, 0, TAU); g.fill();
+    }
     // olası çıkış pedleri (zemine boyanmış)
     for (const s of e.portalSpots) {
       g.save(); g.setLineDash([8, 9]); g.strokeStyle = 'rgba(46,242,255,0.2)'; g.lineWidth = 3; g.beginPath(); g.arc(s.x, s.y, 62, 0, TAU); g.stroke(); g.restore();
       g.strokeStyle = 'rgba(46,242,255,0.12)'; g.lineWidth = 2; g.beginPath(); g.arc(s.x, s.y, 44, 0, TAU); g.stroke();
       g.save(); g.translate(s.x, s.y); g.rotate(Math.PI / 4);
-      g.fillStyle = 'rgba(46,242,255,0.16)'; g.font = font(20, 900); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('EXIT', 0, 0); g.restore();
+      g.fillStyle = 'rgba(46,242,255,0.18)'; g.font = font(20, 900); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('EXIT', 0, 0); g.restore();
     }
     // sütun ve duvar gölgeleri
     for (const r of e.pillars) {
@@ -1297,17 +1545,17 @@ class Renderer {
     g.restore();
     // --- zemin neon çerçeveleri
     const ins = 46;
-    this.neonW(g, [ins, ins], [S - ins, ins], '#2ef2ff', 1.8, 0.45); this.neonW(g, [ins, ins], [ins, S - ins], '#2ef2ff', 1.8, 0.45);
-    this.neonW(g, [S - ins, ins], [S - ins, S - ins], '#c64bff', 1.8, 0.45); this.neonW(g, [ins, S - ins], [S - ins, S - ins], '#c64bff', 1.8, 0.45);
+    this.neonW(g, [ins, ins], [S - ins, ins], th.neonA, 1.8, 0.45); this.neonW(g, [ins, ins], [ins, S - ins], th.neonA, 1.8, 0.45);
+    this.neonW(g, [S - ins, ins], [S - ins, S - ins], th.neonB, 1.8, 0.45); this.neonW(g, [ins, S - ins], [S - ins, S - ins], th.neonB, 1.8, 0.45);
     for (const [x, y, sx, sy] of [[18, 18, 1, 1], [S - 18, 18, -1, 1], [18, S - 18, 1, -1], [S - 18, S - 18, -1, -1]]) {
-      this.neonW(g, [x, y], [x + sx * 110, y], '#2ef2ff', 2.6); this.neonW(g, [x, y], [x, y + sy * 110], '#2ef2ff', 2.6);
+      this.neonW(g, [x, y], [x + sx * 110, y], th.neonA, 2.6); this.neonW(g, [x, y], [x, y + sy * 110], th.neonA, 2.6);
     }
     // --- arka duvarlar
-    this.drawBackWalls(g, S, R);
+    this.drawBackWalls(g, S, R, th);
     // --- ön korkuluklar (ayrı katman: karakterlerin önünden geçer)
     const fg = mk(this.fg || (this.fg = document.createElement('canvas')));
     fg.clearRect(0, 0, W, H);
-    this.drawFrontRails(fg, S);
+    this.drawFrontRails(fg, S, th);
     this.fgY = Math.max(0, Math.floor(isoP(S, 0).y - RAIL_H - 24));
     // --- vinyet önbelleği
     const vw = 240, vh = 135;
@@ -1318,17 +1566,23 @@ class Renderer {
     };
     this.vig = vg('#000000'); this.vigRed = vg('#ff1030');
   }
-  drawBackWalls(g, S, R) {
+  hazardRing(g, cx, cy, r0, r1) {
+    g.save(); g.beginPath(); g.arc(cx, cy, r1, 0, TAU); g.arc(cx, cy, r0, 0, TAU, true); g.clip();
+    g.fillStyle = '#17171a'; g.fillRect(cx - r1, cy - r1, r1 * 2, r1 * 2);
+    g.strokeStyle = '#d9a400'; g.lineWidth = 8;
+    for (let i = -r1 * 2; i < r1 * 2; i += 18) { g.beginPath(); g.moveTo(cx + i, cy - r1); g.lineTo(cx + i + r1, cy + r1); g.stroke(); }
+    g.restore();
+  }
+  drawBackWalls(g, S, R, th) {
     const WH = WALL_H, T = 22;
     const faces = [
-      { a: isoP(0, 0), b: isoP(0, S), p: t => isoP(0, t), cap: [isoP(-T, 0), isoP(-T, S)], c0: '#232c47', c1: '#10162a', end: [isoP(0, S), isoP(-T, S)] },
-      { a: isoP(0, 0), b: isoP(S, 0), p: t => isoP(t, 0), cap: [isoP(0, -T), isoP(S, -T)], c0: '#2e3a5c', c1: '#151c31', end: [isoP(S, 0), isoP(S, -T)] },
+      { a: isoP(0, 0), b: isoP(0, S), p: t => isoP(0, t), cap: [isoP(-T, 0), isoP(-T, S)], c: th.wallL, end: [isoP(0, S), isoP(-T, S)] },
+      { a: isoP(0, 0), b: isoP(S, 0), p: t => isoP(t, 0), cap: [isoP(0, -T), isoP(S, -T)], c: th.wallR, end: [isoP(S, 0), isoP(S, -T)] },
     ];
     for (const f of faces) {
       const gr = g.createLinearGradient(0, Math.min(f.a.y, f.b.y) - WH, 0, Math.max(f.a.y, f.b.y));
-      gr.addColorStop(0, f.c0); gr.addColorStop(1, f.c1);
+      gr.addColorStop(0, f.c[0]); gr.addColorStop(1, f.c[1]);
       poly(g, [f.a, f.b, up(f.b, WH), up(f.a, WH)]); g.fillStyle = gr; g.fill();
-      // panel çizgileri, havalandırmalar
       for (let t = 86; t < S; t += 86) {
         const p = f.p(t); g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x, p.y - WH); g.stroke();
         g.strokeStyle = 'rgba(255,255,255,0.045)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(p.x + 2, p.y); g.lineTo(p.x + 2, p.y - WH); g.stroke();
@@ -1339,26 +1593,27 @@ class Renderer {
           g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p.x, p.y - hh); g.lineTo(q.x, q.y - hh); g.stroke();
         }
         const p = f.p(t - 26), q = f.p(t + 26);
-        this.neon(g, p.x, p.y - WH * 0.72, q.x, q.y - WH * 0.72, R() < 0.5 ? '#2ef2ff' : '#c64bff', 2.2);
+        this.neon(g, p.x, p.y - WH * 0.72, q.x, q.y - WH * 0.72, R() < 0.5 ? th.neonA : th.neonB, 2.2);
       }
-      this.neon(g, f.a.x, f.a.y - 2, f.b.x, f.b.y - 2, '#c64bff', 2.6);
-      this.neon(g, f.a.x, f.a.y - WH, f.b.x, f.b.y - WH, '#2ef2ff', 1.6, 0.7);
-      // üst kapak
+      if (th.deco === 'ice') { // duvardan sarkan buz sarkıtları
+        g.fillStyle = 'rgba(230,250,255,0.75)';
+        for (let t = 20; t < S; t += 37) { const p = f.p(t), l = 6 + R() * 14; g.beginPath(); g.moveTo(p.x - 4, p.y - WH); g.lineTo(p.x + 4, p.y - WH); g.lineTo(p.x, p.y - WH + l); g.closePath(); g.fill(); }
+      }
+      this.neon(g, f.a.x, f.a.y - 2, f.b.x, f.b.y - 2, th.neonB, 2.6);
+      this.neon(g, f.a.x, f.a.y - WH, f.b.x, f.b.y - WH, th.neonA, 1.6, 0.7);
       poly(g, [up(f.a, WH), up(f.b, WH), up(f.cap[1], WH), up(f.cap[0], WH)]);
-      g.fillStyle = '#3c4a6e'; g.fill(); g.strokeStyle = '#0a0d18'; g.lineWidth = 1.5; g.stroke();
-      // uç yüzü
-      poly(g, [f.end[0], f.end[1], up(f.end[1], WH), up(f.end[0], WH)]); g.fillStyle = '#1a2236'; g.fill(); g.strokeStyle = '#0a0d18'; g.stroke();
+      g.fillStyle = th.cap; g.fill(); g.strokeStyle = '#0a0d18'; g.lineWidth = 1.5; g.stroke();
+      poly(g, [f.end[0], f.end[1], up(f.end[1], WH), up(f.end[0], WH)]); g.fillStyle = th.end; g.fill(); g.strokeStyle = '#0a0d18'; g.stroke();
     }
-    // köşe direği
     const a = isoP(0, 0);
-    poly(g, [up(a, WH + 6), up(isoP(-22, 0), WH + 6), up(isoP(-22, -22), WH + 6), up(isoP(0, -22), WH + 6)]); g.fillStyle = '#4a5a80'; g.fill();
-    g.globalCompositeOperation = 'lighter'; g.drawImage(glowSprite('#2ef2ff'), a.x - 30, a.y - WH - 40, 60, 40); g.globalCompositeOperation = 'source-over';
+    poly(g, [up(a, WH + 6), up(isoP(-22, 0), WH + 6), up(isoP(-22, -22), WH + 6), up(isoP(0, -22), WH + 6)]); g.fillStyle = shade(th.cap, 0.15); g.fill();
+    g.globalCompositeOperation = 'lighter'; g.drawImage(glowSprite(th.neonA), a.x - 30, a.y - WH - 40, 60, 40); g.globalCompositeOperation = 'source-over';
   }
-  drawFrontRails(g, S) {
-    const RH = RAIL_H, T = 20, DH = 30;
+  drawFrontRails(g, S, th) {
+    const RH = RAIL_H, T = 20, DH = 30, rc = th.rail;
     const rails = [
-      { top: [isoP(S, 0), isoP(S, S + T), isoP(S + T, S + T), isoP(S + T, 0)], out: [isoP(S + T, 0), isoP(S + T, S + T)], c0: '#1c2438', c1: '#0b0f1c', p: t => isoP(S + T, t), n: [isoP(S, 0), isoP(S, S)] },
-      { top: [isoP(0, S), isoP(S, S), isoP(S, S + T), isoP(0, S + T)], out: [isoP(0, S + T), isoP(S + T, S + T)], c0: '#283250', c1: '#0e1324', p: t => isoP(t, S + T), n: [isoP(0, S), isoP(S, S)] },
+      { top: [isoP(S, 0), isoP(S, S + T), isoP(S + T, S + T), isoP(S + T, 0)], out: [isoP(S + T, 0), isoP(S + T, S + T)], c0: rc[2], c1: rc[3], p: t => isoP(S + T, t), n: [isoP(S, 0), isoP(S, S)] },
+      { top: [isoP(0, S), isoP(S, S), isoP(S, S + T), isoP(0, S + T)], out: [isoP(0, S + T), isoP(S + T, S + T)], c0: rc[0], c1: rc[1], p: t => isoP(t, S + T), n: [isoP(0, S), isoP(S, S)] },
     ];
     for (const r of rails) {
       const [o0, o1] = r.out;
@@ -1367,12 +1622,12 @@ class Renderer {
       poly(g, [up(o0, RH), up(o1, RH), up(o1, -DH), up(o0, -DH)]); g.fillStyle = gr; g.fill();
       for (let t = 43; t < S; t += 86) {
         const p = r.p(t); g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x, p.y - RH); g.lineTo(p.x, p.y + DH); g.stroke();
-        g.fillStyle = 'rgba(46,242,255,0.55)'; g.fillRect(p.x - 10, p.y + 6, 7, 3);
+        g.fillStyle = hexA(th.neonA, 0.55); g.fillRect(p.x - 10, p.y + 6, 7, 3);
       }
     }
-    for (const r of rails) { poly(g, r.top.map(p => up(p, RH))); g.fillStyle = '#3a4768'; g.fill(); g.strokeStyle = '#0a0d18'; g.lineWidth = 1.5; g.stroke(); }
-    for (const r of rails) this.neon(g, r.n[0].x, r.n[0].y - RH, r.n[1].x, r.n[1].y - RH, '#2ef2ff', 2.8);
-    const b = isoP(S, S); g.globalCompositeOperation = 'lighter'; g.drawImage(glowSprite('#2ef2ff'), b.x - 40, b.y - RH - 26, 80, 50); g.globalCompositeOperation = 'source-over';
+    for (const r of rails) { poly(g, r.top.map(p => up(p, RH))); g.fillStyle = th.railCap; g.fill(); g.strokeStyle = '#0a0d18'; g.lineWidth = 1.5; g.stroke(); }
+    for (const r of rails) this.neon(g, r.n[0].x, r.n[0].y - RH, r.n[1].x, r.n[1].y - RH, th.neonA, 2.8);
+    const b = isoP(S, S); g.globalCompositeOperation = 'lighter'; g.drawImage(glowSprite(th.neonA), b.x - 40, b.y - RH - 26, 80, 50); g.globalCompositeOperation = 'source-over';
   }
 
   /* ---------- Efektler ---------- */
@@ -1423,13 +1678,23 @@ class Renderer {
         if (!quiet) { this.addShake(me ? 10 : 5); if (local(ev.vic)) this.flashScreen('#ff2040', 0.18); }
         break;
       }
-      case 'laserHit':
-        this.burst(s.x, s.y - 26, 16, ['#ff3b5c', '#ffffff', '#ff8a9a'], 120, 400, 0.4, 2.6);
+      case 'laserHit': {
+        const cols = ev.kind === 'fire' ? ['#ff8a1f', '#ffd23f', '#ff3b2f'] : (ev.kind === 'well' ? ['#b04bff', '#ff7cf5', '#ffffff'] : ['#ff3b5c', '#ffffff', '#ff8a9a']);
+        this.burst(s.x, s.y - 26, 16, cols, 120, 400, 0.4, 2.6);
+        if (ev.kind === 'well') this.spawn({ type: 'iring', x: s.x, y: s.y, r0: 10, r1: 90, life: 0.45, size: 5, color: '#ff7cf5' });
         if (ev.amount > 0) this.text(s.x, s.y - 92, '-$' + ev.amount, '#ff5a6e', local(ev.pid) ? 22 : 16);
-        if (!quiet) { this.addShake(local(ev.pid) ? 8 : 3); if (local(ev.pid)) this.flashScreen('#ff2040', 0.2); }
+        if (!quiet) { this.addShake(local(ev.pid) ? 8 : 3); if (local(ev.pid)) this.flashScreen(ev.kind === 'well' ? '#b04bff' : '#ff2040', 0.2); }
         break;
-      case 'laserWarn': { const c = isoP(e.cx, e.cy); if (!quiet) this.text(c.x, c.y - 90, '⚠ LAZER!', '#ff5a6e', 22, 1.1); break; }
-      case 'laserOn': { const c = isoP(e.cx, e.cy); this.spawn({ type: 'iring', x: c.x, y: c.y, r0: 20, r1: 150, life: 0.45, size: 6, color: '#ff3b5c' }); break; }
+      }
+      case 'laserWarn': if (!quiet) this.text(s.x, s.y - 90, '⚠ LAZER!', '#ff5a6e', 22, 1.1); break;
+      case 'laserOn': this.spawn({ type: 'iring', x: s.x, y: s.y, r0: 20, r1: 150, life: 0.45, size: 6, color: '#ff3b5c' }); break;
+      case 'ventOn':
+        this.spawn({ type: 'iring', x: s.x, y: s.y, r0: 10, r1: 80, life: 0.4, size: 6, color: '#ff8a1f' });
+        this.burst(s.x, s.y - 30, 10, ['#ffd23f', '#ff8a1f', '#ff3b2f'], 120, 320, 0.5, 2.6);
+        break;
+      case 'wellOn':
+        this.spawn({ type: 'iring', x: s.x, y: s.y, r0: 130, r1: 20, life: 0.6, size: 5, color: '#ff7cf5' });
+        break;
       case 'portalOpen':
         for (let i = 0; i < 3; i++) this.spawn({ type: 'iring', x: s.x, y: s.y, r0: 10, r1: 150 + i * 70, life: 0.6 + i * 0.2, size: 6, color: i % 2 ? '#ffd23f' : '#2ef2ff' });
         this.burst(s.x, s.y - 20, 34, ['#2ef2ff', '#ffd23f', '#ffffff'], 100, 440, 0.7, 3);
@@ -1470,7 +1735,7 @@ class Renderer {
     const W = this.layout.W;
     for (const m of this.motes) {
       m.x += m.vx * dt; m.y += m.vy * dt; m.ph += dt * 2;
-      if (m.y < -10) { m.y = 730; m.x = Math.random() * W; } if (m.x < -10) m.x = W + 10; if (m.x > W + 10) m.x = -10;
+      if (m.y < -10) { m.y = 730; m.x = Math.random() * W; } if (m.y > 732) { m.y = -8; m.x = Math.random() * W; } if (m.x < -10) m.x = W + 10; if (m.x > W + 10) m.x = -10;
     }
     const e = this.eng; if (!e || !e.players) return;
     for (const p of e.players) {
@@ -1499,12 +1764,20 @@ class Renderer {
       }
       if (Math.random() < dt * 14) this.spawn({ type: 'dot', x: c.x + (Math.random() - 0.5) * R * 1.4, y: c.y - 10, vx: 0, vy: -120 - Math.random() * 120, drag: 0.5, life: 1.2, size: 3.5, color: Math.random() < 0.5 ? '#9ff8ff' : '#ffe680' });
     }
-    if (e.laser.phase === 'active' && e.state === 'playing') {
-      const sg = e.laserSeg();
+    for (const L of e.lasers) if (L.phase === 'active' && e.state === 'playing') {
+      const sg = e.laserSeg(L);
       for (const [x, y] of [[sg.ax, sg.ay], [sg.bx, sg.by]]) {
         const s = isoP(x, y), a = Math.random() * TAU, sp = 80 + Math.random() * 200;
         this.spawn({ type: 'spark', x: s.x, y: s.y - 12, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.6 - 40, drag: 3, life: 0.24, size: 2, color: Math.random() < 0.5 ? '#ff5a6e' : '#ffffff' });
       }
+    }
+    for (const v of e.vents) if (v.phase === 'active' && Math.random() < dt * 30) {
+      const s = isoP(v.x + (Math.random() - 0.5) * v.r, v.y + (Math.random() - 0.5) * v.r);
+      this.spawn({ type: 'dot', x: s.x, y: s.y - 20, vx: (Math.random() - 0.5) * 60, vy: -160 - Math.random() * 160, drag: 1.2, life: 0.7, size: 3 + Math.random() * 3, color: Math.random() < 0.5 ? '#ffb11f' : '#ff5a1f' });
+    }
+    for (const w of e.wells) if (w.phase === 'pull' && Math.random() < dt * 26) {
+      const a = Math.random() * TAU, s = isoP(w.x + Math.cos(a) * w.r * 0.9, w.y + Math.sin(a) * w.r * 0.9), c = isoP(w.x, w.y);
+      this.spawn({ type: 'dot', x: s.x, y: s.y - 6, vx: (c.x - s.x) * 1.6, vy: (c.y - 20 - s.y) * 1.6, life: 0.6, size: 3.5, color: Math.random() < 0.5 ? '#b04bff' : '#ff7cf5' });
     }
     if (this.game.state === 'playing') {
       const me = e.players.find(q => q.isLocal);
@@ -1525,20 +1798,23 @@ class Renderer {
     g.fillStyle = '#04060d'; g.fillRect(0, 0, this.c.width, this.c.height);
     const shx = (Math.random() * 2 - 1) * this.shake, shy = (Math.random() * 2 - 1) * this.shake;
     g.setTransform(dpr * s, 0, 0, dpr * s, dpr * (this.ox + shx * s), dpr * (this.oy + shy * s));
+    if (this.builtFor !== e.arena.id) this.buildStatic();
     g.drawImage(this.static, 0, 0, L.W, L.H);
     this.drawFloorFx();
-    this.drawEmitter();
-    this.drawLaserBeam();
+    this.drawEmitters();
+    this.drawLaserBeams();
     this.drawGhosts();
     const list = [];
     for (const r of e.pillars) list.push({ k: r.x + r.w / 2 + r.y + r.h / 2, t: 0, o: r });
     for (const c of e.crystals) list.push({ k: c.x + c.y, t: 1, o: c });
     for (const c of e.coins) list.push({ k: c.x + c.y, t: 2, o: c });
     for (const p of e.players) list.push({ k: p.x + p.y, t: 3, o: p });
+    for (const v of e.vents) if (v.phase === 'active') list.push({ k: v.x + v.y + 1, t: 4, o: v });
+    for (const w of e.wells) list.push({ k: w.x + w.y, t: 5, o: w });
     list.sort((a, b) => a.k - b.k);
     for (const it of list) {
       if (it.t === 0) this.drawPillar(it.o); else if (it.t === 1) this.drawCrystal(it.o);
-      else if (it.t === 2) this.drawCoin(it.o); else this.drawPlayer(it.o, mode);
+      else if (it.t === 2) this.drawCoin(it.o); else if (it.t === 3) this.drawPlayer(it.o, mode); else if (it.t === 4) this.drawVent(it.o); else this.drawWell(it.o);
     }
     const fy = this.fgY, k = this.s * this.dpr;
     g.drawImage(this.fg, 0, Math.round(fy * k), this.fg.width, this.fg.height - Math.round(fy * k), 0, fy, L.W, L.H - fy);
@@ -1562,34 +1838,76 @@ class Renderer {
     }
   }
   drawFloorFx() {
-    const g = this.g, e = this.eng, t = this.t, S = e.A.w, L = e.laser, P = e.portal;
+    const g = this.g, e = this.eng, t = this.t, S = e.A.w, P = e.portal, th = e.arena.theme;
     g.save(); this.isoT(g);
     // zeminde gezen ışık taraması
     g.save(); g.beginPath(); g.rect(0, 0, S, S); g.clip(); g.globalCompositeOperation = 'lighter';
     const bx = ((t * 150) % (S * 2 + 600)) - 300, sg = g.createLinearGradient(bx - 90, bx - 90, bx + 90, bx + 90);
-    sg.addColorStop(0, 'rgba(46,242,255,0)'); sg.addColorStop(0.5, 'rgba(46,242,255,0.07)'); sg.addColorStop(1, 'rgba(46,242,255,0)');
+    sg.addColorStop(0, hexA(th.neonA, 0)); sg.addColorStop(0.5, hexA(th.neonA, th.deco === 'ice' ? 0.1 : 0.07)); sg.addColorStop(1, hexA(th.neonA, 0));
     g.fillStyle = sg; g.fillRect(0, 0, S, S); g.restore();
+    // yürüyen bant okları (hareketli)
+    for (const cv of e.conveyors) {
+      g.save(); g.beginPath(); g.rect(cv.x, cv.y, cv.w, cv.h); g.clip();
+      const off = ((t * cv.speed) % 48 + 48) % 48, cyc = cv.y + cv.h / 2;
+      for (let x = cv.x - 48; x < cv.x + cv.w + 48; x += 48) {
+        const px = cv.dx > 0 ? x + off : x + 48 - off;
+        g.beginPath(); g.moveTo(px - cv.dx * 10, cyc - 18); g.lineTo(px + cv.dx * 10, cyc); g.lineTo(px - cv.dx * 10, cyc + 18);
+        g.strokeStyle = 'rgba(255,177,31,0.75)'; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+      }
+      g.restore();
+    }
     // ışık havuzları
     g.globalCompositeOperation = 'lighter';
     for (const c of e.crystals) { const R = c.big ? 78 : 36; g.globalAlpha = c.big ? 0.42 : 0.3; g.drawImage(glowSprite('#ffb11f'), c.x - R, c.y - R, R * 2, R * 2); }
     for (const p of e.players) { if (p.escaped) continue; const R = 44; g.globalAlpha = p.isLocal ? 0.4 : 0.22; g.drawImage(glowSprite(p.isLocal ? '#2ef2ff' : p.tagColor), p.x - R, p.y - R, R * 2, R * 2); }
     if (P.open) { const R = P.r * 2.6 + 30; g.globalAlpha = 0.55; g.drawImage(glowSprite('#2ef2ff'), P.x - R, P.y - R, R * 2, R * 2); }
-    let eg = 0.2; if (L.phase === 'warn') eg = 0.35 + 0.4 * Math.abs(Math.sin(t * 16)); else if (L.phase === 'active') eg = 0.9;
-    g.globalAlpha = eg; g.drawImage(glowSprite('#ff2d4a'), e.cx - 90, e.cy - 90, 180, 180);
+    for (const L of e.lasers) {
+      let eg = 0.2; if (L.phase === 'warn') eg = 0.35 + 0.4 * Math.abs(Math.sin(t * 16)); else if (L.phase === 'active') eg = 0.9;
+      g.globalAlpha = eg; g.drawImage(glowSprite('#ff2d4a'), L.cx - 90, L.cy - 90, 180, 180);
+    }
+    for (const v of e.vents) {
+      const a = v.phase === 'active' ? 0.9 : (v.phase === 'warn' ? 0.35 + 0.35 * Math.abs(Math.sin(t * 14)) : 0.12);
+      const R = v.r * (v.phase === 'active' ? 2.4 : 1.6); g.globalAlpha = a; g.drawImage(glowSprite('#ff6a1f'), v.x - R, v.y - R, R * 2, R * 2);
+    }
+    for (const w of e.wells) { const R = w.r; g.globalAlpha = w.phase === 'pull' ? 0.4 : 0.15; g.drawImage(glowSprite('#b04bff'), w.x - R, w.y - R, R * 2, R * 2); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    // lav ızgarası ağızları (ısınma / patlama)
+    for (const v of e.vents) {
+      if (v.phase === 'idle') continue;
+      const k = v.phase === 'warn' ? 0.5 + 0.5 * Math.abs(Math.sin(t * 14)) : 1;
+      const vg = g.createRadialGradient(v.x, v.y, 0, v.x, v.y, v.r);
+      vg.addColorStop(0, `rgba(255,240,180,${0.9 * k})`); vg.addColorStop(0.5, `rgba(255,120,20,${0.8 * k})`); vg.addColorStop(1, `rgba(255,40,0,${0.25 * k})`);
+      g.beginPath(); g.arc(v.x, v.y, v.r - 3, 0, TAU); g.fillStyle = vg; g.fill();
+      if (v.phase === 'warn') { g.strokeStyle = `rgba(255,140,40,${0.6 * k})`; g.lineWidth = 4; g.setLineDash([10, 8]); g.lineDashOffset = -t * 50; g.beginPath(); g.arc(v.x, v.y, v.r + 18, 0, TAU); g.stroke(); g.setLineDash([]); }
+    }
+    // kara delik girdapları
+    for (const w of e.wells) {
+      const pull = w.phase === 'pull';
+      g.save(); g.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 5; k++) {
+        g.beginPath();
+        for (let j = 0; j <= 26; j++) { const rr = w.core + (w.r * (pull ? 0.95 : 0.55) - w.core) * (1 - j / 26), a = t * (pull ? 3 : 1.2) + k * TAU / 5 + j * 0.22; g.lineTo(w.x + Math.cos(a) * rr, w.y + Math.sin(a) * rr); }
+        g.strokeStyle = k % 2 ? `rgba(255,124,245,${pull ? 0.45 : 0.2})` : `rgba(176,75,255,${pull ? 0.6 : 0.25})`; g.lineWidth = 3.4; g.stroke();
+      }
+      g.restore();
+      const cg = g.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.core + 10);
+      cg.addColorStop(0, '#000000'); cg.addColorStop(0.7, '#0a0212'); cg.addColorStop(1, pull ? '#ff7cf5' : '#b04bff');
+      g.beginPath(); g.arc(w.x, w.y, w.core + 10, 0, TAU); g.fillStyle = cg; g.fill();
+    }
     // lazer uyarı / süpürme izi (zemin üzerinde perspektifli)
-    if (L.phase !== 'idle') {
-      const s = e.laserSeg(), len = e.laserLen;
+    for (const L of e.lasers) {
+      if (L.phase === 'idle') continue;
+      const s = e.laserSeg(L), len = L.len;
       g.lineCap = 'round';
       if (L.phase === 'warn') {
-        const k = 1 - L.t / CFG.LASER.warn, a = 0.35 + 0.45 * Math.abs(Math.sin(t * 18));
+        const k = 1 - L.t / L.warn, a = 0.35 + 0.45 * Math.abs(Math.sin(t * 18));
         g.setLineDash([20, 14]); g.lineDashOffset = -t * 70; g.strokeStyle = `rgba(255,50,80,${a})`; g.lineWidth = 3 + k * 3;
         g.beginPath(); g.moveTo(s.ax, s.ay); g.lineTo(s.bx, s.by); g.stroke(); g.setLineDash([]);
         g.strokeStyle = 'rgba(255,80,100,0.45)'; g.lineWidth = 4;
         for (const base of [L.angle, L.angle + Math.PI]) {
           const a0 = base, a1 = base + L.dir * 0.65, r = len * 0.82;
-          g.beginPath(); g.arc(e.cx, e.cy, r, a0, a1, L.dir < 0); g.stroke();
-          const hx = e.cx + Math.cos(a1) * r, hy = e.cy + Math.sin(a1) * r, ta = a1 + L.dir * Math.PI / 2;
+          g.beginPath(); g.arc(L.cx, L.cy, r, a0, a1, L.dir < 0); g.stroke();
+          const hx = L.cx + Math.cos(a1) * r, hy = L.cy + Math.sin(a1) * r, ta = a1 + L.dir * Math.PI / 2;
           g.beginPath(); g.moveTo(hx + Math.cos(ta) * 14, hy + Math.sin(ta) * 14);
           g.lineTo(hx + Math.cos(ta + 2.5) * 12, hy + Math.sin(ta + 2.5) * 12); g.lineTo(hx + Math.cos(ta - 2.5) * 12, hy + Math.sin(ta - 2.5) * 12); g.closePath();
           g.fillStyle = 'rgba(255,80,100,0.6)'; g.fill();
@@ -1597,7 +1915,7 @@ class Renderer {
       } else {
         g.globalCompositeOperation = 'lighter';
         for (const base of [L.angle, L.angle + Math.PI]) {
-          g.beginPath(); g.moveTo(e.cx, e.cy); g.arc(e.cx, e.cy, len, base - L.dir * 0.45, base, L.dir < 0); g.closePath();
+          g.beginPath(); g.moveTo(L.cx, L.cy); g.arc(L.cx, L.cy, len, base - L.dir * 0.45, base, L.dir < 0); g.closePath();
           g.fillStyle = 'rgba(255,40,70,0.1)'; g.fill();
         }
         g.strokeStyle = 'rgba(255,40,70,0.35)'; g.lineWidth = 16; g.beginPath(); g.moveTo(s.ax, s.ay); g.lineTo(s.bx, s.by); g.stroke();
@@ -1626,34 +1944,65 @@ class Renderer {
         }
         g.globalCompositeOperation = 'source-over';
         g.strokeStyle = '#ffd23f'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, R, 0, TAU); g.stroke();
-        g.strokeStyle = 'rgba(255,240,180,0.8)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, R - 5, t * 2, t * 2 + 4); g.stroke();
+        g.strokeStyle = 'rgba(255,240,180,0.8)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, Math.max(0.5, R - 5), t * 2, t * 2 + 4); g.stroke();
       }
     }
     g.restore();
   }
-  drawEmitter() {
-    const g = this.g, e = this.eng, L = e.laser, c = isoP(e.cx, e.cy);
-    const on = L.phase === 'active', warn = L.phase === 'warn';
-    g.fillStyle = '#121828'; g.fillRect(c.x - 24, c.y - 12, 48, 12);
-    g.beginPath(); g.ellipse(c.x, c.y, 24, 12, 0, 0, Math.PI); g.fill();
-    g.beginPath(); g.ellipse(c.x, c.y - 12, 24, 12, 0, 0, TAU); g.fillStyle = '#3a4562'; g.fill(); g.strokeStyle = '#0a0d18'; g.lineWidth = 2; g.stroke();
-    const u = { x: Math.cos(L.angle), y: Math.sin(L.angle) };
-    const a = isoP(e.cx - u.x * 30, e.cy - u.y * 30), b = isoP(e.cx + u.x * 30, e.cy + u.y * 30);
-    g.lineCap = 'round'; g.strokeStyle = '#0a0d18'; g.lineWidth = 9; g.beginPath(); g.moveTo(a.x, a.y - 13); g.lineTo(b.x, b.y - 13); g.stroke();
-    g.strokeStyle = '#6a7898'; g.lineWidth = 5; g.stroke();
-    g.beginPath(); g.ellipse(c.x, c.y - 14, 9, 5, 0, 0, TAU); g.fillStyle = on ? '#ff2d4a' : (warn && Math.sin(this.t * 16) > 0 ? '#ff2d4a' : '#5a1420'); g.fill();
-    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = on ? 1 : (warn ? 0.6 : 0.25); g.drawImage(glowSprite('#ff2d4a'), c.x - 34, c.y - 48, 68, 68); g.restore();
-  }
-  drawLaserBeam() {
-    const g = this.g, e = this.eng, L = e.laser; if (L.phase !== 'active') return;
-    const s = e.laserSeg(), a = isoP(s.ax, s.ay), b = isoP(s.bx, s.by), BH = 13;
-    g.save(); g.lineCap = 'round'; g.globalCompositeOperation = 'lighter';
-    const fl = 0.85 + 0.15 * Math.sin(this.t * 60);
-    for (const [w, c] of [[30, 'rgba(255,30,60,0.14)'], [16, 'rgba(255,40,70,0.32)'], [7, 'rgba(255,45,74,0.95)'], [2.6, '#ffffff']]) {
-      g.strokeStyle = c; g.lineWidth = w * fl; g.beginPath(); g.moveTo(a.x, a.y - BH); g.lineTo(b.x, b.y - BH); g.stroke();
+  drawEmitters() {
+    const g = this.g, e = this.eng;
+    for (const L of e.lasers) {
+      const c = isoP(L.cx, L.cy), on = L.phase === 'active', warn = L.phase === 'warn';
+      g.fillStyle = '#121828'; g.fillRect(c.x - 24, c.y - 12, 48, 12);
+      g.beginPath(); g.ellipse(c.x, c.y, 24, 12, 0, 0, Math.PI); g.fill();
+      g.beginPath(); g.ellipse(c.x, c.y - 12, 24, 12, 0, 0, TAU); g.fillStyle = '#3a4562'; g.fill(); g.strokeStyle = '#0a0d18'; g.lineWidth = 2; g.stroke();
+      const u = { x: Math.cos(L.angle), y: Math.sin(L.angle) };
+      const a = isoP(L.cx - u.x * 30, L.cy - u.y * 30), b = isoP(L.cx + u.x * 30, L.cy + u.y * 30);
+      g.lineCap = 'round'; g.strokeStyle = '#0a0d18'; g.lineWidth = 9; g.beginPath(); g.moveTo(a.x, a.y - 13); g.lineTo(b.x, b.y - 13); g.stroke();
+      g.strokeStyle = '#6a7898'; g.lineWidth = 5; g.stroke();
+      g.beginPath(); g.ellipse(c.x, c.y - 14, 9, 5, 0, 0, TAU); g.fillStyle = on ? '#ff2d4a' : (warn && Math.sin(this.t * 16) > 0 ? '#ff2d4a' : '#5a1420'); g.fill();
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = on ? 1 : (warn ? 0.6 : 0.25); g.drawImage(glowSprite('#ff2d4a'), c.x - 34, c.y - 48, 68, 68); g.restore();
     }
-    g.drawImage(glowSprite('#ff2d4a'), a.x - 26, a.y - BH - 26, 52, 52); g.drawImage(glowSprite('#ff2d4a'), b.x - 26, b.y - BH - 26, 52, 52);
+  }
+  drawLaserBeams() {
+    const g = this.g, e = this.eng;
+    for (const L of e.lasers) {
+      if (L.phase !== 'active') continue;
+      const s = e.laserSeg(L), a = isoP(s.ax, s.ay), b = isoP(s.bx, s.by), BH = 13;
+      g.save(); g.lineCap = 'round'; g.globalCompositeOperation = 'lighter';
+      const fl = 0.85 + 0.15 * Math.sin(this.t * 60);
+      for (const [w, c] of [[30, 'rgba(255,30,60,0.14)'], [16, 'rgba(255,40,70,0.32)'], [7, 'rgba(255,45,74,0.95)'], [2.6, '#ffffff']]) {
+        g.strokeStyle = c; g.lineWidth = w * fl; g.beginPath(); g.moveTo(a.x, a.y - BH); g.lineTo(b.x, b.y - BH); g.stroke();
+      }
+      g.drawImage(glowSprite('#ff2d4a'), a.x - 26, a.y - BH - 26, 52, 52); g.drawImage(glowSprite('#ff2d4a'), b.x - 26, b.y - BH - 26, 52, 52);
+      g.restore();
+    }
+  }
+  /** Lav ızgarasının alev sütunu (derinliğe göre sıralanır). */
+  drawVent(v) {
+    if (v.phase !== 'active') return;
+    const g = this.g, c = isoP(v.x, v.y), t = this.t, k = clamp(v.t / 1.0, 0, 1), rise = Math.sin(Math.min(1, (1 - k) * 4) * Math.PI / 2);
+    const h = (90 + v.r * 1.4) * rise * (0.75 + 0.25 * k), hw = v.r * 0.95;
+    g.save(); g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const w = hw * (1 - i * 0.28), hh = h * (1 - i * 0.18), wob = Math.sin(t * 18 + i) * 5;
+      const gr = g.createLinearGradient(0, c.y, 0, c.y - hh);
+      gr.addColorStop(0, i === 2 ? 'rgba(255,250,210,0.9)' : 'rgba(255,140,30,0.75)'); gr.addColorStop(0.6, 'rgba(255,60,10,0.45)'); gr.addColorStop(1, 'rgba(255,40,0,0)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(c.x - w, c.y);
+      g.quadraticCurveTo(c.x - w * 0.8 + wob, c.y - hh * 0.6, c.x + wob * 0.5, c.y - hh);
+      g.quadraticCurveTo(c.x + w * 0.8 + wob, c.y - hh * 0.6, c.x + w, c.y); g.closePath(); g.fill();
+    }
     g.restore();
+  }
+  /** Kara deliğin üstünde dönen karanlık küre. */
+  drawWell(w) {
+    const g = this.g, c = isoP(w.x, w.y), t = this.t, pull = w.phase === 'pull', y = c.y - 26 + Math.sin(t * 2) * 3, r = w.core * 0.75 * (pull ? 1.1 + 0.06 * Math.sin(t * 12) : 1);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = pull ? 0.9 : 0.5;
+    g.drawImage(glowSprite('#b04bff'), c.x - r * 3, y - r * 3, r * 6, r * 6); g.restore();
+    g.strokeStyle = pull ? '#ff7cf5' : '#b04bff'; g.lineWidth = 3;
+    g.beginPath(); g.ellipse(c.x, y, r * 1.9, r * 0.6, Math.sin(t) * 0.2, 0, TAU); g.stroke();
+    g.beginPath(); g.arc(c.x, y, r, 0, TAU); g.fillStyle = '#05010a'; g.fill(); g.strokeStyle = 'rgba(255,124,245,0.8)'; g.lineWidth = 2; g.stroke();
+    g.beginPath(); g.ellipse(c.x, y, r * 1.9, r * 0.6, Math.sin(t) * 0.2, Math.PI, TAU); g.strokeStyle = pull ? '#ffd23f' : '#b04bff'; g.lineWidth = 3; g.stroke();
   }
   drawPortalBeam() {
     const g = this.g, e = this.eng, P = e.portal; if (!P.open) return;
@@ -1688,16 +2037,17 @@ class Renderer {
       const l0 = f(0.3, 0.55), l1 = f(0.7, 0.55);
       g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(46,242,255,0.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(l0.x, l0.y); g.lineTo(l1.x, l1.y); g.stroke(); g.restore();
     };
-    face(D, C, '#33405f', '#1a2236');
-    face(C, B, '#252f4a', '#111727');
+    const pc = this.eng.arena.theme.pillar, th = this.eng.arena.theme;
+    face(D, C, pc[0], pc[1]);
+    face(C, B, pc[2], pc[3]);
     poly(g, [up(A, H), up(B, H), up(C, H), up(D, H)]);
-    const tg = g.createLinearGradient(0, A.y - H, 0, C.y - H); tg.addColorStop(0, '#5a6a92'); tg.addColorStop(1, '#3e4b6d');
+    const tg = g.createLinearGradient(0, A.y - H, 0, C.y - H); tg.addColorStop(0, pc[4]); tg.addColorStop(1, pc[5]);
     g.fillStyle = tg; g.fill(); g.strokeStyle = '#080b15'; g.lineWidth = 2; g.stroke();
     const m = isoP(r.x + r.w / 2, r.y + r.h / 2);
     g.beginPath(); g.ellipse(m.x, m.y - H, 13, 6.5, 0, 0, TAU); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fill();
-    this.neon(g, up(D, H).x, up(D, H).y, up(C, H).x, up(C, H).y, '#2ef2ff', 1.8);
-    this.neon(g, up(C, H).x, up(C, H).y, up(B, H).x, up(B, H).y, '#2ef2ff', 1.8);
-    this.neon(g, C.x, C.y - 3, C.x, C.y - H + 3, '#c64bff', 1.6);
+    this.neon(g, up(D, H).x, up(D, H).y, up(C, H).x, up(C, H).y, th.pillarNeon, 1.8);
+    this.neon(g, up(C, H).x, up(C, H).y, up(B, H).x, up(B, H).y, th.pillarNeon, 1.8);
+    this.neon(g, C.x, C.y - 3, C.x, C.y - H + 3, th.pillarEdge, 1.6);
   }
   gem(x, y, s, spin) {
     const g = this.g, w = 13 * s, h = 19 * s, kw = Math.max(0.32, Math.abs(Math.cos(spin))), xc = Math.sin(spin) * w * kw * 0.5;
@@ -1913,6 +2263,8 @@ class Renderer {
     let x = 28; txt(g, l1, x, 100, 12, '#9fb3d9', 'left', null, 0, 800); x += g.measureText(l1).width;
     txt(g, l2, x, 100, 12, me.escaped ? '#3dff8f' : '#ffd23f', 'left', null, 0, 900); g.font = font(12, 900); x += g.measureText(l2).width;
     txt(g, l3, x, 100, 12, '#9fb3d9', 'left', null, 0, 800);
+    const AR = e.arena;
+    txt(g, `BÖLÜM ${AR.no} · ${AR.name}` + (AR.mult > 1 ? `  ×${AR.mult}` : ''), 20, 126, 13, AR.theme.neonA, 'left', '#05070e', 3.5, 900);
     // Sağ üst: skor tablosu
     const rows = e.players.slice().sort((a, b) => b.score() - a.score());
     const shownRows = rows.slice(0, 4); if (!shownRows.includes(me)) shownRows[3] = me;
@@ -1993,7 +2345,10 @@ class Renderer {
       g.globalCompositeOperation = 'lighter'; g.drawImage(glowSprite('#2ef2ff'), -110, -110, 220, 220); g.globalCompositeOperation = 'source-over';
       txt(g, String(Math.max(1, n)), 0, 0, 140, '#ffffff', 'center', '#0a3a52', 12, 900);
       g.restore();
-      txt(g, 'HAZIR OL!', CX, cy - 110, 28, '#9ff8ff', 'center', '#05070e', 6, 900);
+      const AR = this.eng.arena;
+      txt(g, `BÖLÜM ${AR.no}`, CX, cy - 168, 18, AR.theme.neonA, 'center', '#05070e', 5, 900);
+      txt(g, AR.name, CX, cy - 134, 40, '#ffffff', 'center', '#05070e', 8, 900);
+      txt(g, AR.desc, CX, cy + 112, 17, '#d8e4ff', 'center', '#05070e', 5, 800);
     }
     const b = this.banner;
     if (b) {
@@ -2087,6 +2442,8 @@ class AudioFX {
     [261.63, 329.63, 392.0, 523.25].forEach(f => this.tone('sawtooth', f, f, t + 0.34, 1.1, 0.035));
     this.noise(t, 0.6, 0.12, 'highpass', 6000, 2000, 0.5);
   }
+  fire(v = 1) { if (!this.ok) return; const t = this.now; this.noise(t, 0.75, 0.3 * v, 'lowpass', 900, 180, 0.7); this.tone('sine', 70, 45, t, 0.5, 0.25 * v); this.noise(t, 0.2, 0.15 * v, 'bandpass', 2500, 800, 1); }
+  wellOn() { if (!this.ok) return; const t = this.now; this.tone('sine', 240, 50, t, 1.3, 0.18); this.tone('triangle', 480, 120, t, 1.1, 0.05); this.noise(t, 1.0, 0.08, 'bandpass', 600, 150, 2); }
   botEscape() { if (!this.ok) return; const t = this.now; this.tone('sine', 880, 1320, t, 0.22, 0.04); }
   timeUp(loud) { if (!this.ok) return; const t = this.now, v = loud ? 1 : 0.5; this.tone('sawtooth', 440, 55, t, 1.1, 0.2 * v); this.tone('square', 220, 40, t, 1.0, 0.07 * v); this.noise(t, 0.8, 0.18 * v, 'lowpass', 1200, 100, 0.5); }
   burn() { if (!this.ok) return; const t = this.now; this.noise(t, 0.9, 0.25, 'bandpass', 900, 200, 0.8); }
@@ -2110,16 +2467,27 @@ class UI {
     $('shopBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
     $('againBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.startRound(); });
     $('menuBtn').addEventListener('click', () => { game.audio.click(); game.openMenu(true); });
+    $('levelsBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openLevels(); });
+    $('arenaPill').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openLevels(); });
+    $('levelsBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
+    $('nextBtn').addEventListener('click', () => {
+      const nx = this.nextArena; if (!nx) return;
+      game.audio.click(); Store.data.arena = nx.id; Store.save(); game.startRound();
+    });
+    $('installBtn').addEventListener('click', () => game.install());
     $('menuSound').addEventListener('click', () => { game.audio.unlock(); game.toggleSound(); });
     $('skipBtn').addEventListener('click', () => game.skipToEnd());
     document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { this.shopTab = b.dataset.tab; game.audio.click(); this.renderShop(); }));
     this.updateMenu(); this.updateSound();
   }
-  show(name) { ['menu', 'shop', 'results'].forEach(n => this.$(n).classList.toggle('hidden', n !== name)); }
+  show(name) { ['menu', 'shop', 'results', 'levels'].forEach(n => this.$(n).classList.toggle('hidden', n !== name)); }
   showSkip(v) { this.$('skipBtn').classList.toggle('hidden', !v); }
   updateMenu() {
     const d = Store.data;
-    this.$('menuBank').textContent = fmt(d.bank); this.$('shopBank').textContent = fmt(d.bank);
+    this.$('menuBank').textContent = fmt(d.bank); this.$('shopBank').textContent = fmt(d.bank); this.$('levelsBank').textContent = fmt(d.bank);
+    const A = this.game.currentArena();
+    this.$('arenaPillTxt').textContent = `BÖLÜM ${A.no} · ${A.name}` + (A.mult > 1 ? `  ×${A.mult}` : '');
+    this.$('arenaPill').style.setProperty('--ac', A.theme.neonA);
     this.$('menuStats').textContent = d.games > 0 ? `En iyi tur: ${fmt(d.best)} • Kaçış: ${d.escapes}/${d.games}` : 'İlk turun seni bekliyor!';
   }
   updateSound() { this.$('menuSound').classList.toggle('muted', this.game.audio.muted); }
@@ -2165,6 +2533,68 @@ class UI {
     else { A.error(); vib([20, 30, 20]); this.toast('Yetersiz bakiye: ' + fmt(item.price - d.bank) + ' daha lazım'); }
     this.renderShop();
   }
+  renderLevels() {
+    const d = Store.data, grid = this.$('lvGrid'); grid.innerHTML = '';
+    for (const A of ARENAS) {
+      const open = d.unlocked.includes(A.id), sel = d.arena === A.id, card = document.createElement('button');
+      card.className = 'lv' + (open ? '' : ' locked') + (sel ? ' sel' : '');
+      card.style.setProperty('--ac', A.theme.neonA); card.style.setProperty('--acg', hexA(A.theme.neonA, 0.35));
+      const cv = document.createElement('canvas'); cv.width = 320; cv.height = 190;
+      const req = A.unlock ? arenaById(A.unlock.from) : null;
+      const parts = [
+        ['div', 'no', 'BÖLÜM ' + A.no], ['div', 'nm', A.name], ['div', 'tg', A.tag], ['div', 'ds', A.desc],
+      ];
+      card.append(cv);
+      for (const [tag, cls, text] of parts) { const el = document.createElement(tag); el.className = cls; el.textContent = text; card.append(el); }
+      const ft = document.createElement('div'); ft.className = 'ft';
+      const m = document.createElement('span'); m.className = 'm'; m.textContent = '×' + A.mult + ' GANİMET';
+      const b = document.createElement('span'); b.className = 'b'; b.textContent = 'En iyi: ' + fmt(d.bestA[A.id] || 0);
+      ft.append(m, b); card.append(ft);
+      const go = document.createElement('div'); go.className = 'go';
+      go.textContent = open ? (sel ? '▶ OYNA' : 'SEÇ VE OYNA') : `🔒 KİLİTLİ · ${req.name}: ${fmt(A.unlock.loot)}+ ile kaç`;
+      card.append(go);
+      if (!open) { const lk = document.createElement('div'); lk.className = 'lock'; lk.textContent = '🔒'; card.append(lk); }
+      grid.append(card);
+      this.drawArenaThumb(cv, A);
+      card.addEventListener('click', () => {
+        if (!open) { this.game.audio.error(); vib([20, 30, 20]); this.toast(`Önce ${req.name} bölümünden en az ${fmt(A.unlock.loot)} ile kaç!`); return; }
+        this.game.audio.click(); d.arena = A.id; Store.save(); this.game.startRound();
+      });
+    }
+    this.updateMenu();
+  }
+  /** Bölüm kartı için küçük izometrik arena önizlemesi. */
+  drawArenaThumb(cv, A) {
+    const g = cv.getContext('2d'), th = A.theme, W = cv.width, H = cv.height, S = CFG.ARENA.w, k = 0.25, kx = ISO.KX * k, ky = ISO.KY * k, cx = W / 2, cy = 22;
+    const P = (x, y) => ({ x: cx + (x - y) * kx, y: cy + (x + y) * ky });
+    const bg = g.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W * 0.7); bg.addColorStop(0, th.bg[0]); bg.addColorStop(1, th.bg[2]);
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.save(); g.transform(kx, ky, -kx, ky, cx, cy);
+    const fl = g.createRadialGradient(S / 2, S / 2, 20, S / 2, S / 2, S * 0.75); fl.addColorStop(0, th.floor[0]); fl.addColorStop(1, th.floor[1]);
+    g.fillStyle = fl; g.fillRect(0, 0, S, S);
+    g.strokeStyle = th.seam; g.lineWidth = 6; for (let i = 172; i < S; i += 172) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, S); g.moveTo(0, i); g.lineTo(S, i); g.stroke(); }
+    for (const L of (A.lasers || [])) { g.strokeStyle = 'rgba(255,60,80,0.7)'; g.lineWidth = 14; g.beginPath(); g.moveTo(L.x - L.len * 0.8, L.y - L.len * 0.4); g.lineTo(L.x + L.len * 0.8, L.y + L.len * 0.4); g.stroke(); g.lineWidth = 6; g.strokeStyle = 'rgba(255,60,80,0.35)'; g.beginPath(); g.arc(L.x, L.y, L.len, 0, TAU); g.stroke(); }
+    for (const v of (A.vents || [])) { g.fillStyle = '#ff6a1f'; g.beginPath(); g.arc(v.x, v.y, v.r, 0, TAU); g.fill(); }
+    for (const c of (A.conveyors || [])) { g.fillStyle = '#ffb11f'; g.fillRect(c.x, c.y, c.w, c.h); g.fillStyle = '#2b2522'; g.fillRect(c.x + 10, c.y + 12, c.w - 20, c.h - 24); }
+    for (const w of (A.wells || [])) { g.fillStyle = 'rgba(176,75,255,0.35)'; g.beginPath(); g.arc(w.x, w.y, w.r, 0, TAU); g.fill(); g.fillStyle = '#000'; g.beginPath(); g.arc(w.x, w.y, w.core + 14, 0, TAU); g.fill(); }
+    if (A.ice) { g.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(80 + (i * 97) % 700, 90 + (i * 211) % 700, 70, 30, 0.6, 0, TAU); g.fill(); } }
+    g.restore();
+    const line = (a, b, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); };
+    line(P(0, S), P(S, S), th.neonA, 2.5); line(P(S, 0), P(S, S), th.neonA, 2.5);
+    const WH = 12;
+    for (const [a, b] of [[P(0, 0), P(0, S)], [P(0, 0), P(S, 0)]]) {
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineTo(b.x, b.y - WH); g.lineTo(a.x, a.y - WH); g.closePath(); g.fillStyle = th.wallR[0]; g.fill();
+      line(a, b, th.neonB, 2);
+    }
+    for (const r of A.pillars) {
+      const D = P(r.x, r.y + r.h), C = P(r.x + r.w, r.y + r.h), B = P(r.x + r.w, r.y), Aa = P(r.x, r.y), h = 12;
+      g.fillStyle = th.pillar[1]; g.beginPath(); g.moveTo(D.x, D.y); g.lineTo(C.x, C.y); g.lineTo(B.x, B.y); g.lineTo(B.x, B.y - h); g.lineTo(D.x, D.y - h); g.closePath(); g.fill();
+      g.fillStyle = th.pillar[4]; g.beginPath(); g.moveTo(Aa.x, Aa.y - h); g.lineTo(B.x, B.y - h); g.lineTo(C.x, C.y - h); g.lineTo(D.x, D.y - h); g.closePath(); g.fill();
+    }
+    g.fillStyle = '#ffd23f';
+    for (let i = 0; i < 10; i++) { const p = P(60 + (i * 173) % 740, 60 + (i * 337) % 740); g.beginPath(); g.moveTo(p.x, p.y - 7); g.lineTo(p.x + 3, p.y - 2); g.lineTo(p.x, p.y + 2); g.lineTo(p.x - 3, p.y - 2); g.closePath(); g.fill(); }
+    const pp = P(112, 112); g.strokeStyle = '#2ef2ff'; g.lineWidth = 2; g.beginPath(); g.ellipse(pp.x, pp.y, 13, 6.5, 0, 0, TAU); g.stroke();
+  }
   drawPreview(cv, t, big) {
     const r = { width: cv.clientWidth, height: cv.clientHeight }; if (r.width < 2 || r.height < 2) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
@@ -2186,8 +2616,20 @@ class UI {
   }
   showResults() {
     const game = this.game, e = game.engine, me = e.players.find(p => p.isLocal);
-    const gain = me.escaped ? me.banked : 0, d = Store.data, old = d.bank;
-    d.bank = old + gain; d.games++; if (me.escaped) d.escapes++; d.best = Math.max(d.best, gain); Store.save();
+    const gain = me.escaped ? me.banked : 0, d = Store.data, old = d.bank, A = e.arena;
+    d.bank = old + gain; d.games++; if (me.escaped) d.escapes++; d.best = Math.max(d.best, gain);
+    d.bestA[A.id] = Math.max(d.bestA[A.id] || 0, gain);
+    let newly = null;
+    for (const B of ARENAS) if (B.unlock && B.unlock.from === A.id && me.escaped && gain >= B.unlock.loot && !d.unlocked.includes(B.id)) { d.unlocked.push(B.id); newly = B; }
+    Store.save();
+    const nx = ARENAS[A.no] && d.unlocked.includes(ARENAS[A.no].id) ? ARENAS[A.no] : null;
+    this.nextArena = nx;
+    this.$('nextBtn').classList.toggle('hidden', !nx);
+    if (nx) this.$('nextBtn').textContent = nx.name + ' ›';
+    this.$('resArena').textContent = `BÖLÜM ${A.no} · ${A.name}`; this.$('resArena').style.setProperty('--ac', A.theme.neonA);
+    const un = this.$('resUnlock'); un.classList.toggle('hidden', !newly);
+    if (newly) { un.textContent = '🔓 YENİ BÖLÜM AÇILDI: ' + newly.name; setTimeout(() => { this.game.audio.buy(); vib([30, 40, 30]); }, 900); }
+    else if (A.no < ARENAS.length && !nx && me.escaped) { const B = ARENAS[A.no]; un.classList.remove('hidden'); un.textContent = `${B.name} için ${fmt(B.unlock.loot)}+ ile kaç!`; }
     const title = this.$('resTitle');
     title.className = 'res-title ' + (me.escaped ? 'win' : 'lose');
     title.textContent = me.escaped ? 'KAÇTIN!' : 'PORTAL KAPANDI!';
@@ -2245,6 +2687,7 @@ class Game {
     this.ui = new UI(this);
     this.setupDemo();
     this.ui.show('menu');
+    this.setupInstall();
     const onResize = () => { this.layoutApp(); this.renderer.resize(); };
     window.addEventListener('resize', onResize);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
@@ -2276,6 +2719,28 @@ class Game {
     this.rotated = a.classList.contains('rot');
     a.style.setProperty('--u', Math.min(h / 100, w / 178) + 'px');
   }
+  /** PWA: servis çalışanı + "Ana ekrana ekle" desteği. Desteklenmeyen ortamlarda sessizce kapanır. */
+  setupInstall() {
+    const standalone = (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone;
+    this.ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const btn = document.getElementById('installBtn');
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (_) { /* korumalı çerçeve */ }
+    }
+    if (standalone) return;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.deferredPrompt = e; btn.classList.remove('hidden'); });
+    window.addEventListener('appinstalled', () => { this.deferredPrompt = null; btn.classList.add('hidden'); this.ui.toast('Yüklendi! Ana ekrandan oynayabilirsin.'); });
+    if (this.ios && location.protocol === 'https:') btn.classList.remove('hidden');
+  }
+  install() {
+    this.audio.unlock(); this.audio.click();
+    if (this.deferredPrompt) {
+      const pr = this.deferredPrompt; this.deferredPrompt = null;
+      try { pr.prompt(); if (pr.userChoice) pr.userChoice.then(r => { if (r && r.outcome !== 'accepted') document.getElementById('installBtn').classList.remove('hidden'); }); } catch (_) { /* yok */ }
+      document.getElementById('installBtn').classList.add('hidden');
+    } else if (this.ios) this.ui.toast('Safari: Paylaş ⬆ → "Ana Ekrana Ekle"');
+    else this.ui.toast('Tarayıcı menüsünden "Uygulamayı yükle"yi seç');
+  }
   /** Android'de tam ekran + yatay kilidi dener; izin verilmezse sessizce geçer. */
   tryLandscape() {
     if (!this.isTouch) return;
@@ -2294,23 +2759,25 @@ class Game {
       p.input = new BotBrain(b.kind, (i + 1) * 31 + ((Math.random() * 1000) | 0)); return p;
     });
   }
+  currentArena() { const d = Store.data; return d.unlocked.includes(d.arena) ? arenaById(d.arena) : ARENAS[0]; }
   setupDemo() {
-    this.engine.setup(this.makeBots(0), (Math.random() * 4294967296) >>> 0);
+    this.engine.setup(this.makeBots(0), (Math.random() * 4294967296) >>> 0, this.currentArena());
     this.engine.state = 'playing'; this.acc = 0; this.demoRestart = 0;
   }
   startRound() {
     this.audio.unlock(); this.tryLandscape();
     const d = Store.data, skin = SKINS.find(s => s.id === d.skin) || SKINS[0], trail = TRAILS.find(t => t.id === d.trail) || TRAILS[0];
     const me = new Player(0, 'SEN', skin, trail.colors, '#2ef2ff', true); me.input = this.local;
-    this.engine.setup([me].concat(this.makeBots(1)), (Math.random() * 4294967296) >>> 0);
+    this.engine.setup([me].concat(this.makeBots(1)), (Math.random() * 4294967296) >>> 0, this.currentArena());
     this.local.reset(); this.renderer.resetRound(); this.acc = 0;
     this.state = 'countdown'; this.countdown = 3;
     this.ui.show(null); this.ui.showSkip(false); this.audio.count();
   }
   openMenu(resetDemo) { if (resetDemo) { this.setupDemo(); this.renderer.resetRound(); } this.state = 'menu'; this.ui.showSkip(false); this.ui.show('menu'); this.ui.updateMenu(); }
   openShop() { this.state = 'shop'; this.ui.show('shop'); this.ui.renderShop(); }
+  openLevels() { this.state = 'levels'; this.ui.show('levels'); this.ui.renderLevels(); }
   toggleSound() { Store.data.muted = !Store.data.muted; Store.save(); this.audio.setMuted(Store.data.muted); this.ui.updateSound(); if (!Store.data.muted) this.audio.click(); }
-  isDemo() { return this.state === 'menu' || this.state === 'shop'; }
+  isDemo() { return this.state === 'menu' || this.state === 'shop' || this.state === 'levels'; }
   simulate(dt, quiet) {
     const e = this.engine;
     if (e.hitStop > 0) { e.hitStop -= dt; return; }
@@ -2338,6 +2805,12 @@ class Game {
       case 'laserOn': A.laserOn(); break;
       case 'laserHit': A.laserHit(isMe(ev.pid) ? 1 : 0.4); if (isMe(ev.pid)) vib(60); break;
       case 'portalOpen': A.portalOpen(); vib([30, 60, 30]); break;
+      case 'ventOn': {
+        if (this.time - (this._fireT || 0) < 0.25) break; this._fireT = this.time;
+        const me = P.find(p => p.isLocal), near = me && !me.escaped && Math.hypot(me.x - ev.x, me.y - ev.y) < 260;
+        A.fire(near ? 1 : 0.35); break;
+      }
+      case 'wellOn': A.wellOn(); break;
       case 'escape': if (isMe(ev.pid)) { A.escape(); vib([40, 40, 90]); this.ui.showSkip(true); } else A.botEscape(); break;
       case 'second': if (ev.t <= 10 && ev.t > 0) A.heartbeat(ev.t); break;
       case 'burn': if (isMe(ev.pid) && ev.amount > 0) A.burn(); break;
@@ -2358,7 +2831,8 @@ class Game {
     if (!(dt > 0)) dt = 0; dt = Math.min(dt, 0.1);
     this.time += dt;
     const st = this.state;
-    if (st === 'menu' || st === 'shop') {
+    if (st === 'menu' || st === 'shop' || st === 'levels') {
+      if (this.engine.arena !== this.currentArena() && st === 'menu') this.setupDemo();
       if (this.engine.state === 'playing') this.simulate(dt, true);
       else { this.demoRestart += dt; if (this.demoRestart > 2.5) this.setupDemo(); }
     } else if (st === 'countdown') {
@@ -2384,7 +2858,7 @@ class Game {
 window.addEventListener('load', () => {
   const game = new Game();
   // Hata ayıklama / ileride çok oyunculu entegrasyonu için dışa açık modüller
-  window.SonCikis = { game, GameEngine, BotBrain, LocalInput, RemoteInput, InputSource, Renderer, CFG };
+  window.SonCikis = { game, GameEngine, BotBrain, LocalInput, RemoteInput, InputSource, Renderer, CFG, ARENAS, drawRunner, glowSprite, Store };
 });
 })();
 </script>
