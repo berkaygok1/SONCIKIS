@@ -45,15 +45,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   background:rgba(10,16,32,.88);border:1px solid rgba(46,242,255,.45)}
 .icon-btn svg{width:60%;height:60%}
 .icon-btn.muted .wave{display:none}.icon-btn:not(.muted) .xmark{display:none}
-.logo{text-align:center;line-height:.9;position:relative}
-.logo::before{content:"";position:absolute;left:50%;top:55%;width:calc(var(--u)*80);height:calc(var(--u)*46);transform:translate(-50%,-50%);
-  background:radial-gradient(ellipse,rgba(46,242,255,.22),rgba(198,75,255,.1) 45%,transparent 70%);z-index:-1}
-.logo-top{font-size:calc(var(--u)*7.5);font-weight:900;letter-spacing:.42em;padding-left:.42em;color:var(--cyan);
-  text-shadow:0 0 calc(var(--u)*2) rgba(46,242,255,.9),0 0 calc(var(--u)*6) rgba(46,242,255,.5)}
-.logo-main{font-size:calc(var(--u)*19);font-weight:900;letter-spacing:.02em;font-style:italic;
-  background:linear-gradient(180deg,#fff7c9 0%,#ffd23f 40%,#ff9a1f 75%,#d96200 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 calc(var(--u)*.8) 0 #5a2600) drop-shadow(0 0 calc(var(--u)*3) rgba(255,170,40,.55))}
-.logo-sub{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*2.8);font-weight:800;letter-spacing:.3em;color:#c9a2ff;text-shadow:0 0 calc(var(--u)*2) rgba(198,75,255,.8)}
+.logo{position:relative;width:100%;display:flex;justify-content:center}
+.logo::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--u)*84);height:calc(var(--u)*40);transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse,rgba(46,242,255,.16),rgba(198,75,255,.08) 45%,transparent 70%);z-index:-1}
+.logo-svg{width:calc(var(--u)*80);max-width:100%;height:auto;display:block;overflow:visible}
 #preview{width:100%;max-width:calc(var(--u)*70);height:calc(var(--u)*32);display:block}
 .rules{width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
 .rule{display:flex;align-items:center;gap:calc(var(--u)*2.6);padding:calc(var(--u)*1.2) calc(var(--u)*2.8);border-radius:calc(var(--u)*2.6);
@@ -201,6 +196,8 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   border:1px solid rgba(255,255,255,.08);font-size:calc(var(--u)*3);font-weight:800;white-space:nowrap;overflow:hidden}
 .ol-p i{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;background:var(--green);box-shadow:0 0 calc(var(--u)*1.5) var(--green);flex:0 0 auto}
 .ol-p.bot{color:#6f7d9c}.ol-p.bot i{background:#3a4560;box-shadow:none}
+.ol-p.wait{color:#ffd36b}.ol-p.wait i{background:#ffd36b;box-shadow:0 0 calc(var(--u)*1.5) #ffd36b;animation:olpulse .8s ease-in-out infinite alternate}
+@keyframes olpulse{from{opacity:.35}to{opacity:1}}
 .ol-status{width:100%;font-size:calc(var(--u)*2.7);color:#a9b8d8;line-height:1.4;text-align:center}
 .ol-status.err{color:#ff8a9a}
 #menu .row2>button{font-size:calc(var(--u)*3.1)}
@@ -229,9 +226,93 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     </div>
     <div class="col">
       <div class="logo">
-        <div class="logo-top">SON</div>
-        <div class="logo-main">ÇIKIŞ</div>
-        <div class="logo-sub">45 SANİYE • KAP • ÇAL • KAÇ</div>
+        <svg class="logo-svg" viewBox="0 0 600 320" role="img" aria-label="SON ÇIKIŞ">
+          <defs>
+            <linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffbe0"/><stop offset=".32" stop-color="#ffe066"/><stop offset=".55" stop-color="#ffb31f"/><stop offset=".8" stop-color="#ff7a0f"/><stop offset="1" stop-color="#b84300"/>
+            </linearGradient>
+            <linearGradient id="lgRim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8a4a00"/><stop offset=".25" stop-color="#ffd23f"/><stop offset=".5" stop-color="#fff6c4"/><stop offset=".75" stop-color="#ffb31f"/><stop offset="1" stop-color="#8a4a00"/>
+            </linearGradient>
+            <radialGradient id="lgVortex" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#b8fbff"/><stop offset=".45" stop-color="#21c8f0"/><stop offset=".78" stop-color="#3a2a9e"/><stop offset="1" stop-color="#160a40"/>
+            </radialGradient>
+            <linearGradient id="lgBeam" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#5ff6ff" stop-opacity=".55"/><stop offset=".6" stop-color="#7a5cff" stop-opacity=".12"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lgShine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lgRibbon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#c64bff" stop-opacity="0"/><stop offset=".15" stop-color="#8f3dff"/><stop offset=".5" stop-color="#c64bff"/><stop offset=".85" stop-color="#8f3dff"/><stop offset="1" stop-color="#c64bff" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="lgGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="lgSoft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+            <text id="lgWord" x="300" y="206" text-anchor="middle" font-size="148" font-weight="900" textLength="452" lengthAdjust="spacingAndGlyphs">ÇIKIŞ</text>
+            <clipPath id="lgWordClip"><use href="#lgWord"/></clipPath>
+            <clipPath id="lgTopHalf"><rect x="0" y="0" width="600" height="146"/></clipPath>
+            <clipPath id="lgBackHalf"><rect x="0" y="0" width="600" height="226"/></clipPath>
+            <clipPath id="lgFrontHalf"><rect x="0" y="226" width="600" height="100"/></clipPath>
+          </defs>
+
+          <!-- portal ışık sütunu ve hale -->
+          <ellipse cx="300" cy="226" rx="250" ry="66" fill="#21c8f0" opacity=".35" filter="url(#lgSoft)"/>
+          <path d="M95 226 L140 30 L460 30 L505 226 Z" fill="url(#lgBeam)"/>
+
+          <!-- portal: arka yarı -->
+          <g clip-path="url(#lgBackHalf)">
+            <ellipse cx="300" cy="226" rx="226" ry="58" fill="url(#lgVortex)"/>
+            <g transform="translate(300 226) scale(1 .257)">
+              <g>
+                <circle r="190" fill="none" stroke="#9ff8ff" stroke-width="7" stroke-dasharray="160 90 60 110" opacity=".75"/>
+                <circle r="140" fill="none" stroke="#c9a2ff" stroke-width="9" stroke-dasharray="120 70 40 90" opacity=".7"/>
+                <circle r="88" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="70 50" opacity=".8"/>
+                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/>
+              </g>
+            </g>
+            <ellipse cx="300" cy="226" rx="226" ry="58" fill="none" stroke="url(#lgRim)" stroke-width="11"/>
+          </g>
+
+          <!-- hız çizgileri -->
+          <g stroke-linecap="round" opacity=".9">
+            <path d="M18 116 H92" stroke="#2ef2ff" stroke-width="6"/>
+            <path d="M40 140 H84" stroke="#ffd23f" stroke-width="6"/>
+            <path d="M8 164 H74" stroke="#c64bff" stroke-width="6"/>
+            <path d="M498 76 H584" stroke="#2ef2ff" stroke-width="6"/>
+            <path d="M526 98 H578" stroke="#ffd23f" stroke-width="6"/>
+          </g>
+
+          <!-- SON -->
+          <g filter="url(#lgGlow)">
+            <path d="M150 56 H224 M376 56 H450" stroke="#2ef2ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M232 46 l-9 10 l9 10 M368 46 l9 10 l-9 10" stroke="#2ef2ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="300" y="72" text-anchor="middle" font-size="46" font-weight="900" letter-spacing="14" fill="#c8fdff" stroke="#2ef2ff" stroke-width="1.5" textLength="118" lengthAdjust="spacingAndGlyphs">SON</text>
+          </g>
+
+          <!-- ÇIKIŞ: kabartma, dış çizgi, altın dolgu, parlama -->
+          <g transform="skewX(-9) translate(34 0)">
+            <use href="#lgWord" transform="translate(0 9)" fill="#3d1400" stroke="#3d1400" stroke-width="18" stroke-linejoin="round"/>
+            <use href="#lgWord" fill="#1d0a00" stroke="#1d0a00" stroke-width="16" stroke-linejoin="round"/>
+            <use href="#lgWord" fill="url(#lgGold)" stroke="#ffe48a" stroke-width="2" stroke-linejoin="round"/>
+            <g clip-path="url(#lgTopHalf)"><use href="#lgWord" fill="#ffffff" opacity=".28"/></g>
+            <g clip-path="url(#lgWordClip)">
+              <rect x="-160" y="40" width="120" height="220" fill="url(#lgShine)" transform="skewX(-20)">
+                <animate attributeName="x" values="-160;760;760" keyTimes="0;.45;1" dur="4.2s" repeatCount="indefinite"/>
+              </rect>
+            </g>
+          </g>
+
+          <!-- portal: ön yarı (harflerin önünden geçer) -->
+          <g clip-path="url(#lgFrontHalf)">
+            <ellipse cx="300" cy="226" rx="226" ry="58" fill="none" stroke="#1d0a00" stroke-width="17"/>
+            <ellipse cx="300" cy="226" rx="226" ry="58" fill="none" stroke="url(#lgRim)" stroke-width="11"/>
+            <ellipse cx="300" cy="229" rx="226" ry="58" fill="none" stroke="#fff6c4" stroke-width="2" opacity=".6"/>
+          </g>
+
+          <!-- alt şerit -->
+          <path d="M60 272 H540 L528 304 H48 Z" fill="url(#lgRibbon)" opacity=".92"/>
+          <text x="294" y="296" text-anchor="middle" font-size="21" font-weight="900" letter-spacing="5" fill="#ffffff" textLength="400" lengthAdjust="spacing">45 SANİYE • KAP • ÇAL • KAÇ</text>
+        </svg>
       </div>
       <canvas id="preview"></canvas>
     </div>
@@ -2748,6 +2829,7 @@ class UI {
   constructor(game) {
     this.game = game; this.shopTab = 'skin'; this.anim = null; this.toastT = 0;
     const $ = id => document.getElementById(id); this.$ = $;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.logo-svg').forEach(v => v.pauseAnimations && v.pauseAnimations());
     $('playBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.startRound(); });
     $('shopBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openShop(); });
     $('shopBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
@@ -2807,16 +2889,18 @@ class UI {
   showRoomCode(code) { this.$('roomCode').textContent = code; this.$('roomCodeBox').classList.remove('hidden'); }
   renderLobby(info, isHost) {
     const box = this.$('olPlayers'); box.innerHTML = '';
+    const pend = info.pending || [];
     for (let i = 0; i < 6; i++) {
-      const el = document.createElement('div'), nm = info.players[i];
-      el.className = 'ol-p' + (nm ? '' : ' bot');
-      const dot = document.createElement('i'); el.append(dot, document.createTextNode(nm ? (i === 0 ? '👑 ' : '') + nm : 'Bot'));
+      const el = document.createElement('div'), nm = info.players[i], pn = !nm && pend[i - info.players.length];
+      el.className = 'ol-p' + (nm ? '' : pn ? ' wait' : ' bot');
+      const dot = document.createElement('i'); el.append(dot, document.createTextNode(nm ? (i === 0 ? '👑 ' : '') + nm : pn ? pn + ' bağlanıyor…' : 'Bot'));
       box.append(el);
     }
     const humans = info.players.length;
     if (isHost) {
       this.$('startOnline').classList.toggle('hidden', humans < 2);
-      this.onlineStatus(humans < 2 ? 'Kodu paylaş, oyuncuların katılmasını bekle…' : `${humans} oyuncu hazır • Arena: ${info.arena}. Başlatabilirsin!`);
+      const mode = this.game.modeDef ? ' • ' + this.game.modeDef().name : '';
+      this.onlineStatus(pend.length ? `${pend.join(', ')} bağlanıyor…` : humans < 2 ? 'Kodu paylaş ve bu ekranda kal: oyun açık değilse kimse katılamaz.' : `${humans} oyuncu hazır • ${info.arena}${mode}. Başlatabilirsin!`);
     } else this.onlineStatus(`Bağlandın! ${humans} oyuncu • Arena: ${info.arena}. Oda sahibinin başlatması bekleniyor…`);
   }
   updateSound() { this.$('menuSound').classList.toggle('muted', this.game.audio.muted); }
@@ -3015,6 +3099,7 @@ class UI {
 const NET = {
   API: (/\.vercel\.app$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? '/api/room' : 'https://soncikis.vercel.app/api/room',
   ICE: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }],
+  JOIN_WAIT: 90, CONNECT_WAIT: 20,
   SNAP_DT: 1 / 20, INPUT_DT: 1 / 30, MAX_REMOTE: 5,
 };
 const PH = ['idle', 'warn', 'active'], WPH = ['idle', 'pull'];
@@ -3029,7 +3114,19 @@ async function signal(op, data) {
   if (!res.ok || j.error) throw new Error(j.error || ('Sunucu hatası ' + res.status));
   return j;
 }
-function iceDone(pc, ms = 2500) {
+/** STUN + (sunucuda ayarlıysa) TURN listesi; oturum başına bir kez alınır. */
+let iceMemo = null;
+function iceServers() {
+  if (!iceMemo) iceMemo = signal('ice', {}).then(r => (Array.isArray(r.iceServers) ? r.iceServers : []), () => [])
+    .then(turn => ({ list: NET.ICE.concat(turn), turn: turn.length > 0 }));
+  return iceMemo;
+}
+function netFailHint(turn) {
+  return turn ? 'Bağlantı kurulamadı. İkinizin de interneti açık mı? Tekrar dene.'
+    : 'Doğrudan bağlantı kurulamadı. Mobil veri (operatör) ağları bunu sık engeller: ikiniz de aynı Wi‑Fi\'ye bağlanıp tekrar deneyin.';
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function iceDone(pc, ms = 3000) {
   return new Promise(res => {
     if (pc.iceGatheringState === 'complete') return res();
     const t = setTimeout(res, ms);
@@ -3091,10 +3188,17 @@ function smoothMirror(e, dt) {
 
 /** Oda sahibi: odayı açar, katılımcıları kabul eder, motoru yayınlar. */
 class NetHost {
-  constructor(game) { this.game = game; this.peers = new Map(); this.pending = new Set(); this.code = null; this.inMatch = false; this.outbox = []; this.snapT = 0; this.closed = false; }
+  constructor(game) {
+    this.game = game; this.peers = new Map(); this.pending = new Map(); this.code = null; this.inMatch = false; this.outbox = []; this.snapT = 0; this.closed = false;
+    this.failures = 0;
+    // Telefon oyunu arka plana alınca zamanlayıcılar durur; geri dönünce bekletmeden sor.
+    this.onVis = () => { if (document.visibilityState === 'visible' && this.wake) this.wake(); };
+    document.addEventListener('visibilitychange', this.onVis);
+  }
   get connected() { return [...this.peers.values()].filter(p => p.ready); }
   async open(name) {
-    const r = await signal('create', { name }); this.code = r.code; this.name = name;
+    const [r, ice] = await Promise.all([signal('create', { name }), iceServers()]);
+    this.code = r.code; this.name = name; this.ice = ice;
     this.loop(); return this.code;
   }
   async loop() {
@@ -3102,39 +3206,70 @@ class NetHost {
       if (!this.inMatch) {
         try {
           const r = await signal('poll', { code: this.code, open: this.connected.length < NET.MAX_REMOTE });
-          for (const s of r.slots) if (!this.peers.has(s.cid) && !this.pending.has(s.cid) && this.connected.length + this.pending.size < NET.MAX_REMOTE) this.accept(s);
-        } catch (err) { this.game.ui.onlineStatus('Oda bağlantısı: ' + err.message, true); }
+          if (this.closed) return;
+          for (const s of r.slots) {
+            if (this.peers.has(s.cid) || this.pending.has(s.cid)) continue;
+            if (this.connected.length + this.pending.size < NET.MAX_REMOTE) this.accept(s);
+          }
+          if (this.pollErr) { this.pollErr = false; this.broadcastLobby(); }
+        } catch (err) {
+          if (this.closed) return;
+          this.pollErr = true;
+          this.game.ui.onlineStatus('Oda bağlantısı: ' + err.message, true);
+          if (/kapandı/.test(err.message)) { this.game.leaveNet(); this.game.ui.onlineStatus('Oda süresi doldu ya da kapandı. Yeni oda kur.', true); return; }
+        }
       }
-      await new Promise(r => setTimeout(r, 1200));
+      await new Promise(r => { this.wake = r; setTimeout(r, document.visibilityState === 'visible' ? 1000 : 3000); });
+      this.wake = null;
     }
   }
+  pendingNames() { return [...this.pending.values()].map(p => p.name); }
   async accept(s) {
-    this.pending.add(s.cid);
-    const pc = new RTCPeerConnection({ iceServers: NET.ICE }), peer = { cid: s.cid, slot: s.slot, name: s.name, pc, ch: {}, ready: false, input: new RemoteInput() };
-    const fail = () => { if (this.pending.has(s.cid)) { this.pending.delete(s.cid); try { pc.close(); } catch (_) { /* yok */ } signal('free', { code: this.code, slot: s.slot, cid: s.cid }).catch(() => {}); } };
-    const timer = setTimeout(fail, 25000);
+    const pc = new RTCPeerConnection({ iceServers: this.ice.list }), peer = { cid: s.cid, slot: s.slot, name: s.name, pc, ch: {}, ready: false, input: new RemoteInput() };
+    this.pending.set(s.cid, peer);
+    signal('take', { code: this.code, slot: s.slot, cid: s.cid }).catch(() => {});
+    this.game.ui.toast(s.name + ' katılıyor…'); this.game.audio.click();
+    this.broadcastLobby();
+    const fail = () => {
+      if (!this.pending.has(s.cid)) return;
+      this.pending.delete(s.cid); peer.gone = true;
+      try { pc.close(); } catch (_) { /* yok */ }
+      signal('free', { code: this.code, slot: s.slot, cid: s.cid }).catch(() => {});
+      if (this.closed) return;
+      this.failures++;
+      this.game.ui.toast(s.name + ' bağlanamadı');
+      this.broadcastLobby();
+      this.game.ui.onlineStatus(s.name + ' bağlanamadı. ' + netFailHint(this.ice.turn), true);
+    };
+    const timer = setTimeout(fail, (NET.CONNECT_WAIT + 8) * 1000);
     pc.ondatachannel = ev => {
       const ch = ev.channel; peer.ch[ch.label] = ch;
       ch.onmessage = m => this.onMessage(peer, m.data);
       ch.onclose = () => this.drop(peer);
     };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.drop(peer); };
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState !== 'failed' && pc.connectionState !== 'closed') return;
+      if (peer.ready) this.drop(peer); else { clearTimeout(timer); fail(); }
+    };
+    peer._timer = timer;
     try {
       await pc.setRemoteDescription(s.offer);
       await pc.setLocalDescription(await pc.createAnswer());
       await iceDone(pc);
+      if (peer.gone) return;
       await signal('answer', { code: this.code, cid: s.cid, answer: pc.localDescription });
-      peer._timer = timer; this.peers.set(s.cid, peer); this.pending.delete(s.cid);
     } catch (_) { clearTimeout(timer); fail(); }
   }
   onMessage(peer, data) {
     let m; try { m = JSON.parse(data); } catch (_) { return; }
     if (m.t === 'hello') {
+      if (peer.ready || peer.gone) return;
       clearTimeout(peer._timer); peer.ready = true;
+      this.pending.delete(peer.cid); this.peers.set(peer.cid, peer);
       peer.name = String(m.name || peer.name).slice(0, 14) || 'Oyuncu';
       peer.skin = SKINS.find(s => s.id === m.skin) || SKINS[0]; peer.trail = (TRAILS.find(t => t.id === m.trail) || TRAILS[0]).colors;
       signal('free', { code: this.code, slot: peer.slot, cid: peer.cid }).catch(() => {});
-      this.broadcastLobby(); this.game.audio.botEscape();
+      this.broadcastLobby(); this.game.audio.botEscape(); this.game.ui.toast(peer.name + ' katıldı!');
     } else if (m.t === 'i') peer.input.setMove(+m.x || 0, +m.y || 0);
     else if (m.t === 'd') peer.input.queueDash(m.ax, m.ay);
   }
@@ -3147,7 +3282,11 @@ class NetHost {
     this.broadcastLobby();
   }
   lobbyInfo() { return { t: 'lobby', players: [this.name].concat(this.connected.map(p => p.name)), arena: this.game.currentArena().name }; }
-  broadcastLobby() { const info = this.lobbyInfo(); for (const p of this.connected) sendJ(p.ch.rel, info); this.game.ui.renderLobby(info, true); }
+  broadcastLobby() {
+    if (this.closed) return;
+    const info = this.lobbyInfo(); for (const p of this.connected) sendJ(p.ch.rel, info);
+    if (this.game.net === this) this.game.ui.renderLobby(Object.assign({ pending: this.pendingNames() }, info), true);
+  }
   /** Maç kadrosu: oda sahibi + bağlı oyuncular + botlar (toplam 6). */
   buildRoster(me) {
     const humans = this.connected, players = [me];
@@ -3177,9 +3316,10 @@ class NetHost {
   }
   endMatch() { this.inMatch = false; for (const h of this.connected) h.player = null; this.broadcastLobby(); }
   close() {
-    this.closed = true;
+    this.closed = true; document.removeEventListener('visibilitychange', this.onVis); if (this.wake) this.wake();
     for (const p of [...this.peers.values()]) { sendJ(p.ch.rel, { t: 'bye' }); try { p.pc.close(); } catch (_) { /* yok */ } }
-    this.peers.clear();
+    for (const p of [...this.pending.values()]) { clearTimeout(p._timer); try { p.pc.close(); } catch (_) { /* yok */ } }
+    this.peers.clear(); this.pending.clear();
     if (this.code) signal('close', { code: this.code }).catch(() => {});
   }
 }
@@ -3189,24 +3329,59 @@ class NetClient {
   constructor(game) { this.game = game; this.cid = randId(); this.inputT = 0; this.closed = false; }
   async join(code, name) {
     this.code = code.toUpperCase(); this.name = name;
-    const pc = this.pc = new RTCPeerConnection({ iceServers: NET.ICE });
+    const ui = this.game.ui, say = msg => { if (!this.closed) ui.onlineStatus(msg); };
+    say('Bağlantı hazırlanıyor…');
+    const ice = this.ice = await iceServers();
+    if (this.closed) return;
+    const pc = this.pc = new RTCPeerConnection({ iceServers: ice.list });
     this.rel = pc.createDataChannel('rel');
     this.fast = pc.createDataChannel('fast', { ordered: false, maxRetransmits: 0 });
     for (const ch of [this.rel, this.fast]) ch.onmessage = m => this.onMessage(m.data);
-    this.rel.onclose = () => this.lost();
+    this.rel.onclose = () => { if (this.linked) this.lost(); };
     await pc.setLocalDescription(await pc.createOffer());
     await iceDone(pc);
-    await signal('join', { code: this.code, cid: this.cid, name, offer: pc.localDescription });
-    this.game.ui.onlineStatus('Oda sahibinden yanıt bekleniyor…');
-    let ans = null;
-    for (let i = 0; i < 30 && !ans && !this.closed; i++) { await new Promise(r => setTimeout(r, 800)); ans = (await signal('getAnswer', { code: this.code, cid: this.cid })).answer; }
-    if (!ans) throw new Error('Oda sahibi yanıt vermedi');
+    if (this.closed) return;
+    const j = await signal('join', { code: this.code, cid: this.cid, name, offer: pc.localDescription });
+    this.slot = j.slot;
+    const host = j.host || 'Oda sahibi';
+    // 1) Oda sahibinin isteği alıp yanıtlamasını bekle (oyunu açık olmalı).
+    let ans = null, taken = false;
+    const t0 = performance.now();
+    while (!ans && !this.closed) {
+      const left = Math.max(0, Math.ceil(NET.JOIN_WAIT - (performance.now() - t0) / 1000));
+      if (left <= 0) break;
+      let r = null;
+      try { r = await signal('getAnswer', { code: this.code, cid: this.cid, slot: this.slot }); }
+      catch (err) { if (/kapandı/.test(err.message)) throw new Error('Oda kapandı. Oda sahibinden yeni kod iste.'); }
+      if (this.closed) return;
+      if (r) {
+        ans = r.answer; taken = taken || r.taken;
+        if (ans) break;
+        if (taken) say(`${host} isteğini aldı, bağlantı hazırlanıyor…`);
+        else if (r.hostAge != null && r.hostAge > 6) say(`${host} şu an oyunda görünmüyor. Kodu paylaştıktan sonra oyuna geri dönmesi gerekiyor. Bekleniyor… (${left} sn)`);
+        else say(`İstek gönderildi, oda sahibi (${host}) yanıtlıyor… (${left} sn)`);
+      }
+      await wait(700);
+    }
+    if (this.closed) return;
+    if (!ans) {
+      signal('leave', { code: this.code, cid: this.cid, slot: this.slot }).catch(() => {});
+      throw new Error(`${host} yanıt vermedi. Oyunu açık mı? Oda ekranında kalmasını söyleyip tekrar dene.`);
+    }
+    // 2) Doğrudan (WebRTC) bağlantı.
+    say(`${host} kabul etti! Bağlantı kuruluyor…`);
     await pc.setRemoteDescription(ans);
     await new Promise((res, rej) => {
-      const t = setTimeout(() => rej(new Error('Doğrudan bağlantı kurulamadı (ağın engelliyor olabilir)')), 15000);
-      const ok = () => { clearTimeout(t); res(); };
+      const bad = () => { clearTimeout(t); rej(new Error(netFailHint(ice.turn))); };
+      const t = setTimeout(bad, NET.CONNECT_WAIT * 1000);
+      const ok = () => { clearTimeout(t); pc.removeEventListener('connectionstatechange', st); res(); };
+      const st = () => { if (pc.connectionState === 'failed') bad(); };
+      pc.addEventListener('connectionstatechange', st);
       if (this.rel.readyState === 'open') ok(); else this.rel.addEventListener('open', ok);
     });
+    if (this.closed) return;
+    this.linked = true;
+    say('Bağlandı! Lobi bilgisi bekleniyor…');
     const d = Store.data;
     sendJ(this.rel, { t: 'hello', name, skin: d.skin, trail: d.trail });
   }
@@ -3226,7 +3401,10 @@ class NetClient {
     if (this.inputT <= 0) { this.inputT = NET.INPUT_DT; sendJ(this.fast, { t: 'i', x: r2(a.moveX), y: r2(a.moveY) }); }
   }
   lost() { if (this.closed) return; this.closed = true; try { this.pc.close(); } catch (_) { /* yok */ } this.game.onNetLost('Oda sahibiyle bağlantı koptu'); }
-  close() { this.closed = true; try { this.pc && this.pc.close(); } catch (_) { /* yok */ } }
+  close() {
+    if (!this.closed && this.slot && this.rel && this.rel.readyState !== 'open') signal('leave', { code: this.code, cid: this.cid, slot: this.slot }).catch(() => {});
+    this.closed = true; try { this.pc && this.pc.close(); } catch (_) { /* yok */ }
+  }
 }
 
 /* =====================================================================
@@ -3377,7 +3555,7 @@ class Game {
     const nick = this.ui.nick(); this.leaveNet();
     const net = this.net = new NetClient(this); this.mode = 'client';
     this.ui.renderOnline(); this.ui.onlineStatus('Odaya bağlanılıyor…');
-    try { await net.join(code, nick); if (this.net === net) this.ui.onlineStatus('Bağlandın! Oda sahibinin başlatması bekleniyor…'); }
+    try { await net.join(code, nick); }
     catch (err) { if (this.net === net) { this.leaveNet(); this.ui.onlineStatus(err.message, true); } }
   }
   leaveNet() { if (this.net) this.net.close(); this.net = null; this.mode = 'solo'; if (this.ui) this.ui.renderOnline(); }

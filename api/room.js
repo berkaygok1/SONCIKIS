@@ -21,6 +21,7 @@ const cors = {
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const cleanName = n => String(n || '').replace(/[^\p{L}\p{N} _.-]/gu, '').trim().slice(0, 14) || 'Oyuncu';
+const hostAge = room => (room && room.seen ? Math.round((Date.now() - room.seen) / 1000) : null);
 const sdpOk = d => d && typeof d === 'object' && (d.type === 'offer' || d.type === 'answer') && typeof d.sdp === 'string' && d.sdp.length < MAX_SDP;
 
 const k = {
@@ -29,8 +30,41 @@ const k = {
   answer: (c, id) => `room:${c}:ans:${id}`,
 };
 
+// ---- TURN (aktarma) sunucuları ----
+// Mobil operatör ağları (CGNAT) çoğu zaman doğrudan WebRTC bağlantısını engeller.
+// Vercel ortam değişkenleri ayarlıysa geçici TURN kimlik bilgileri dağıtılır:
+//   CF_TURN_KEY_ID + CF_TURN_API_TOKEN  → Cloudflare Realtime TURN (ücretsiz kota)
+//   ya da TURN_URLS (virgüllü) + TURN_USERNAME + TURN_CREDENTIAL → herhangi bir TURN sunucusu
+// Hiçbiri yoksa boş liste döner; oyun yalnızca STUN ile dener.
+let turnMemo = null;
+export async function turnServers(env = process.env, fetchFn = fetch) {
+  if (turnMemo && turnMemo.until > Date.now()) return turnMemo.list;
+  let list = [];
+  try {
+    if (env.CF_TURN_KEY_ID && env.CF_TURN_API_TOKEN) {
+      const r = await fetchFn(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(env.CF_TURN_KEY_ID)}/credentials/generate-ice-servers`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.CF_TURN_API_TOKEN}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ttl: 86400 }),
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const raw = Array.isArray(j.iceServers) ? j.iceServers : (j.iceServers ? [j.iceServers] : []);
+        list = raw.map(s => ({ ...s, urls: [].concat(s.urls || []).filter(u => !/:53(\?|$)/.test(u)) })).filter(s => s.urls.length);
+      }
+    } else if (env.TURN_URLS) {
+      const urls = env.TURN_URLS.split(',').map(u => u.trim()).filter(u => /^turns?:/.test(u));
+      if (urls.length) list = [{ urls, username: env.TURN_USERNAME || '', credential: env.TURN_CREDENTIAL || '' }];
+    }
+  } catch (_) { list = []; }
+  // Kimlik bilgileri 24 saat geçerli; 6 saatte bir yenile (başarısızsa 1 dk sonra tekrar dene).
+  turnMemo = { list, until: Date.now() + (list.length ? 6 * 3600e3 : 60e3) };
+  return list;
+}
+
 export async function handle(body, cache = getCache()) {
   const op = body && body.op;
+  if (op === 'ice') return json({ iceServers: await turnServers() });
   const code = String((body && body.code) || '').toUpperCase();
   if (op !== 'create' && !CODE_RE.test(code)) return json({ error: 'Geçersiz oda kodu' }, 400);
 
@@ -39,7 +73,7 @@ export async function handle(body, cache = getCache()) {
       for (let i = 0; i < 12; i++) {
         let c = ''; for (let j = 0; j < 4; j++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
         if (await cache.get(k.room(c))) continue;
-        await cache.set(k.room(c), { created: Date.now(), open: true, host: cleanName(body.name) }, { ttl: ROOM_TTL, name: 'soncikis-room' });
+        await cache.set(k.room(c), { created: Date.now(), seen: Date.now(), open: true, host: cleanName(body.name) }, { ttl: ROOM_TTL, name: 'soncikis-room' });
         return json({ code: c });
       }
       return json({ error: 'Oda kodu üretilemedi, tekrar dene' }, 503);
@@ -56,7 +90,7 @@ export async function handle(body, cache = getCache()) {
         await cache.set(k.slot(code, i), { cid: body.cid, name: cleanName(body.name), offer: body.offer, t: Date.now() }, { ttl: SLOT_TTL });
         await sleep(150);
         const check = await cache.get(k.slot(code, i));
-        if (check && check.cid === body.cid) return json({ slot: i });
+        if (check && check.cid === body.cid) return json({ slot: i, host: room.host, hostAge: hostAge(room) });
       }
       return json({ error: 'Oda dolu' }, 409);
     }
@@ -64,6 +98,7 @@ export async function handle(body, cache = getCache()) {
       const room = await cache.get(k.room(code));
       if (!room) return json({ error: 'Oda kapandı' }, 404);
       if (typeof body.open === 'boolean' && body.open !== room.open) room.open = body.open;
+      room.seen = Date.now();
       await cache.set(k.room(code), room, { ttl: ROOM_TTL });
       const slots = [];
       for (let i = 1; i <= MAX_SLOTS; i++) {
@@ -77,10 +112,29 @@ export async function handle(body, cache = getCache()) {
       await cache.set(k.answer(code, body.cid), body.answer, { ttl: SLOT_TTL });
       return json({ ok: true });
     }
-    case 'getAnswer': { // katılımcı: yanıt geldi mi?
+    case 'take': { // oda sahibi: teklifi aldım, yanıt hazırlanıyor (katılımcıya bilgi)
+      const i = Number(body.slot);
+      if (!(i >= 1 && i <= MAX_SLOTS) || !ID_RE.test(body.cid || '')) return json({ error: 'Geçersiz istek' }, 400);
+      const s = await cache.get(k.slot(code, i));
+      if (s && s.cid === body.cid && !s.taken) { s.taken = Date.now(); await cache.set(k.slot(code, i), s, { ttl: SLOT_TTL }); }
+      return json({ ok: true });
+    }
+    case 'getAnswer': { // katılımcı: yanıt geldi mi? Oda sahibi en son ne zaman göründü?
       if (!ID_RE.test(body.cid || '')) return json({ error: 'Geçersiz istek' }, 400);
-      const ans = await cache.get(k.answer(code, body.cid));
-      return json({ answer: ans || null });
+      const [room, ans] = await Promise.all([cache.get(k.room(code)), cache.get(k.answer(code, body.cid))]);
+      if (!room && !ans) return json({ error: 'Oda kapandı' }, 404);
+      let taken = false;
+      const i = Number(body.slot);
+      if (!ans && i >= 1 && i <= MAX_SLOTS) { const s = await cache.get(k.slot(code, i)); taken = !!(s && s.cid === body.cid && s.taken); }
+      return json({ answer: ans || null, taken, hostAge: hostAge(room) });
+    }
+    case 'leave': { // katılımcı: vazgeçti, kendi yuvasını boşalt
+      const i = Number(body.slot);
+      if (!(i >= 1 && i <= MAX_SLOTS) || !ID_RE.test(body.cid || '')) return json({ error: 'Geçersiz istek' }, 400);
+      const s = await cache.get(k.slot(code, i));
+      if (s && s.cid === body.cid) await cache.delete(k.slot(code, i));
+      await cache.delete(k.answer(code, body.cid));
+      return json({ ok: true });
     }
     case 'free': { // oda sahibi: bağlanan/ayrılan katılımcının yuvasını boşalt
       const i = Number(body.slot);
