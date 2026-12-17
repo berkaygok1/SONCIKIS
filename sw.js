@@ -7,7 +7,7 @@
      ya da oyunun başka bir yoldaki kopyasına dokunulmaz.
    - Kurulum önce ayrı bir hazırlık önbelleğine yazar; yalnızca başarılı olursa asıl önbelleğe aktarır,
      böylece başarısız bir güncelleme çalışan sürümün dosyalarını asla silmez. */
-const VERSION = 'v14';
+const VERSION = 'v15';
 const SCOPE = new URL(self.registration.scope).pathname;          // ör. /SONCIKIS/
 const PREFIX = 'soncikis:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;
@@ -42,9 +42,12 @@ function carryOver(url) {
 function promote() {
   return Promise.all([caches.open(STAGE), caches.open(CACHE)]).then(([s, c]) => s.keys().then(reqs =>
     Promise.all(reqs.map(r => c.match(r).then(old => ({ r, old })))).then(prev =>
-      Promise.all(reqs.map(r => s.match(r).then(res => { if (!res) throw new Error('Hazırlık önbelleği eksik'); return c.put(r, res); })))
-        .catch(err => Promise.all(prev.map(({ r, old }) => (old ? c.put(r, old) : c.delete(r)).catch(() => {})))
-          .then(() => { throw err; })))))
+      // Tüm yazmalar bitene kadar beklenir; geri alma ancak ondan sonra başlar (geç kalan bir yazma geri alınanı ezmesin).
+      Promise.allSettled(reqs.map(r => s.match(r).then(res => { if (!res) throw new Error('Hazırlık önbelleği eksik'); return c.put(r, res); })))
+        .then(results => {
+          const bad = results.find(x => x.status === 'rejected'); if (!bad) return;
+          return Promise.all(prev.map(({ r, old }) => (old ? c.put(r, old) : c.delete(r)).catch(() => {}))).then(() => { throw bad.reason; });
+        }))))
     .then(() => caches.delete(STAGE));
 }
 

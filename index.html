@@ -4343,7 +4343,7 @@ class NetClient {
     this.slot = j.slot;
     const host = j.host || 'Oda sahibi';
     // 1) Oda sahibinin isteği alıp yanıtlamasını bekle (oyunu açık olmalı).
-    let ans = null, taken = false;
+    let ans = null, taken = false, rejoins = 0;
     const t0 = performance.now();
     while (!ans && !this.closed) {
       const left = Math.max(0, Math.ceil(NET.JOIN_WAIT - (performance.now() - t0) / 1000));
@@ -4352,6 +4352,11 @@ class NetClient {
       try { r = await signal('getAnswer', { code: this.code, cid: this.cid, slot: this.slot }); }
       catch (err) { if (/kapandı/.test(err.message)) throw new Error('Oda kapandı. Oda sahibinden yeni kod iste.'); }
       if (this.closed) return;
+      if (r && r.lost && !r.answer && rejoins < 3) { // yuvamız aynı anda katılan biri tarafından ezildi: yeniden katıl
+        rejoins++; taken = false;
+        const j2 = await signal('join', { code: this.code, cid: this.cid, name, offer: pc.localDescription });
+        this.slot = j2.slot; continue;
+      }
       if (r) {
         ans = r.answer; taken = taken || r.taken;
         if (ans) break;

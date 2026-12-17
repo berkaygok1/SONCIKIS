@@ -137,10 +137,15 @@ export async function handle(body, cache = getCache()) {
       if (!ID_RE.test(body.cid || '')) return json({ error: 'Geçersiz istek' }, 400);
       const [room, ans] = await Promise.all([cache.get(k.room(code)), cache.get(k.answer(code, body.cid))]);
       if (!room && !ans) return json({ error: 'Oda kapandı' }, 404);
-      let taken = false;
+      let taken = false, lost = false;
       const i = Number(body.slot);
-      if (!ans && i >= 1 && i <= MAX_SLOTS) { const s = await cache.get(k.slot(code, i)); taken = !!(s && s.cid === body.cid && s.taken); }
-      return json({ answer: ans || null, taken, hostAge: hostAge(room) });
+      if (!ans && i >= 1 && i <= MAX_SLOTS) {
+        const s = await cache.get(k.slot(code, i));
+        taken = !!(s && s.cid === body.cid && s.taken);
+        // Önbellekte karşılaştır-ve-yaz yok: aynı anda katılan biri yuvayı ezdiyse katılımcı yeniden katılır.
+        lost = !!(s && s.cid !== body.cid);
+      }
+      return json({ answer: ans || null, taken, lost, hostAge: hostAge(room) });
     }
     case 'leave': { // katılımcı: vazgeçti, kendi yuvasını boşalt
       const i = Number(body.slot);
