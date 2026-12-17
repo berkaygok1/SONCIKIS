@@ -7,7 +7,7 @@
      ya da oyunun başka bir yoldaki kopyasına dokunulmaz.
    - Kurulum önce ayrı bir hazırlık önbelleğine yazar; yalnızca başarılı olursa asıl önbelleğe aktarır,
      böylece başarısız bir güncelleme çalışan sürümün dosyalarını asla silmez. */
-const VERSION = 'v9';
+const VERSION = 'v10';
 const SCOPE = new URL(self.registration.scope).pathname;          // ör. /SONCIKIS/
 const PREFIX = 'soncikis:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;
@@ -48,7 +48,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.delete(STAGE).catch(() => {})
     .then(() => Promise.all(ASSETS.map(url => fetch(url, { cache: 'reload' })
       .then(res => store(url, res, STAGE)).catch(() => false)
-      .then(ok => ok || carryOver(url))
+      .then(ok => ok || (url === CORE ? false : carryOver(url)))   // oyun sayfası taze inmek zorunda
       .then(ok => [url, ok]))))
     .then(results => {
       if (!results.some(([url, ok]) => url === CORE && ok)) {
