@@ -182,7 +182,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 #skipBtn{position:absolute;z-index:4;left:50%;bottom:calc(var(--u)*4);transform:translateX(-50%);padding:calc(var(--u)*2.2) calc(var(--u)*6);border-radius:999px;
   font-size:calc(var(--u)*3.6);font-weight:900;letter-spacing:.08em;color:#062014;background:linear-gradient(180deg,#9dffc6,#3dff8f);
   box-shadow:0 0 calc(var(--u)*6) rgba(61,255,143,.5),0 calc(var(--u)*.9) 0 #14713c;animation:pulse 1.2s infinite}
-@media (prefers-reduced-motion:reduce){.btn-primary,#skipBtn{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.row{opacity:1}}
 </style>
 </head>
 <body>
