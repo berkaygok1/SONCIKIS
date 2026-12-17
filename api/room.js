@@ -24,8 +24,14 @@ const cleanName = n => String(n || '').replace(/[^\p{L}\p{N} _.-]/gu, '').trim()
 const hostAge = room => (room && room.seen ? Math.round((Date.now() - room.seen) / 1000) : null);
 const sdpOk = d => d && typeof d === 'object' && (d.type === 'offer' || d.type === 'answer') && typeof d.sdp === 'string' && d.sdp.length < MAX_SDP;
 
+const KEY_RE = /^[a-f0-9]{32}$/;
+const newKey = () => { const b = new Uint8Array(16); crypto.getRandomValues(b); return [...b].map(x => x.toString(16).padStart(2, '0')).join(''); };
+// Oda sahibine özel işlemler: yalnızca odayı kurarken verilen gizli anahtarla yapılabilir.
+const HOST_OPS = new Set(['poll', 'answer', 'take', 'free', 'close']);
+
 const k = {
   room: c => `room:${c}`,
+  closed: c => `room:${c}:closed`,
   slot: (c, i) => `room:${c}:slot:${i}`,
   answer: (c, id) => `room:${c}:ans:${id}`,
 };
@@ -67,14 +73,21 @@ export async function handle(body, cache = getCache()) {
   if (op === 'ice') return json({ iceServers: await turnServers() });
   const code = String((body && body.code) || '').toUpperCase();
   if (op !== 'create' && !CODE_RE.test(code)) return json({ error: 'Geçersiz oda kodu' }, 400);
+  let hostRoom = null;
+  if (HOST_OPS.has(op)) {
+    hostRoom = await cache.get(k.room(code));
+    if (!hostRoom) return json({ error: 'Oda kapandı' }, 404);
+    if (!KEY_RE.test(body.key || '') || body.key !== hostRoom.key) return json({ error: 'Bu işlem yalnızca oda sahibine açık' }, 403);
+  }
 
   switch (op) {
     case 'create': {
       for (let i = 0; i < 12; i++) {
         let c = ''; for (let j = 0; j < 4; j++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
-        if (await cache.get(k.room(c))) continue;
-        await cache.set(k.room(c), { created: Date.now(), seen: Date.now(), open: true, host: cleanName(body.name) }, { ttl: ROOM_TTL, name: 'soncikis-room' });
-        return json({ code: c });
+        if (await cache.get(k.room(c)) || await cache.get(k.closed(c))) continue;
+        const key = newKey();
+        await cache.set(k.room(c), { created: Date.now(), seen: Date.now(), open: true, host: cleanName(body.name), key }, { ttl: ROOM_TTL, name: 'soncikis-room' });
+        return json({ code: c, key });
       }
       return json({ error: 'Oda kodu üretilemedi, tekrar dene' }, 503);
     }
@@ -95,11 +108,12 @@ export async function handle(body, cache = getCache()) {
       return json({ error: 'Oda dolu' }, 409);
     }
     case 'poll': { // oda sahibi: bekleyen katılma tekliflerini al ve odayı canlı tut
-      const room = await cache.get(k.room(code));
-      if (!room) return json({ error: 'Oda kapandı' }, 404);
+      const room = hostRoom;
       if (typeof body.open === 'boolean' && body.open !== room.open) room.open = body.open;
       room.seen = Date.now();
       await cache.set(k.room(code), room, { ttl: ROOM_TTL });
+      // Bu sorgu sürerken oda kapatıldıysa yukarıdaki yazma odayı geri getirmiş olabilir: geri al.
+      if (await cache.get(k.closed(code))) { await cache.delete(k.room(code)); return json({ error: 'Oda kapandı' }, 404); }
       const slots = [];
       for (let i = 1; i <= MAX_SLOTS; i++) {
         const s = await cache.get(k.slot(code, i));
@@ -144,6 +158,7 @@ export async function handle(body, cache = getCache()) {
       return json({ ok: true });
     }
     case 'close': {
+      await cache.set(k.closed(code), 1, { ttl: ROOM_TTL }); // önce işaret, sonra silme: eşzamanlı sorgu odayı diriltemez
       await cache.delete(k.room(code));
       for (let i = 1; i <= MAX_SLOTS; i++) await cache.delete(k.slot(code, i));
       return json({ ok: true });

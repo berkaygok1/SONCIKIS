@@ -3843,14 +3843,14 @@ class NetHost {
   get connected() { return [...this.peers.values()].filter(p => p.ready); }
   async open(name) {
     const [r, ice] = await Promise.all([signal('create', { name }), iceServers()]);
-    this.code = r.code; this.name = name; this.ice = ice;
+    this.code = r.code; this.key = r.key; this.name = name; this.ice = ice;
     this.loop(); return this.code;
   }
   async loop() {
     while (!this.closed) {
       if (!this.inMatch) {
         try {
-          const r = await signal('poll', { code: this.code, open: this.connected.length < NET.MAX_REMOTE });
+          const r = await signal('poll', { code: this.code, key: this.key, open: this.connected.length < NET.MAX_REMOTE });
           if (this.closed) return;
           for (const s of r.slots) {
             if (this.peers.has(s.cid) || this.pending.has(s.cid)) continue;
@@ -3872,14 +3872,14 @@ class NetHost {
   async accept(s) {
     const pc = new RTCPeerConnection({ iceServers: this.ice.list }), peer = { cid: s.cid, slot: s.slot, name: s.name, pc, ch: {}, ready: false, input: new RemoteInput() };
     this.pending.set(s.cid, peer);
-    signal('take', { code: this.code, slot: s.slot, cid: s.cid }).catch(() => {});
+    signal('take', { code: this.code, key: this.key, slot: s.slot, cid: s.cid }).catch(() => {});
     this.game.ui.toast(s.name + ' katılıyor…'); this.game.audio.click();
     this.broadcastLobby();
     const fail = () => {
       if (!this.pending.has(s.cid)) return;
       this.pending.delete(s.cid); peer.gone = true;
       try { pc.close(); } catch (_) { /* yok */ }
-      signal('free', { code: this.code, slot: s.slot, cid: s.cid }).catch(() => {});
+      signal('free', { code: this.code, key: this.key, slot: s.slot, cid: s.cid }).catch(() => {});
       if (this.closed) return;
       this.failures++;
       this.game.ui.toast(s.name + ' bağlanamadı');
@@ -3902,7 +3902,7 @@ class NetHost {
       await pc.setLocalDescription(await pc.createAnswer());
       await iceDone(pc);
       if (peer.gone) return;
-      await signal('answer', { code: this.code, cid: s.cid, answer: pc.localDescription });
+      await signal('answer', { code: this.code, key: this.key, cid: s.cid, answer: pc.localDescription });
     } catch (_) { clearTimeout(timer); fail(); }
   }
   onMessage(peer, data) {
@@ -3913,7 +3913,7 @@ class NetHost {
       this.pending.delete(peer.cid); this.peers.set(peer.cid, peer);
       peer.name = String(m.name || peer.name).slice(0, 14) || 'Oyuncu';
       peer.skin = SKINS.find(s => s.id === m.skin) || SKINS[0]; peer.trail = (TRAILS.find(t => t.id === m.trail) || TRAILS[0]).colors;
-      signal('free', { code: this.code, slot: peer.slot, cid: peer.cid }).catch(() => {});
+      signal('free', { code: this.code, key: this.key, slot: peer.slot, cid: peer.cid }).catch(() => {});
       this.broadcastLobby(); this.game.audio.botEscape(); this.game.ui.toast(peer.name + ' katıldı!');
     } else if (m.t === 'i') peer.input.setMove(+m.x || 0, +m.y || 0);
     else if (m.t === 'd') peer.input.queueDash(m.ax, m.ay);
@@ -3965,7 +3965,7 @@ class NetHost {
     for (const p of [...this.peers.values()]) { sendJ(p.ch.rel, { t: 'bye' }); try { p.pc.close(); } catch (_) { /* yok */ } }
     for (const p of [...this.pending.values()]) { clearTimeout(p._timer); try { p.pc.close(); } catch (_) { /* yok */ } }
     this.peers.clear(); this.pending.clear();
-    if (this.code) signal('close', { code: this.code }).catch(() => {});
+    if (this.code) signal('close', { code: this.code, key: this.key }).catch(() => {});
   }
 }
 

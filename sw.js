@@ -7,7 +7,7 @@
      ya da oyunun başka bir yoldaki kopyasına dokunulmaz.
    - Kurulum önce ayrı bir hazırlık önbelleğine yazar; yalnızca başarılı olursa asıl önbelleğe aktarır,
      böylece başarısız bir güncelleme çalışan sürümün dosyalarını asla silmez. */
-const VERSION = 'v11';
+const VERSION = 'v12';
 const SCOPE = new URL(self.registration.scope).pathname;          // ör. /SONCIKIS/
 const PREFIX = 'soncikis:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;
@@ -37,10 +37,14 @@ function carryOver(url) {
   }).then(hit => hit ? store(url, hit, STAGE) : false).catch(() => false);
 }
 
-/** Hazırlık önbelleğini asıl önbelleğe aktarır ve siler. */
+/** Hazırlık önbelleğini asıl önbelleğe aktarır ve siler. Bir kopya başarısız olursa önceden
+    yazılanlar eski hâline döndürülür: asıl önbellek yeni ve eski dosyaların karışımı olarak kalmaz. */
 function promote() {
-  return Promise.all([caches.open(STAGE), caches.open(CACHE)])
-    .then(([s, c]) => s.keys().then(reqs => Promise.all(reqs.map(r => s.match(r).then(res => res && c.put(r, res))))))
+  return Promise.all([caches.open(STAGE), caches.open(CACHE)]).then(([s, c]) => s.keys().then(reqs =>
+    Promise.all(reqs.map(r => c.match(r).then(old => ({ r, old })))).then(prev =>
+      Promise.all(reqs.map(r => s.match(r).then(res => { if (!res) throw new Error('Hazırlık önbelleği eksik'); return c.put(r, res); })))
+        .catch(err => Promise.all(prev.map(({ r, old }) => (old ? c.put(r, old) : c.delete(r)).catch(() => {})))
+          .then(() => { throw err; })))))
     .then(() => caches.delete(STAGE));
 }
 
@@ -55,7 +59,8 @@ self.addEventListener('install', e => {
         // yalnızca hazırlık önbelleği silinir; çalışan sürümün önbelleği olduğu gibi kalır
         return caches.delete(STAGE).catch(() => {}).then(() => { throw new Error('Oyun dosyası indirilemedi; güncelleme ertelendi.'); });
       }
-      return promote().then(() => self.skipWaiting());
+      return promote().then(() => self.skipWaiting(),
+        err => caches.delete(STAGE).catch(() => {}).then(() => { throw err; }));
     }));
 });
 
