@@ -1,54 +1,68 @@
 /* SON ÇIKIŞ — çevrimdışı oynanabilmesi için servis çalışanı.
-   - Sayfa: önce ağ (güncellemeler hemen gelsin), ağ yoksa önbellek.
+   - Sayfa: önce ağ (güncellemeler hemen gelsin), ağ yoksa ya da sunucu 5xx dönerse önbellek.
    - Oyun dosyaları (ASSETS): önce önbellekten anında, arka planda ağdan tazelenir.
    - Diğer istekler önbelleğe alınmaz (önbellek sınırsız büyümez).
-   Yalnızca başarılı (res.ok) yanıtlar saklanır; yalnızca bu oyunun eski önbellekleri silinir. */
-const PREFIX = 'soncikis-';
-const CACHE = PREFIX + 'v8';
+   - Yalnızca başarılı (res.ok) yanıtlar saklanır.
+   - Önbellek adları bu kurulumun yoluna (scope) özeldir: aynı alan adındaki başka uygulamalara
+     ya da oyunun başka bir yoldaki kopyasına dokunulmaz.
+   - Kurulum önce ayrı bir hazırlık önbelleğine yazar; yalnızca başarılı olursa asıl önbelleğe aktarır,
+     böylece başarısız bir güncelleme çalışan sürümün dosyalarını asla silmez. */
+const VERSION = 'v9';
+const SCOPE = new URL(self.registration.scope).pathname;          // ör. /SONCIKIS/
+const PREFIX = 'soncikis:' + SCOPE + ':';
+const CACHE = PREFIX + VERSION;
+const STAGE = CACHE + ':kurulum';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const CORE = './index.html';
-const ASSET_PATHS = new Set(ASSETS.map(a => new URL(a, self.registration.scope).pathname));
+const abs = a => new URL(a, self.registration.scope);
+const ASSET_PATHS = new Set(ASSETS.map(a => abs(a).pathname));
+const PAGE_PATHS = new Set([abs('./').pathname, abs(CORE).pathname]);  // yalnızca bunlar "oyun sayfası"
 
-/** Yalnızca bu oyunun önbelleğinde arar (aynı alan adındaki diğer uygulamaların önbelleklerinde değil). */
+/** Yalnızca bu kurulumun önbelleğinde arar. */
 function lookup(key) { return caches.open(CACHE).then(c => c.match(key)).catch(() => undefined); }
 /** Dosya anahtarı sorgu dizesi olmadan saklanır: aynı dosyanın varyantları tek kayıt olur. */
 function assetKey(url) { return url.origin + url.pathname; }
 
 /** Önbelleğe yazar; hata yanıtlarını ve yazma hatalarını yutar (oyunu asla bozmaz). */
-function store(key, res) {
+function store(key, res, name = CACHE) {
   if (!res || !res.ok) return Promise.resolve(false);
-  return caches.open(CACHE).then(c => c.put(key, res)).then(() => true).catch(() => false);
+  return caches.open(name).then(c => c.put(key, res)).then(() => true).catch(() => false);
 }
 
-/** Yeni sürümde indirilemeyen dosyayı önceki sürümün önbelleğinden taşır (çevrimdışı kaybolmasın). */
+/** İndirilemeyen dosyayı bu kurulumun mevcut ya da eski önbelleklerinden bulur (biri okunamazsa diğerleri denenir). */
 function carryOver(url) {
   return caches.keys().then(keys => {
-    const old = keys.filter(k => k.startsWith(PREFIX) && k !== CACHE);
-    // her eski önbellek ayrı denenir: biri okunamazsa arama diğerleriyle sürer
-    return old.reduce((p, k) => p.then(found => found || caches.open(k).then(c => c.match(url)).catch(() => undefined)), Promise.resolve(undefined));
-  }).then(hit => hit ? store(url, hit) : false).catch(() => false);
+    const own = keys.filter(k => k.startsWith(PREFIX) && k !== STAGE).sort((a, b) => (a === CACHE ? -1 : b === CACHE ? 1 : 0));
+    return own.reduce((p, k) => p.then(found => found || caches.open(k).then(c => c.match(url)).catch(() => undefined)), Promise.resolve(undefined));
+  }).then(hit => hit ? store(url, hit, STAGE) : false).catch(() => false);
+}
+
+/** Hazırlık önbelleğini asıl önbelleğe aktarır ve siler. */
+function promote() {
+  return Promise.all([caches.open(STAGE), caches.open(CACHE)])
+    .then(([s, c]) => s.keys().then(reqs => Promise.all(reqs.map(r => s.match(r).then(res => res && c.put(r, res))))))
+    .then(() => caches.delete(STAGE));
 }
 
 self.addEventListener('install', e => {
-  // Dosyalar tek tek alınır; inemeyen dosya önceki sürümün önbelleğinden taşınır.
-  // Oyunun kendisi (index.html) yine de yoksa kurulum başarısız olur ve eski sürüm çalışmaya devam eder.
-  e.waitUntil(Promise.all(ASSETS.map(url => fetch(url, { cache: 'reload' })
-      .then(res => store(url, res)).catch(() => false)
+  e.waitUntil(caches.delete(STAGE).catch(() => {})
+    .then(() => Promise.all(ASSETS.map(url => fetch(url, { cache: 'reload' })
+      .then(res => store(url, res, STAGE)).catch(() => false)
       .then(ok => ok || carryOver(url))
-      .then(ok => [url, ok])))
+      .then(ok => [url, ok]))))
     .then(results => {
       if (!results.some(([url, ok]) => url === CORE && ok)) {
-        // yarım dolmuş yeni önbelleği temizle; eski sürüm olduğu gibi çalışmaya devam eder
-        return caches.delete(CACHE).catch(() => {}).then(() => { throw new Error('Oyun dosyası indirilemedi; güncelleme ertelendi.'); });
+        // yalnızca hazırlık önbelleği silinir; çalışan sürümün önbelleği olduğu gibi kalır
+        return caches.delete(STAGE).catch(() => {}).then(() => { throw new Error('Oyun dosyası indirilemedi; güncelleme ertelendi.'); });
       }
-      return self.skipWaiting();
+      return promote().then(() => self.skipWaiting());
     }));
 });
 
 self.addEventListener('activate', e => {
-  // Aynı alan adındaki (ör. kullanıcı.github.io) diğer uygulamaların önbelleklerine dokunma.
+  // Yalnızca bu kurulumun (aynı scope) eski sürümleri silinir.
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE && k !== STAGE).map(k => caches.delete(k))))
     .catch(() => {})
     .then(() => self.clients.claim()));
 });
@@ -57,11 +71,12 @@ self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
+    const isPage = PAGE_PATHS.has(url.pathname);
     e.respondWith(fetch(req).then(res => {
-      if (res.status >= 500) return lookup(CORE).then(hit => hit || res); // sunucu hatasında oyunu önbellekten aç
-      e.waitUntil(store(CORE, res.clone()));
+      if (isPage && res.status >= 500) return lookup(CORE).then(hit => hit || res); // sunucu hatasında oyunu önbellekten aç
+      if (isPage) e.waitUntil(store(CORE, res.clone()));                          // yalnızca oyun sayfası saklanır
       return res;
-    }).catch(() => lookup(CORE).then(hit => hit || Response.error())));
+    }).catch(() => isPage ? lookup(CORE).then(hit => hit || Response.error()) : Response.error()));
     return;
   }
   if (!ASSET_PATHS.has(url.pathname)) return; // bilinmeyen dosyalar doğrudan ağdan
