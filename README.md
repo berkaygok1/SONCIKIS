@@ -17,7 +17,7 @@ Harici kütüphane, görsel ya da ses dosyası yoktur: tüm grafik prosedürel C
 | 8 | Elektrik Santrali | Sırayla elektriklenen dört şerit | ×2.6 | Kum Fırtınası'ndan $320+ ile kaç |
 
 ## Açılış ve logo
-Oyun açılırken amblem canlanır: 45 çentikli altın sayaç halkası çizilir, portal açılır, koşucu dash atarak portalın önüne gelir ve altın kristaller belirir. Ardından logo gelir; **dokununca** (ses de açılır) menüye geçilir. Uygulama ikonları aynı amblemden üretilir.
+Oyun açılırken amblem (`icons/emblem.webp`) dönerek büyür, arkasında ışık halkaları patlar ve üzerinden parıltı geçer. Amblem menüde de yer alır. Ardından logo gelir; **dokununca** (ses de açılır) menüye geçilir. Uygulama ikonları aynı amblemden üretilir.
 
 ## Oyun modları
 Menüdeki **MOD** düğmesinden seçilir; online odada odayı kuranın modu oynanır.

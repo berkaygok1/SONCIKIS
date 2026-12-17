@@ -48,7 +48,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .logo{position:relative;width:100%;display:flex;justify-content:center}
 .logo::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--u)*84);height:calc(var(--u)*40);transform:translate(-50%,-50%);
   background:radial-gradient(ellipse,rgba(46,242,255,.16),rgba(198,75,255,.08) 45%,transparent 70%);z-index:-1}
-.logo-svg{width:calc(var(--u)*80);max-width:100%;height:auto;display:block;overflow:visible}
+.logo{flex-direction:column;align-items:center}
+.logo-svg{width:calc(var(--u)*72);max-width:100%;height:auto;display:block;overflow:visible;margin-top:calc(var(--u)*-3)}
+.logo-emblem{width:calc(var(--u)*24);height:calc(var(--u)*24);display:block;filter:drop-shadow(0 0 calc(var(--u)*3) rgba(46,242,255,.45));animation:embFloat 3.2s ease-in-out infinite;pointer-events:none;user-select:none}
+@keyframes embFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(calc(var(--u)*-1.2)) rotate(2deg)}}
 #preview{width:100%;max-width:calc(var(--u)*70);height:calc(var(--u)*32);display:block}
 .rules{width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
 .rule{display:flex;align-items:center;gap:calc(var(--u)*2.6);padding:calc(var(--u)*1.2) calc(var(--u)*2.8);border-radius:calc(var(--u)*2.6);
@@ -67,7 +70,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 #intro{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1);
   background:radial-gradient(ellipse at 50% 40%,#16203d 0%,#070b18 55%,#020309 100%);transition:opacity .55s ease,transform .55s ease;cursor:pointer}
 #intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
-#introCv{width:calc(var(--u)*46);height:calc(var(--u)*46);display:block;flex:0 0 auto}
+#introCv{width:calc(var(--u)*52);height:calc(var(--u)*52);display:block;flex:0 0 auto}
 .intro-logo{width:calc(var(--u)*72);opacity:0;transform:translateY(calc(var(--u)*4)) scale(.85);transition:opacity .6s ease,transform .7s cubic-bezier(.2,1.6,.4,1)}
 .intro-logo.show{opacity:1;transform:none}
 .intro-logo svg{width:100%;height:auto;display:block;overflow:visible}
@@ -162,7 +165,8 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .pills{display:flex;gap:calc(var(--u)*2);width:100%}
 .pills .arena-pill{flex:1;min-width:0}
 .arena-pill>span{display:flex;align-items:baseline;gap:calc(var(--u)*1.4);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arena-pill em{font-style:normal;font-size:calc(var(--u)*2.2);color:var(--ac,#2ef2ff);letter-spacing:.14em}
+.arena-pill em{font-style:normal;font-size:calc(var(--u)*2);color:var(--ac,#2ef2ff);letter-spacing:.06em}
+.pills .arena-pill{padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*2);letter-spacing:.02em}
 .arena-pill b{overflow:hidden;text-overflow:ellipsis}
 #modes{background:linear-gradient(180deg,rgba(5,8,18,.95),rgba(7,11,24,.94));grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--u)*3);align-items:stretch}
 #modes .shop-head{grid-column:1/-1}
@@ -266,6 +270,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     </div>
     <div class="col">
       <div class="logo">
+        <img class="logo-emblem" src="icons/emblem.webp" alt="" draggable="false">
         <svg class="logo-svg" viewBox="0 0 600 320" role="img" aria-label="SON ÇIKIŞ">
           <defs>
             <linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1">
@@ -3628,6 +3633,7 @@ class Intro {
   constructor(game) {
     this.game = game; this.el = document.getElementById('intro'); this.cv = document.getElementById('introCv');
     this.t0 = performance.now(); this.done = false; this.dur = 2.3;
+    this.img = new Image(); this.img.src = 'icons/emblem.webp';
     const logo = document.querySelector('#menu .logo-svg');
     if (logo) document.getElementById('introLogo').innerHTML = logo.outerHTML.replace(/lg([A-Z])/g, 'li$1');
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3648,10 +3654,65 @@ class Intro {
     if (cv.width !== W) { cv.width = W; cv.height = W; }
     const g = cv.getContext('2d'), t = now / 1000, p = this.p;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, W);
-    drawEmblem(g, W / 2, W / 2, W * 0.4, t, p);
     const el = (performance.now() - this.t0) / 1000;
+    if (this.img.complete && this.img.naturalWidth > 0) this.drawImageEmblem(g, W, t, p, el);
+    else drawEmblem(g, W / 2, W / 2, W * 0.4, t, p);
     if (el > this.dur * 0.78) document.getElementById('introLogo').classList.add('show');
     if (el > this.dur + 0.5) document.getElementById('introTap').classList.add('show');
+  }
+  /** ChatGPT ile çizilen amblem: dönerek büyür, ışık halkaları patlar, parıltı geçer, sonra süzülür. */
+  drawImageEmblem(g, W, t, p, el) {
+    const seg = (a, b) => clamp((p - a) / (b - a), 0, 1), R = W * 0.4, cx = W / 2, cy = W / 2 + (p >= 1 ? Math.sin(t * 1.6) * W * 0.008 : 0);
+    const kIn = seg(0, 0.42), sc = easeOutBack(kIn), rot = (1 - easeOutCubic(kIn)) * -0.9;
+    // arka hale (nabız gibi)
+    const hk = clamp(kIn * 1.4, 0, 1) * (0.85 + 0.15 * Math.sin(t * 3));
+    const hg = g.createRadialGradient(cx, cy, R * 0.6, cx, cy, W * 0.5);
+    hg.addColorStop(0, `rgba(46,242,255,${0.42 * hk})`); hg.addColorStop(0.55, `rgba(140,80,255,${0.16 * hk})`); hg.addColorStop(1, 'rgba(46,242,255,0)');
+    g.fillStyle = hg; g.fillRect(0, 0, W, W);
+    // dönen ışık huzmeleri
+    if (kIn > 0.3) {
+      g.save(); g.translate(cx, cy); g.rotate(t * 0.35); g.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 10; i++) {
+        g.rotate(TAU / 10); const a = 0.06 * clamp((kIn - 0.3) * 2, 0, 1);
+        const lg = g.createLinearGradient(0, 0, W * 0.5, 0); lg.addColorStop(0, `rgba(255,220,120,${a * 2})`); lg.addColorStop(1, 'rgba(255,220,120,0)');
+        g.fillStyle = lg; g.beginPath(); g.moveTo(0, 0); g.lineTo(W * 0.5, -W * 0.035); g.lineTo(W * 0.5, W * 0.035); g.closePath(); g.fill();
+      }
+      g.restore();
+    }
+    // varışta genişleyen halkalar
+    const kb = seg(0.36, 0.75);
+    if (kb > 0 && kb < 1) {
+      g.save(); g.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 3; i++) {
+        const k = clamp(kb * 1.3 - i * 0.15, 0, 1); if (k <= 0 || k >= 1) continue;
+        g.strokeStyle = i % 2 ? `rgba(255,210,63,${1 - k})` : `rgba(46,242,255,${1 - k})`; g.lineWidth = W * 0.012 * (1 - k) + 1;
+        g.beginPath(); g.arc(cx, cy, R * (0.95 + k * 0.35), 0, TAU); g.stroke();
+      }
+      g.restore();
+    }
+    // rozet
+    if (sc > 0.01) {
+      g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(sc, sc); g.globalAlpha = clamp(kIn * 3, 0, 1);
+      g.drawImage(this.img, -R, -R, R * 2, R * 2);
+      g.restore();
+    }
+    // parıltı süpürmesi (girişte bir kez, sonra 3,5 sn'de bir)
+    const sw = p < 1 ? seg(0.5, 0.85) : ((el - this.dur) % 3.5) / 0.7;
+    if (sw > 0 && sw < 1) {
+      g.save(); g.beginPath(); g.arc(cx, cy, R * 0.98, 0, TAU); g.clip(); g.globalCompositeOperation = 'lighter';
+      const x = cx - R * 1.4 + sw * R * 2.8, lg = g.createLinearGradient(x - R * 0.25, cy - R, x + R * 0.25, cy + R);
+      lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.32)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = lg; g.fillRect(cx - R, cy - R, R * 2, R * 2); g.restore();
+    }
+    // yörüngedeki kıvılcımlar
+    if (kIn >= 1) {
+      g.save(); g.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 14; i++) {
+        const a = t * (0.5 + (i % 3) * 0.15) + i * TAU / 14, rr = R * (1.04 + 0.08 * Math.sin(t * 2 + i)), x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr, z = W * (0.004 + 0.003 * ((i * 7) % 3));
+        g.fillStyle = i % 3 ? 'rgba(255,224,102,0.9)' : 'rgba(127,246,255,0.9)'; g.beginPath(); g.arc(x, y, z, 0, TAU); g.fill();
+      }
+      g.restore();
+    }
   }
   tap() {
     if (this.done) return;
