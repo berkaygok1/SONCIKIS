@@ -4,7 +4,7 @@
    - Diğer istekler önbelleğe alınmaz (önbellek sınırsız büyümez).
    Yalnızca başarılı (res.ok) yanıtlar saklanır; yalnızca bu oyunun eski önbellekleri silinir. */
 const PREFIX = 'soncikis-';
-const CACHE = PREFIX + 'v6';
+const CACHE = PREFIX + 'v7';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const CORE = './index.html';
 const ASSET_PATHS = new Set(ASSETS.map(a => new URL(a, self.registration.scope).pathname));
@@ -20,13 +20,23 @@ function store(key, res) {
   return caches.open(CACHE).then(c => c.put(key, res)).then(() => true).catch(() => false);
 }
 
+/** Yeni sürümde indirilemeyen dosyayı önceki sürümün önbelleğinden taşır (çevrimdışı kaybolmasın). */
+function carryOver(url) {
+  return caches.keys().then(keys => {
+    const old = keys.filter(k => k.startsWith(PREFIX) && k !== CACHE);
+    return old.reduce((p, k) => p.then(found => found || caches.open(k).then(c => c.match(url))), Promise.resolve(undefined));
+  }).then(hit => hit ? store(url, hit) : false).catch(() => false);
+}
+
 self.addEventListener('install', e => {
-  // Dosyalar tek tek alınır; yalnızca oyunun kendisi (index.html) zorunludur.
-  // O indirilemezse kurulum başarısız olur ve eski sürüm (ve önbelleği) çalışmaya devam eder.
-  e.waitUntil(Promise.allSettled(ASSETS.map(url => fetch(url, { cache: 'reload' }).then(res => store(url, res).then(ok => [url, ok]))))
+  // Dosyalar tek tek alınır; inemeyen dosya önceki sürümün önbelleğinden taşınır.
+  // Oyunun kendisi (index.html) yine de yoksa kurulum başarısız olur ve eski sürüm çalışmaya devam eder.
+  e.waitUntil(Promise.all(ASSETS.map(url => fetch(url, { cache: 'reload' })
+      .then(res => store(url, res)).catch(() => false)
+      .then(ok => ok || carryOver(url))
+      .then(ok => [url, ok])))
     .then(results => {
-      const coreOk = results.some(r => r.status === 'fulfilled' && r.value[0] === CORE && r.value[1]);
-      if (!coreOk) throw new Error('Oyun dosyası indirilemedi; güncelleme ertelendi.');
+      if (!results.some(([url, ok]) => url === CORE && ok)) throw new Error('Oyun dosyası indirilemedi; güncelleme ertelendi.');
       return self.skipWaiting();
     }));
 });
@@ -44,6 +54,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => {
+      if (res.status >= 500) return lookup(CORE).then(hit => hit || res); // sunucu hatasında oyunu önbellekten aç
       e.waitUntil(store(CORE, res.clone()));
       return res;
     }).catch(() => lookup(CORE).then(hit => hit || Response.error())));

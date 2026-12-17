@@ -546,9 +546,10 @@ class LocalInput extends InputSource {
     if (st !== 'playing' && st !== 'countdown') return;
     try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* yok */ }
     if (Math.hypot(w.x - L.dashX, w.y - L.dashY) < L.dashR * 1.35) { this.dashQ = true; this.aim = null; this.btnPress = 0.15; return; }
-    if (w.x < L.W * 0.5) {
-      if (!this.joy.active) Object.assign(this.joy, { active: true, id: e.pointerId, bx: w.x, by: w.y, kx: w.x, ky: w.y });
+    if (w.x < L.W * 0.5 && !this.joy.active) {
+      Object.assign(this.joy, { active: true, id: e.pointerId, bx: w.x, by: w.y, kx: w.x, ky: w.y });
     } else {
+      // sağ yarı ya da joystick tutulurken gelen ikinci parmak: hızlı kaydırma = dash
       this.swipes.set(e.pointerId, { x: w.x, y: w.y, t: performance.now(), done: false });
     }
   }
