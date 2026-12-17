@@ -448,7 +448,8 @@ const THEMES = {
 };
 const DEFAULT_PORTAL_SPOTS = [{ x: 112, y: 112 }, { x: 748, y: 112 }, { x: 112, y: 748 }, { x: 748, y: 748 }, { x: 430, y: 100 }];
 const CORNER_PORTAL_SPOTS = [{ x: 112, y: 112 }, { x: 748, y: 112 }, { x: 112, y: 748 }, { x: 748, y: 748 }];
-const DEFAULT_SPAWNS = [{ x: 730, y: 730 }, { x: 430, y: 85 }, { x: 85, y: 430 }, { x: 775, y: 430 }, { x: 430, y: 775 }, { x: 130, y: 130 }];
+// Başlangıç noktaları portal noktalarından, sütunlardan ve tüm arenaların lazer/kara delik alanlarından uzakta.
+const DEFAULT_SPAWNS = [{ x: 780, y: 560 }, { x: 330, y: 60 }, { x: 85, y: 430 }, { x: 775, y: 430 }, { x: 430, y: 775 }, { x: 90, y: 300 }];
 const ARENAS = [
   { id: 'vault', no: 1, name: 'NEON KASA', tag: 'DÖNEN LAZER', mult: 1, theme: THEMES.vault,
     desc: 'Merkezde dönen lazer bariyeri. Ortadaki büyük kristaller değerli ama riskli.',
@@ -478,23 +479,34 @@ const arenaById = id => ARENAS.find(a => a.id === id) || ARENAS[0];
 const Store = {
   KEY: 'sonCikis_save_v1', data: null,
   defaults() { return { bank: 0, best: 0, games: 0, escapes: 0, skin: 'neon', trail: 'cyan', ownedSkins: ['neon'], ownedTrails: ['cyan'], muted: false, arena: 'vault', unlocked: ['vault'], bestA: {} }; },
-  load() {
-    let d = null;
-    try { const raw = localStorage.getItem(this.KEY); d = raw ? JSON.parse(raw) : null; } catch (_) { d = null; }
-    this.data = Object.assign(this.defaults(), d && typeof d === 'object' ? d : {});
-    if (!Array.isArray(this.data.ownedSkins)) this.data.ownedSkins = ['neon'];
-    if (!Array.isArray(this.data.ownedTrails)) this.data.ownedTrails = ['cyan'];
-    if (!SKINS.some(s => s.id === this.data.skin)) this.data.skin = 'neon';
-    if (!TRAILS.some(t => t.id === this.data.trail)) this.data.trail = 'cyan';
-    if (!Array.isArray(this.data.unlocked)) this.data.unlocked = ['vault'];
-    if (!this.data.unlocked.includes('vault')) this.data.unlocked.unshift('vault');
-    if (!this.data.bestA || typeof this.data.bestA !== 'object') this.data.bestA = {};
-    if (!this.data.unlocked.includes(this.data.arena)) this.data.arena = 'vault';
+  /** Diskteki kaydı okur. ok=false: depolama kullanılamıyor (gizli mod, izin yok vb.). */
+  read() {
+    try { const raw = localStorage.getItem(this.KEY); return { ok: true, d: raw ? JSON.parse(raw) : null }; }
+    catch (_) { return { ok: false, d: null }; }
   },
-  save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (_) { /* gizli mod vb. */ } },
-  /** Diskteki en güncel kaydı okur, değişikliği onun üzerine uygular ve kaydeder:
-      başka bir sekmenin az önce yazdığı kazanç ezilmez. */
-  update(fn) { this.load(); const r = fn(this.data); this.save(); return r; },
+  normalize(d) {
+    const v = Object.assign(this.defaults(), d && typeof d === 'object' ? d : {});
+    if (!Array.isArray(v.ownedSkins)) v.ownedSkins = ['neon'];
+    if (!Array.isArray(v.ownedTrails)) v.ownedTrails = ['cyan'];
+    if (!SKINS.some(s => s.id === v.skin)) v.skin = 'neon';
+    if (!TRAILS.some(t => t.id === v.trail)) v.trail = 'cyan';
+    if (!Array.isArray(v.unlocked)) v.unlocked = ['vault'];
+    if (!v.unlocked.includes('vault')) v.unlocked.unshift('vault');
+    if (!v.bestA || typeof v.bestA !== 'object') v.bestA = {};
+    if (!v.unlocked.includes(v.arena)) v.arena = 'vault';
+    return v;
+  },
+  load() { this.data = this.normalize(this.read().d); },
+  save() {
+    try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); this.writeOk = true; }
+    catch (_) { this.writeOk = false; /* gizli mod, kota vb.: ilerleme bellekte kalır */ }
+  },
+  /** Diskteki en güncel kaydı okur, değişikliği onun üzerine uygular ve kaydeder (başka sekmenin
+      kazancı ezilmez). Depolama okunamıyor/yazılamıyorsa bellekteki ilerleme asla atılmaz. */
+  update(fn) {
+    if (this.writeOk !== false) { const r = this.read(); if (r.ok && r.d) this.data = this.normalize(r.d); }
+    const out = fn(this.data); this.save(); return out;
+  },
 };
 
 /* =====================================================================
@@ -530,7 +542,7 @@ class LocalInput extends InputSource {
       }
     });
     window.addEventListener('keyup', e => { if (KEYMAP[e.code]) this.keys.delete(KEYMAP[e.code]); });
-    window.addEventListener('blur', () => { this.keys.clear(); this.joy.active = false; });
+    window.addEventListener('blur', () => this.reset());
   }
   attach(canvas) {
     const opt = { passive: false };
