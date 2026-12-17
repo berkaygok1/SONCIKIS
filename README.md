@@ -17,6 +17,9 @@ Harici kütüphane, görsel ya da ses dosyası yoktur: tüm grafik prosedürel C
 - **Masaüstü:** WASD / Yön tuşları, Space / Shift = Dash, Enter = Oyna, M = Ses aç/kapa.
 - **Yükleme (PWA):** GitHub Pages adresinde menüdeki **⬇ YÜKLE** butonu (Android/Chrome) ya da Safari'de *Paylaş → Ana Ekrana Ekle* (iPhone). Yüklenince tam ekran, yatay ve çevrimdışı çalışır.
 
+## Canlı adres
+**https://soncikis.vercel.app** (Vercel'de yayında; tarayıcıdan oyna ya da menüdeki ⬇ YÜKLE ile telefona kur)
+
 ## GitHub Pages ile yayınlama
 Adres: `https://berkaygok1.github.io/SONCIKIS/`
 
