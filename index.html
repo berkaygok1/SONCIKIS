@@ -492,6 +492,9 @@ const Store = {
     if (!this.data.unlocked.includes(this.data.arena)) this.data.arena = 'vault';
   },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch (_) { /* gizli mod vb. */ } },
+  /** Diskteki en güncel kaydı okur, değişikliği onun üzerine uygular ve kaydeder:
+      başka bir sekmenin az önce yazdığı kazanç ezilmez. */
+  update(fn) { this.load(); const r = fn(this.data); this.save(); return r; },
 };
 
 /* =====================================================================
@@ -2473,7 +2476,7 @@ class UI {
     $('levelsBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
     $('nextBtn').addEventListener('click', () => {
       const nx = this.nextArena; if (!nx) return;
-      game.audio.click(); Store.data.arena = nx.id; Store.save(); game.startRound();
+      game.audio.click(); Store.update(d => { d.arena = nx.id; }); game.startRound();
     });
     $('installBtn').addEventListener('click', () => game.install());
     $('menuSound').addEventListener('click', () => { game.audio.unlock(); game.toggleSound(); });
@@ -2527,11 +2530,17 @@ class UI {
     }
   }
   shopAction(tab, item) {
-    const d = Store.data, owned = tab === 'skin' ? d.ownedSkins : d.ownedTrails, A = this.game.audio;
-    const equip = () => { if (tab === 'skin') d.skin = item.id; else d.trail = item.id; };
-    if (owned.includes(item.id)) { equip(); Store.save(); A.click(); this.toast(item.name + ' kuşanıldı'); }
-    else if (d.bank >= item.price) { d.bank -= item.price; owned.push(item.id); equip(); Store.save(); A.buy(); vib(25); this.toast('🔓 ' + item.name + ' açıldı!'); }
-    else { A.error(); vib([20, 30, 20]); this.toast('Yetersiz bakiye: ' + fmt(item.price - d.bank) + ' daha lazım'); }
+    const A = this.game.audio;
+    const res = Store.update(d => {
+      const owned = tab === 'skin' ? d.ownedSkins : d.ownedTrails;
+      const equip = () => { if (tab === 'skin') d.skin = item.id; else d.trail = item.id; };
+      if (owned.includes(item.id)) { equip(); return 'equip'; }
+      if (d.bank >= item.price) { d.bank -= item.price; owned.push(item.id); equip(); return 'buy'; }
+      return 'short:' + (item.price - d.bank);
+    });
+    if (res === 'equip') { A.click(); this.toast(item.name + ' kuşanıldı'); }
+    else if (res === 'buy') { A.buy(); vib(25); this.toast('🔓 ' + item.name + ' açıldı!'); }
+    else { A.error(); vib([20, 30, 20]); this.toast('Yetersiz bakiye: ' + fmt(+res.slice(6)) + ' daha lazım'); }
     this.renderShop();
   }
   renderLevels() {
@@ -2559,7 +2568,7 @@ class UI {
       this.drawArenaThumb(cv, A);
       card.addEventListener('click', () => {
         if (!open) { this.game.audio.error(); vib([20, 30, 20]); this.toast(`Önce ${req.name} bölümünden en az ${fmt(A.unlock.loot)} ile kaç!`); return; }
-        this.game.audio.click(); d.arena = A.id; Store.save(); this.game.startRound();
+        this.game.audio.click(); Store.update(dd => { dd.arena = A.id; }); this.game.startRound();
       });
     }
     this.updateMenu();
@@ -2617,12 +2626,14 @@ class UI {
   }
   showResults() {
     const game = this.game, e = game.engine, me = e.players.find(p => p.isLocal);
-    const gain = me.escaped ? me.banked : 0, d = Store.data, old = d.bank, A = e.arena;
-    d.bank = old + gain; d.games++; if (me.escaped) d.escapes++; d.best = Math.max(d.best, gain);
-    d.bestA[A.id] = Math.max(d.bestA[A.id] || 0, gain);
-    let newly = null;
-    for (const B of ARENAS) if (B.unlock && B.unlock.from === A.id && me.escaped && gain >= B.unlock.loot && !d.unlocked.includes(B.id)) { d.unlocked.push(B.id); newly = B; }
-    Store.save();
+    const gain = me.escaped ? me.banked : 0, A = e.arena;
+    let old = 0, newly = null;
+    const d = Store.update(d => {
+      old = d.bank; d.bank = old + gain; d.games++; if (me.escaped) d.escapes++; d.best = Math.max(d.best, gain);
+      d.bestA[A.id] = Math.max(d.bestA[A.id] || 0, gain);
+      for (const B of ARENAS) if (B.unlock && B.unlock.from === A.id && me.escaped && gain >= B.unlock.loot && !d.unlocked.includes(B.id)) { d.unlocked.push(B.id); newly = B; }
+      return d;
+    });
     const nx = ARENAS[A.no] && d.unlocked.includes(ARENAS[A.no].id) ? ARENAS[A.no] : null;
     this.nextArena = nx;
     this.$('nextBtn').classList.toggle('hidden', !nx);
@@ -2701,6 +2712,11 @@ class Game {
       }
       if (e.code === 'KeyM') this.toggleSound();
     });
+    window.addEventListener('storage', ev => {
+      if (ev.key !== Store.KEY) return;
+      Store.load(); this.audio.setMuted(!!Store.data.muted); this.ui.updateSound(); this.ui.updateMenu();
+      if (this.state === 'shop') this.ui.renderShop(); else if (this.state === 'levels') this.ui.renderLevels();
+    });
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.audio.suspend(); else { this.audio.resume(); this.last = performance.now(); } });
     // Mobilde kaydırma / yakınlaştırmayı engelle
     document.addEventListener('touchmove', e => { if (!e.target.closest('.scrollable')) e.preventDefault(); }, { passive: false });
@@ -2777,7 +2793,7 @@ class Game {
   openMenu(resetDemo) { if (resetDemo) { this.setupDemo(); this.renderer.resetRound(); } this.state = 'menu'; this.ui.showSkip(false); this.ui.show('menu'); this.ui.updateMenu(); }
   openShop() { this.state = 'shop'; this.ui.show('shop'); this.ui.renderShop(); }
   openLevels() { this.state = 'levels'; this.ui.show('levels'); this.ui.renderLevels(); }
-  toggleSound() { Store.data.muted = !Store.data.muted; Store.save(); this.audio.setMuted(Store.data.muted); this.ui.updateSound(); if (!Store.data.muted) this.audio.click(); }
+  toggleSound() { Store.update(d => { d.muted = !d.muted; }); this.audio.setMuted(Store.data.muted); this.ui.updateSound(); if (!Store.data.muted) this.audio.click(); }
   isDemo() { return this.state === 'menu' || this.state === 'shop' || this.state === 'levels'; }
   simulate(dt, quiet) {
     const e = this.engine;

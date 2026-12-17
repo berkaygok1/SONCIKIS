@@ -4,7 +4,7 @@
    - Diğer istekler önbelleğe alınmaz (önbellek sınırsız büyümez).
    Yalnızca başarılı (res.ok) yanıtlar saklanır; yalnızca bu oyunun eski önbellekleri silinir. */
 const PREFIX = 'soncikis-';
-const CACHE = PREFIX + 'v7';
+const CACHE = PREFIX + 'v8';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 const CORE = './index.html';
 const ASSET_PATHS = new Set(ASSETS.map(a => new URL(a, self.registration.scope).pathname));
@@ -24,7 +24,8 @@ function store(key, res) {
 function carryOver(url) {
   return caches.keys().then(keys => {
     const old = keys.filter(k => k.startsWith(PREFIX) && k !== CACHE);
-    return old.reduce((p, k) => p.then(found => found || caches.open(k).then(c => c.match(url))), Promise.resolve(undefined));
+    // her eski önbellek ayrı denenir: biri okunamazsa arama diğerleriyle sürer
+    return old.reduce((p, k) => p.then(found => found || caches.open(k).then(c => c.match(url)).catch(() => undefined)), Promise.resolve(undefined));
   }).then(hit => hit ? store(url, hit) : false).catch(() => false);
 }
 
@@ -36,7 +37,10 @@ self.addEventListener('install', e => {
       .then(ok => ok || carryOver(url))
       .then(ok => [url, ok])))
     .then(results => {
-      if (!results.some(([url, ok]) => url === CORE && ok)) throw new Error('Oyun dosyası indirilemedi; güncelleme ertelendi.');
+      if (!results.some(([url, ok]) => url === CORE && ok)) {
+        // yarım dolmuş yeni önbelleği temizle; eski sürüm olduğu gibi çalışmaya devam eder
+        return caches.delete(CACHE).catch(() => {}).then(() => { throw new Error('Oyun dosyası indirilemedi; güncelleme ertelendi.'); });
+      }
       return self.skipWaiting();
     }));
 });
