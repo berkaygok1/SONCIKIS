@@ -39,6 +39,13 @@ Hepsi cihazda saklanır (sunucu gerekmez).
 - **Başarımlar:** 17 rozet (ilk kaçış, 150 BAM, tek turda $1.500, tüm bölümler, 7 gün seri, 30. seviye…), her biri para ödüllü.
 - Menüde seviye rozeti ve günlük görev paneli; alınmayı bekleyen ödül varsa **ÖDÜL** düğmesinde kırmızı nokta. Sonuç ekranında kazanılan XP, seviye atlama ve tamamlanan görevler görünür.
 
+## Günün Meydan Okuması
+Menüdeki **⚔ GÜNÜN MEYDAN OKUMASI** çubuğundan girilir. Her gün tarihten türetilen aynı arena, mod ve başlangıç (kristal yerleşimi, lazerler, portal yeri) herkese gelir; kilitli bir bölüm de çıkabilir.
+- **Tek deneme** puanlanır; sonrası antrenman turudur.
+- **Yıldızlar:** o günün turu cihazda botlarla, tohumlu rastgelelikle bir kez simüle edilir (her cihazda aynı hedef). Kaçış ⭐, hedefin yarısı ⭐⭐, hedef ⭐⭐⭐.
+- **Paylaşım:** turun her 5 sn'si bir kare (🟨 topladım, 🟧 BAM yaptım, 🟥 vuruldum, 🟦 kaçtım). Telefonda paylaş menüsü, masaüstünde panoya kopyalama.
+- Ödül: $100 + yıldız başına $60, XP; meydan okuma serisi ve son 7 gün geçmişi; 2 yeni başarım.
+
 ## Online odalar
 Menüden **ONLİNE** → **ODA KUR** ile 4 harfli bir kod al ve arkadaşlarına gönder; onlar aynı ekrandan kodu girip **KATIL**'a basar. En fazla 6 oyuncu; boş yerleri botlar doldurur.
 
