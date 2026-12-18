@@ -31,6 +31,14 @@ Menüdeki **MOD** düğmesinden seçilir; online odada odayı kuranın modu oyna
 | Düello 1v1 | 45 sn | Sen ve tek rakip (tek başına: en sert botlardan biri; online: odaya ilk katılan). Portaldan daha çok ganimet kaçıran kazanır, kazanana +%50. Güç kutuları açık. |
 | Takım 3v3 | 45 sn | MAVİ ve KIRMIZI takım; takım arkadaşına çarpılmaz. Portaldan kaçırılan toplam ganimeti yüksek olan takım kazanır, kazanan takımdaki kaçanlara +%50. |
 
+## İlerleme: her gün dönmek için sebepler
+Hepsi cihazda saklanır (sunucu gerekmez).
+- **Günlük giriş serisi:** 7 günlük ödül takvimi ($50 → $300); 7. gün **Seri Ustası** kostümü. Bir gün kaçırılırsa seri baştan başlar.
+- **Günlük görevler:** Her gün 3 yeni görev (tarihten türetildiği için o gün herkesin görevleri aynı). Üçü de alınınca bonus sandık. Ayrıca bir **haftalık görev**.
+- **Sezon Yolu:** Her tur XP kazandırır (katılım, kaçış, ganimet, BAM, galibiyet). 30 seviye; ödüller para, 6 özel kostüm (Siber Kurt, Lav Avcısı, Buz Hayaleti, Taç Prensi, Langırt Yıldızı, Son Çıkış Efsanesi) ve 6 özel iz. Bu öğeler mağazada satılmaz, kazanılır.
+- **Başarımlar:** 17 rozet (ilk kaçış, 150 BAM, tek turda $1.500, tüm bölümler, 7 gün seri, 30. seviye…), her biri para ödüllü.
+- Menüde seviye rozeti ve günlük görev paneli; alınmayı bekleyen ödül varsa **ÖDÜL** düğmesinde kırmızı nokta. Sonuç ekranında kazanılan XP, seviye atlama ve tamamlanan görevler görünür.
+
 ## Online odalar
 Menüden **ONLİNE** → **ODA KUR** ile 4 harfli bir kod al ve arkadaşlarına gönder; onlar aynı ekrandan kodu girip **KATIL**'a basar. En fazla 6 oyuncu; boş yerleri botlar doldurur.
 

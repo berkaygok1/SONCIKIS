@@ -118,7 +118,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .card.equipped{border-color:var(--green);box-shadow:0 0 calc(var(--u)*3) rgba(61,255,143,.3)}
 .card.equipped .cstate{background:rgba(61,255,143,.18);color:var(--green)}
 .card.locked .cstate{background:rgba(255,255,255,.07);color:#6f7d9c}
-.toast{position:absolute;left:50%;bottom:calc(var(--u)*4);transform:translateX(-50%);padding:calc(var(--u)*1.8) calc(var(--u)*4);border-radius:999px;
+.toast{position:absolute;z-index:60;left:50%;bottom:calc(var(--u)*4);transform:translateX(-50%);padding:calc(var(--u)*1.8) calc(var(--u)*4);border-radius:999px;
   background:rgba(8,12,24,.95);border:1px solid rgba(255,201,60,.5);font-size:calc(var(--u)*3);font-weight:800;white-space:nowrap;
   opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
 .toast.show{opacity:1}
@@ -182,6 +182,98 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .md .go{width:100%;padding:calc(var(--u)*1) 0;border-radius:calc(var(--u)*1.8);font-size:calc(var(--u)*2.8);font-weight:900;color:#06101e;background:var(--ac)}
 .md:not(.sel) .go{background:rgba(255,255,255,.08);color:var(--ac)}
 .row2{display:flex;gap:calc(var(--u)*2.4);width:100%}
+/* ---- İlerleme ---- */
+.corner-l2{position:absolute;left:calc(var(--u)*4);top:calc(var(--u)*14.5);z-index:2}
+.lvl-chip{display:flex;align-items:center;gap:calc(var(--u)*1.6);padding:calc(var(--u)*.8) calc(var(--u)*2.4) calc(var(--u)*.8) calc(var(--u)*.8);border-radius:999px;
+  background:rgba(10,16,32,.88);border:1px solid rgba(198,75,255,.6);box-shadow:0 0 calc(var(--u)*3) rgba(198,75,255,.25)}
+.lvl-chip b{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3.4);font-weight:900;
+  color:#fff;background:linear-gradient(180deg,#c64bff,#6a1fd0);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.lvl-chip span{display:flex;flex-direction:column;gap:calc(var(--u)*.6)}
+.lvl-chip em{font-style:normal;font-size:calc(var(--u)*2.2);font-weight:900;letter-spacing:.12em;color:#d9b8ff}
+.lvl-bar{display:block;width:calc(var(--u)*16);height:calc(var(--u)*1.3);border-radius:99px;background:#1a1030;overflow:hidden}
+.lvl-bar>i,.rp-bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c64bff,#2ef2ff)}
+.dot{position:absolute;top:calc(var(--u)*-.8);right:calc(var(--u)*-.8);width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:#ff3b5c;
+  box-shadow:0 0 calc(var(--u)*2) #ff3b5c;animation:pulse 1s ease-in-out infinite}
+.rewards-btn,.tab{position:relative}
+#menu .row2 .btn-secondary{font-size:calc(var(--u)*2.75);letter-spacing:.04em;padding:0 calc(var(--u)*.6)}
+.login-strip .ld b{font-size:calc(var(--u)*2.2)}
+.rw-body.ach .rw-card .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-missions{width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*1);padding:calc(var(--u)*1.4) calc(var(--u)*2.2);border-radius:calc(var(--u)*2.6);
+  background:linear-gradient(90deg,rgba(20,30,56,.92),rgba(12,18,36,.8));border:1px solid rgba(255,201,60,.35);cursor:pointer}
+.mm-head{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--u)*2.5);font-weight:900;letter-spacing:.1em;color:var(--gold)}
+.mm-head small{font-size:calc(var(--u)*2.1);color:#8fa3c7;letter-spacing:.04em}
+.mm-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:calc(var(--u)*.4) calc(var(--u)*2)}
+.mm-row .t{font-size:calc(var(--u)*2.45);font-weight:700;color:#dfe8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-row .r{font-size:calc(var(--u)*2.3);font-weight:900;color:var(--gold)}
+.mm-row .r.ok{color:#071019;background:var(--green);padding:0 calc(var(--u)*1.4);border-radius:99px}
+.mm-row .b{grid-column:1/-1;height:calc(var(--u)*1.1);border-radius:99px;background:#0a1022;overflow:hidden}
+.mm-row .b>i{display:block;height:100%;background:linear-gradient(90deg,#ff9a1f,#ffe066);border-radius:99px}
+.mm-row.done .b>i{background:var(--green)}
+#rewards{background:linear-gradient(180deg,rgba(5,8,18,.96),rgba(7,11,24,.95));grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:calc(var(--u)*3);align-items:stretch}
+#rewards .shop-head{grid-column:1/-1}
+.rw-tabs{flex:1;max-width:calc(var(--u)*120)}
+.rw-tabs .tab{font-size:calc(var(--u)*2.9)}
+.rw-tabs .tab .dot{top:calc(var(--u)*-1);right:calc(var(--u)*-1)}
+.rw-body{min-height:0;display:grid;gap:calc(var(--u)*2)}
+.rw-body.missions{grid-template-columns:1.25fr 1fr;grid-template-rows:minmax(0,1fr)}
+.rw-col{display:flex;flex-direction:column;gap:calc(var(--u)*1.6);min-height:0}
+.rw-h{font-size:calc(var(--u)*2.6);font-weight:900;letter-spacing:.14em;color:#8fa3c7}
+.rw-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:calc(var(--u)*.8) calc(var(--u)*2.4);padding:calc(var(--u)*1.6) calc(var(--u)*2.4);border-radius:calc(var(--u)*2.6);
+  background:linear-gradient(90deg,rgba(22,32,60,.92),rgba(12,18,36,.85));border:1px solid rgba(255,255,255,.1)}
+.rw-card.done{border-color:rgba(61,255,143,.6);box-shadow:0 0 calc(var(--u)*3) rgba(61,255,143,.18)}
+.rw-card.claimed{opacity:.55}
+.rw-card .t{font-size:calc(var(--u)*3);font-weight:800;color:#fff}
+.rw-card .s{font-size:calc(var(--u)*2.3);color:#8fa3c7;font-weight:700}
+.rw-card .bar{grid-column:1/2;height:calc(var(--u)*1.3);border-radius:99px;background:#0a1022;overflow:hidden}
+.rw-card .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff9a1f,#ffe066)}
+.rw-card.done .bar>i{background:var(--green)}
+.rw-btn{grid-row:1/3;grid-column:2;min-width:calc(var(--u)*17);height:calc(var(--u)*8);border-radius:calc(var(--u)*2.2);font-size:calc(var(--u)*2.8);font-weight:900;letter-spacing:.06em;
+  color:var(--gold);background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.4)}
+.rw-btn.go{color:#062014;background:linear-gradient(180deg,#9dffc6,#3dff8f);border-color:transparent;animation:pulse 1.2s ease-in-out infinite}
+.rw-btn.ok{color:var(--green);background:none;border-color:rgba(61,255,143,.3)}
+.login-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--u)*1)}
+.ld{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.4);padding:calc(var(--u)*1.2) calc(var(--u)*.4);border-radius:calc(var(--u)*2);
+  background:rgba(12,18,36,.9);border:1px solid rgba(255,255,255,.1);font-weight:900}
+.ld small{font-size:calc(var(--u)*2);color:#8fa3c7;letter-spacing:.08em}
+.ld b{font-size:calc(var(--u)*2.7);color:var(--gold)}
+.ld canvas{width:calc(var(--u)*9);height:calc(var(--u)*7)}
+.ld.past{opacity:.45}.ld.past b::after{content:" ✓";color:var(--green)}
+.ld.today{border-color:var(--gold);box-shadow:0 0 calc(var(--u)*3) rgba(255,201,60,.4);background:rgba(60,40,0,.6)}
+.rw-body.season{grid-template-rows:auto minmax(0,1fr)}
+.ss-head{display:flex;align-items:center;gap:calc(var(--u)*3)}
+.ss-head .big{font-size:calc(var(--u)*6);font-weight:900;color:#fff;text-shadow:0 0 calc(var(--u)*3) rgba(198,75,255,.8)}
+.ss-head .xp{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*.8);font-size:calc(var(--u)*2.5);font-weight:800;color:#d9b8ff}
+.ss-head .xp i.track{display:block;height:calc(var(--u)*2);border-radius:99px;background:#1a1030;overflow:hidden}
+.ss-head .xp i.track>i{display:block;height:100%;background:linear-gradient(90deg,#c64bff,#2ef2ff);border-radius:99px}
+.ss-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.2);min-height:0}
+.sl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.3);border-radius:calc(var(--u)*2);min-height:0;
+  background:rgba(12,18,36,.9);border:1px solid rgba(255,255,255,.08);padding:calc(var(--u)*.6)}
+.sl .n{position:absolute;left:calc(var(--u)*1);top:calc(var(--u)*.6);font-size:calc(var(--u)*2.1);font-weight:900;color:#8fa3c7}
+.sl canvas{width:100%;flex:1;min-height:0}
+.sl .v{font-size:calc(var(--u)*2.2);font-weight:900;color:var(--gold);white-space:nowrap}
+.sl.got{border-color:rgba(61,255,143,.5)}.sl.got::after{content:"✓";position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*.4);color:var(--green);font-weight:900;font-size:calc(var(--u)*2.6)}
+.sl.cur{border-color:#c64bff;box-shadow:0 0 calc(var(--u)*3) rgba(198,75,255,.5)}
+.sl.lock{opacity:.6}
+.sl.item{background:linear-gradient(180deg,rgba(60,30,90,.9),rgba(20,12,36,.9))}
+.rw-body.ach{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);overflow:hidden}
+.rw-body.ach .rw-card{padding:calc(var(--u)*1) calc(var(--u)*1.8)}
+.rw-body.ach .rw-card .t{font-size:calc(var(--u)*2.6)}
+.rw-body.ach .rw-card .s{font-size:calc(var(--u)*2)}
+.rw-body.ach .rw-btn{min-width:calc(var(--u)*13);height:calc(var(--u)*7);font-size:calc(var(--u)*2.4)}
+.modal{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(2,4,10,.72);backdrop-filter:blur(3px)}
+.modal-box{width:min(92%,calc(var(--u)*130));display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.4);padding:calc(var(--u)*4) calc(var(--u)*4.5);
+  border-radius:calc(var(--u)*4);background:linear-gradient(180deg,#141f3d,#0a1022);border:1px solid rgba(255,201,60,.5);box-shadow:0 0 calc(var(--u)*10) rgba(255,180,40,.25);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.modal-title{font-size:calc(var(--u)*6.4);font-weight:900;letter-spacing:.08em;background:linear-gradient(180deg,#fff6c4,#ffd23f 50%,#ff9a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal-sub{font-size:calc(var(--u)*2.9);font-weight:700;color:#b9c7e6}
+.login-days{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--u)*1.2)}
+.modal .btn-primary{max-width:calc(var(--u)*60)}
+.res-prog{width:100%;max-width:calc(var(--u)*80);display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.rp-top{display:flex;justify-content:space-between;font-size:calc(var(--u)*2.6);font-weight:900}
+.rp-lvl{color:#d9b8ff;letter-spacing:.08em}.rp-xp{color:#7ff6ff}
+.rp-bar{height:calc(var(--u)*1.6);border-radius:99px;background:#1a1030;overflow:hidden}
+.rp-chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1);justify-content:center}
+.rp-chip{font-size:calc(var(--u)*2.2);font-weight:900;padding:calc(var(--u)*.5) calc(var(--u)*1.6);border-radius:99px;background:rgba(61,255,143,.15);color:var(--green);border:1px solid rgba(61,255,143,.4);animation:pop .4s both}
+.rp-chip.lv{background:rgba(198,75,255,.2);color:#e6ccff;border-color:rgba(198,75,255,.6)}
 .row2>button{flex:1;min-width:0}
 .btn-secondary.gold{color:var(--gold);border-color:rgba(255,201,60,.65);box-shadow:0 0 calc(var(--u)*5) rgba(255,180,40,.2),inset 0 0 calc(var(--u)*4) rgba(255,180,40,.1)}
 #levels{background:linear-gradient(180deg,rgba(5,8,18,.95),rgba(7,11,24,.94));grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--u)*3);align-items:stretch}
@@ -262,6 +354,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       <svg viewBox="0 0 40 40"><path d="M14 9h12l-3 5h-6z" fill="#b8741a" stroke="#4a2600" stroke-width="1.6"/><path d="M12 15c-6 5-8 12-6 17 2 4 7 5 14 5s12-1 14-5c2-5 0-12-6-17z" fill="#f0b23a" stroke="#4a2600" stroke-width="1.8"/><rect x="13" y="13" width="14" height="3.4" rx="1.5" fill="#7a3f06"/><text x="20" y="31" text-anchor="middle" font-size="13" font-weight="900" fill="#5a2c00" font-family="Arial">$</text></svg>
       <span>KASA</span><b id="menuBank">$0</b>
     </div>
+    <button id="lvlChip" class="lvl-chip corner-l2" aria-label="Sezon Yolu"><b id="lvlNum">1</b><span><em>SEZON YOLU</em><i class="lvl-bar"><i id="lvlFill"></i></i></span></button>
     <div class="corner-r">
     <button id="installBtn" class="install hidden">⬇ YÜKLE</button>
     <button id="menuSound" class="icon-btn" aria-label="Ses">
@@ -376,6 +469,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
           <div><b>KAÇ</b><span>Son 15 sn'de açılan portala gir. Dışarıda kalanın parası yanar!</span></div>
         </div>
       </div>
+      <div id="menuMissions" class="m-missions hidden"></div>
       <div class="btns">
         <div class="pills">
           <button id="modePill" class="arena-pill mode"><span><em>MOD</em><b id="modePillTxt">KLASİK</b></span><small>›</small></button>
@@ -386,6 +480,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
           <button id="levelsBtn" class="btn-secondary gold">BÖLÜMLER</button>
           <button id="onlineBtn" class="btn-secondary">ONLİNE</button>
           <button id="shopBtn" class="btn-secondary">KOSTÜM</button>
+          <button id="rewardsBtn" class="btn-secondary gold rewards-btn">ÖDÜL<span id="rewardsDot" class="dot hidden"></span></button>
         </div>
       </div>
       <div class="hint"><b>Mobil:</b> Telefonu yatay tut • Sol joystick • DASH butonu veya hızlı kaydır<br><b>PC:</b> WASD / Yön tuşları • Space / Shift = Dash • M = Ses<br><span id="menuStats"></span></div>
@@ -454,8 +549,32 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       </div>
     </div>
     <div id="shopGrid" class="grid"></div>
-    <div id="toast" class="toast"></div>
   </div>
+
+  <!-- ===== ÖDÜLLER: görevler, Sezon Yolu, başarımlar ===== -->
+  <div id="rewards" class="screen hidden">
+    <div class="shop-head">
+      <button id="rewardsBack" class="icon-btn back" aria-label="Geri">‹</button>
+      <div class="tabs rw-tabs">
+        <button class="tab rtab active" data-rtab="missions">GÖREVLER<span class="dot hidden" data-dot="missions"></span></button>
+        <button class="tab rtab" data-rtab="season">SEZON YOLU</button>
+        <button class="tab rtab" data-rtab="ach">BAŞARIMLAR<span class="dot hidden" data-dot="ach"></span></button>
+      </div>
+      <div class="chip"><b id="rewardsBank">$0</b></div>
+    </div>
+    <div id="rwBody" class="rw-body"></div>
+  </div>
+
+  <!-- ===== GÜNLÜK GİRİŞ ÖDÜLÜ ===== -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-title">GÜNLÜK ÖDÜL</div>
+      <div id="loginSub" class="modal-sub">Her gün gir, seriyi bozma!</div>
+      <div id="loginDays" class="login-days"></div>
+      <button id="loginClaim" class="btn-primary">AL</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
 
   <!-- ===== TUR SONU ===== -->
   <div id="results" class="screen hidden">
@@ -468,6 +587,11 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
       <div class="res-bank">
         <svg viewBox="0 0 40 40"><path d="M14 9h12l-3 5h-6z" fill="#b8741a" stroke="#4a2600" stroke-width="1.6"/><path d="M12 15c-6 5-8 12-6 17 2 4 7 5 14 5s12-1 14-5c2-5 0-12-6-17z" fill="#f0b23a" stroke="#4a2600" stroke-width="1.8"/><text x="20" y="31" text-anchor="middle" font-size="13" font-weight="900" fill="#5a2c00" font-family="Arial">$</text></svg>
         KASA <b id="resBank">$0</b>
+      </div>
+      <div id="resProg" class="res-prog">
+        <div class="rp-top"><span id="rpLvl" class="rp-lvl">SV 1</span><span id="rpXp" class="rp-xp">+0 XP</span></div>
+        <div class="rp-bar"><i id="rpFill"></i></div>
+        <div id="rpChips" class="rp-chips"></div>
       </div>
       <div class="btns">
         <button id="againBtn" class="btn-primary">TEKRAR OYNA</button>
@@ -595,6 +719,14 @@ const SKINS = [
   { id: 'ghost', name: 'Mor Hayalet', price: 900, body: '#8a4dff', body2: '#5524b8', accent: '#ff7cf5', hair: '#f2f2ff', pants: '#231a40', skin: '#e7c9ff', shoe: '#ff7cf5', pack: '#2c2052', hood: true },
   { id: 'ninja', name: 'Gece Ninjası', price: 1200, body: '#232a3d', body2: '#11151f', accent: '#ff3b5c', hair: '#0a0c12', pants: '#12151f', skin: '#c79a7a', shoe: '#ff3b5c', pack: '#1a1f2c', hood: true },
   { id: 'gold', name: 'Altın Efsane', price: 2000, body: '#ffc22e', body2: '#c98a00', accent: '#ffffff', hair: '#5a3a00', pants: '#3d2a05', skin: '#f1c6a4', shoe: '#ffffff', pack: '#6a4a08' },
+  // Sezon Yolu ve giriş serisi ödülleri (satın alınamaz, kazanılır)
+  { id: 'streak', name: 'Seri Ustası', price: 0, streak: true, body: '#3dff8f', body2: '#16a85a', accent: '#ffffff', hair: '#0f2a1d', pants: '#14261f', skin: '#d9a27c', shoe: '#ffffff', pack: '#173826' },
+  { id: 'cyber', name: 'Siber Kurt', price: 0, season: 5, body: '#1de9b6', body2: '#0a8f70', accent: '#ff2bd6', hair: '#0b1d2a', pants: '#102830', skin: '#e7b896', shoe: '#ff2bd6', pack: '#123a36' },
+  { id: 'lava', name: 'Lav Avcısı', price: 0, season: 10, body: '#ff5a1f', body2: '#a8320a', accent: '#ffd23f', hair: '#2a0c04', pants: '#2a1410', skin: '#d9a27c', shoe: '#ffd23f', pack: '#3a1a10' },
+  { id: 'frost', name: 'Buz Hayaleti', price: 0, season: 15, body: '#bff6ff', body2: '#5ad1ff', accent: '#ffffff', hair: '#e6fbff', pants: '#1c4256', skin: '#f0e6ff', shoe: '#5ad1ff', pack: '#2c5a72', hood: true },
+  { id: 'royal', name: 'Taç Prensi', price: 0, season: 20, body: '#7a2cff', body2: '#4a14a8', accent: '#ffd23f', hair: '#ffd23f', pants: '#24104a', skin: '#f1c6a4', shoe: '#ffd23f', pack: '#3a1d6e' },
+  { id: 'arcade', name: 'Langırt Yıldızı', price: 0, season: 25, body: '#ff3fd8', body2: '#a8128c', accent: '#2ef2ff', hair: '#2ef2ff', pants: '#2a0d30', skin: '#f1c6a4', shoe: '#2ef2ff', pack: '#3a1240' },
+  { id: 'legend', name: 'Son Çıkış Efsanesi', price: 0, season: 30, body: '#101418', body2: '#05070a', accent: '#ffd23f', hair: '#ffd23f', pants: '#0a0c10', skin: '#e9b48f', shoe: '#2ef2ff', pack: '#1a1f2c', hood: true },
 ];
 const TRAILS = [
   { id: 'cyan', name: 'Camgöbeği', price: 0, colors: ['#2ef2ff'] },
@@ -603,6 +735,12 @@ const TRAILS = [
   { id: 'fire', name: 'Alev', price: 650, colors: ['#ff5a1f', '#ffc93c'] },
   { id: 'gold', name: 'Altın Toz', price: 900, colors: ['#ffd23f', '#fff3a8'] },
   { id: 'rainbow', name: 'Gökkuşağı', price: 1500, colors: ['#ff3b5c', '#ffb03a', '#ffe83a', '#3dff7a', '#2ef2ff', '#8a4dff'] },
+  { id: 'spark', name: 'Kıvılcım', price: 0, season: 3, colors: ['#ffffff', '#2ef2ff'] },
+  { id: 'sand', name: 'Kum Fırtınası', price: 0, season: 8, colors: ['#e8c48a', '#ffd28a'] },
+  { id: 'electric', name: 'Yüksek Gerilim', price: 0, season: 13, colors: ['#5affc8', '#4aa8ff'] },
+  { id: 'regal', name: 'Kraliyet', price: 0, season: 18, colors: ['#ffd23f', '#c64bff'] },
+  { id: 'arcadeT', name: 'Atari Işığı', price: 0, season: 23, colors: ['#ff3fd8', '#2ef2ff', '#ffe066'] },
+  { id: 'galaxy', name: 'Galaksi', price: 0, season: 28, colors: ['#8a4dff', '#2ef2ff', '#ff7cf5', '#ffffff'] },
 ];
 const BOT_DEFS = [
   { name: 'Bot_Rex', kind: 'hunter', tag: '#ff9a5c', trail: ['#ff6a2b', '#ffb03a'],
@@ -734,7 +872,8 @@ const PU_KINDS = Object.keys(POWERUPS);
 
 const Store = {
   KEY: 'sonCikis_save_v1', data: null,
-  defaults() { return { bank: 0, best: 0, games: 0, escapes: 0, skin: 'neon', trail: 'cyan', ownedSkins: ['neon'], ownedTrails: ['cyan'], muted: false, arena: 'vault', unlocked: ['vault'], bestA: {}, nick: '', modeId: 'classic' }; },
+  defaults() { return { bank: 0, best: 0, games: 0, escapes: 0, skin: 'neon', trail: 'cyan', ownedSkins: ['neon'], ownedTrails: ['cyan'], muted: false, arena: 'vault', unlocked: ['vault'], bestA: {}, nick: '', modeId: 'classic',
+      xp: 0, stats: {}, ach: {}, daily: null, weekly: null, login: { last: '', streak: 0, claimed: '', best: 0 } }; },
   /** Diskteki kaydı okur. ok=false: depolama kullanılamıyor (gizli mod, izin yok vb.). */
   read() {
     try { const raw = localStorage.getItem(this.KEY); return { ok: true, d: raw ? JSON.parse(raw) : null }; }
@@ -751,6 +890,9 @@ const Store = {
     if (!v.bestA || typeof v.bestA !== 'object') v.bestA = {};
     if (!v.unlocked.includes(v.arena)) v.arena = 'vault';
     if (!MODES.some(m => m.id === v.modeId)) v.modeId = 'classic';
+    if (!(v.xp >= 0)) v.xp = 0;
+    for (const k of ['stats', 'ach']) if (!v[k] || typeof v[k] !== 'object') v[k] = {};
+    if (!v.login || typeof v.login !== 'object') v.login = { last: '', streak: 0, claimed: '', best: 0 };
     return v;
   },
   load() { this.data = this.normalize(this.read().d); },
@@ -763,6 +905,173 @@ const Store = {
   update(fn) {
     if (this.writeOk !== false) { const r = this.read(); if (r.ok && r.d) this.data = this.normalize(r.d); }
     const out = fn(this.data); this.save(); return out;
+  },
+};
+
+/* ---------- İLERLEME: giriş serisi, günlük/haftalık görevler, Sezon Yolu, başarımlar ----------
+   Hepsi cihazda (Store) tutulur. Görevler tarihten türetilen tohumla seçilir: aynı gün hep aynı görevler. */
+const pad2d = n => String(n).padStart(2, '0');
+function dayKey(t = new Date()) { return t.getFullYear() + '-' + pad2d(t.getMonth() + 1) + '-' + pad2d(t.getDate()); }
+function weekKey(t = new Date()) { // pazartesi başlangıçlı hafta
+  const d = new Date(t.getFullYear(), t.getMonth(), t.getDate()); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return 'H' + dayKey(d);
+}
+function strHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const LOGIN_REWARDS = [50, 80, 120, 160, 220, 300, 'streak'];
+const SEASON_MAX = 30;
+const xpNeed = lvl => 80 + 30 * (lvl - 1);        // lvl → lvl+1 için gereken XP
+function levelOf(xp) { let l = 1, need = xpNeed(1); while (l < SEASON_MAX && xp >= need) { xp -= need; l++; need = xpNeed(l); } return { lvl: l, into: xp, need: l >= SEASON_MAX ? 0 : need }; }
+/** Sezon seviyesi ödülü: kostüm, iz ya da para. */
+function seasonReward(lvl) {
+  const sk = SKINS.find(s => s.season === lvl); if (sk) return { kind: 'skin', item: sk };
+  const tr = TRAILS.find(t => t.season === lvl); if (tr) return { kind: 'trail', item: tr };
+  return { kind: 'coins', amount: 50 + 10 * lvl + (lvl % 5 === 0 ? 150 : 0) };
+}
+const MISSIONS = [
+  { id: 'escape', goals: [2, 3, 4], r: 60, txt: m => `${m.goal} kez kaç` },
+  { id: 'loot', goals: [300, 500, 800], r: 80, txt: m => `Toplam ${fmt(m.goal)} kaçır` },
+  { id: 'bam', goals: [3, 5, 8], r: 70, txt: m => `${m.goal} kez BAM yap` },
+  { id: 'collect', goals: [400, 700, 1000], r: 60, txt: m => `${fmt(m.goal)} değerinde kristal topla` },
+  { id: 'big', goals: [150, 250, 350], r: 100, txt: m => `Tek turda ${fmt(m.goal)} ile kaç` },
+  { id: 'power', goals: [2, 3, 5], r: 70, txt: m => `${m.goal} güç kutusu al (Kaos, Blitz, Taç, Düello)` },
+  { id: 'mode', goals: [2, 3], r: 60, txt: m => `${modeById(m.arg).name} modunda ${m.goal} tur oyna` },
+  { id: 'arena', goals: [1, 2], r: 90, txt: m => `${arenaById(m.arg).name} bölümünde ${m.goal} kez kaç` },
+  { id: 'rounds', goals: [3, 5], r: 50, txt: m => `${m.goal} tur oyna` },
+  { id: 'clean', goals: [1, 2], r: 90, txt: m => `Hiç ganimet düşürmeden ${m.goal} kez kaç` },
+];
+const WEEKLY = [
+  { id: 'escape', goal: 20, txt: 'Bu hafta 20 kez kaç' }, { id: 'loot', goal: 4000, txt: 'Bu hafta toplam $4.000 kaçır' },
+  { id: 'bam', goal: 30, txt: 'Bu hafta 30 kez BAM yap' }, { id: 'rounds', goal: 30, txt: 'Bu hafta 30 tur oyna' },
+];
+const WEEKLY_REWARD = { coins: 600, xp: 300 }, DAILY_BONUS = { coins: 200, xp: 150 };
+const ACHIEVEMENTS = [
+  { id: 'esc1', name: 'İlk Kaçış', desc: 'Portaldan ilk kez kaç', st: d => d.escapes, goal: 1, r: 50 },
+  { id: 'games50', name: 'Bağımlı', desc: '50 tur oyna', st: d => d.games, goal: 50, r: 400 },
+  { id: 'esc25', name: 'Usta Kaçak', desc: '25 kez kaç', st: d => d.escapes, goal: 25, r: 250 },
+  { id: 'esc100', name: 'Hayalet', desc: '100 kez kaç', st: d => d.escapes, goal: 100, r: 800 },
+  { id: 'bam25', name: 'Omuz Atan', desc: '25 kez BAM yap', st: d => d.stats.hits || 0, goal: 25, r: 200 },
+  { id: 'bam150', name: 'Çarpışma Kralı', desc: '150 kez BAM yap', st: d => d.stats.hits || 0, goal: 150, r: 700 },
+  { id: 'rich500', name: 'Büyük Vurgun', desc: 'Tek turda $500 kaçır', st: d => d.best, goal: 500, r: 300 },
+  { id: 'rich1500', name: 'Kasa Soyguncusu', desc: 'Tek turda $1.500 kaçır', st: d => d.best, goal: 1500, r: 900 },
+  { id: 'power30', name: 'Güç Avcısı', desc: '30 güç kutusu al', st: d => d.stats.powers || 0, goal: 30, r: 300 },
+  { id: 'crown60', name: 'Taç Giyen', desc: 'Taç modunda toplam 60 sn taç taşı', st: d => Math.floor(d.stats.crownSec || 0), goal: 60, r: 400 },
+  { id: 'duel5', name: 'Düellocu', desc: '5 düello kazan', st: d => d.stats.duelWins || 0, goal: 5, r: 400 },
+  { id: 'team5', name: 'Takım Oyuncusu', desc: 'Takım modunda 5 kez kazan', st: d => d.stats.teamWins || 0, goal: 5, r: 400 },
+  { id: 'online5', name: 'Sosyal Kaçak', desc: '5 online tur oyna', st: d => d.stats.online || 0, goal: 5, r: 300 },
+  { id: 'arenas', name: 'Dünya Turu', desc: 'Tüm bölümleri aç', st: d => d.unlocked.length, goal: ARENAS.length, r: 1000 },
+  { id: 'streak7', name: 'Sadık Oyuncu', desc: '7 gün üst üste gir', st: d => d.login.best || 0, goal: 7, r: 500 },
+  { id: 'lvl10', name: 'Sezon Yolcusu', desc: "Sezon Yolu'nda 10. seviyeye ulaş", st: d => levelOf(d.xp).lvl, goal: 10, r: 500 },
+  { id: 'lvl30', name: 'Efsane', desc: "Sezon Yolu'nu bitir (30. seviye)", st: d => levelOf(d.xp).lvl, goal: 30, r: 2000 },
+];
+const Progress = {
+  /** Gün / hafta değiştiyse yeni görevleri kurar (Store.update içinde çağrılır). */
+  ensure(d, now = new Date()) {
+    const dk = dayKey(now), wk = weekKey(now);
+    if (!d.daily || d.daily.day !== dk) {
+      const R = mulberry32(strHash('gorev' + dk)), pool = MISSIONS.slice(), list = [];
+      while (list.length < 3 && pool.length) {
+        const def = pool.splice(Math.floor(R() * pool.length), 1)[0];
+        const m = { id: def.id, goal: def.goals[Math.floor(R() * def.goals.length)], prog: 0, r: def.r, claimed: false };
+        if (def.id === 'mode') m.arg = MODES[Math.floor(R() * MODES.length)].id;
+        if (def.id === 'arena') { const open = ARENAS.filter(A => d.unlocked.includes(A.id)); m.arg = open[Math.floor(R() * open.length)].id; }
+        list.push(m);
+      }
+      d.daily = { day: dk, missions: list, bonus: false };
+    }
+    if (!d.weekly || d.weekly.week !== wk) {
+      const w = WEEKLY[strHash('hafta' + wk) % WEEKLY.length];
+      d.weekly = { week: wk, id: w.id, goal: w.goal, prog: 0, claimed: false };
+    }
+    return d;
+  },
+  missionText(m) { const def = MISSIONS.find(x => x.id === m.id); return def ? def.txt(m) : ''; },
+  weeklyText(w) { const def = WEEKLY.find(x => x.id === w.id && x.goal === w.goal) || WEEKLY.find(x => x.id === w.id); return def ? def.txt : ''; },
+  /** Giriş serisi durumu: bugün alınabilir mi, kaçıncı gün? */
+  loginState(d, now = new Date()) {
+    const L = d.login, today = dayKey(now), y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1), yk = dayKey(y);
+    if (L.claimed === today) return { can: false, day: ((L.streak - 1) % 7) + 1, streak: L.streak };
+    const streak = L.last === yk ? L.streak + 1 : 1;
+    return { can: true, day: ((streak - 1) % 7) + 1, streak };
+  },
+  claimLogin(d, now = new Date()) {
+    const st = this.loginState(d, now); if (!st.can) return null;
+    const today = dayKey(now);
+    d.login.streak = st.streak; d.login.last = today; d.login.claimed = today; d.login.best = Math.max(d.login.best || 0, st.streak);
+    const rw = LOGIN_REWARDS[st.day - 1];
+    if (rw === 'streak') {
+      if (!d.ownedSkins.includes('streak')) { d.ownedSkins.push('streak'); return { day: st.day, skin: SKINS.find(s => s.id === 'streak') }; }
+      d.bank += 500; return { day: st.day, coins: 500 };
+    }
+    d.bank += rw; return { day: st.day, coins: rw };
+  },
+  /** XP ekler, atlanan seviyelerin ödüllerini verir. */
+  addXP(d, amount, out) {
+    const before = levelOf(d.xp).lvl; d.xp += amount;
+    const after = levelOf(d.xp).lvl;
+    for (let l = before + 1; l <= after; l++) {
+      const rw = seasonReward(l); out.levels.push({ lvl: l, rw });
+      if (rw.kind === 'coins') d.bank += rw.amount;
+      else if (rw.kind === 'skin' && !d.ownedSkins.includes(rw.item.id)) d.ownedSkins.push(rw.item.id);
+      else if (rw.kind === 'trail' && !d.ownedTrails.includes(rw.item.id)) d.ownedTrails.push(rw.item.id);
+    }
+  },
+  /** Tur sonu: istatistik, görev ilerlemesi, XP ve seviye ödülleri. Özet döndürür. */
+  onRound(d, r) {
+    this.ensure(d);
+    const out = { xp: 0, levels: [], missions: [], weekly: false, lvlBefore: levelOf(d.xp) };
+    const S = d.stats;
+    S.hits = (S.hits || 0) + r.hits; S.powers = (S.powers || 0) + r.powers; S.crownSec = (S.crownSec || 0) + r.crownSec;
+    if (r.online) S.online = (S.online || 0) + 1;
+    if (r.mode.duel && r.win) S.duelWins = (S.duelWins || 0) + 1;
+    if (r.mode.team && r.win) S.teamWins = (S.teamWins || 0) + 1;
+    const inc = (m, v) => { if (m.prog >= m.goal || v <= 0) return; m.prog = Math.min(m.goal, m.prog + v); if (m.prog >= m.goal) out.missions.push(m); };
+    for (const m of d.daily.missions) {
+      switch (m.id) {
+        case 'escape': inc(m, r.safe ? 1 : 0); break;
+        case 'loot': inc(m, r.gain); break;
+        case 'bam': inc(m, r.hits); break;
+        case 'collect': inc(m, r.collected); break;
+        case 'big': if (r.safe && r.gain >= m.goal) inc(m, m.goal); break;
+        case 'power': inc(m, r.powers); break;
+        case 'mode': inc(m, r.mode.id === m.arg ? 1 : 0); break;
+        case 'arena': inc(m, r.safe && r.arena.id === m.arg ? 1 : 0); break;
+        case 'rounds': inc(m, 1); break;
+        case 'clean': inc(m, r.safe && !r.hurt ? 1 : 0); break;
+      }
+    }
+    const w = d.weekly, wv = { escape: r.safe ? 1 : 0, loot: r.gain, bam: r.hits, rounds: 1 }[w.id] || 0;
+    if (w.prog < w.goal && wv > 0) { w.prog = Math.min(w.goal, w.prog + wv); if (w.prog >= w.goal) out.weekly = true; }
+    // XP: katılım + kaçış + ganimet + çarpışma + galibiyet
+    out.xp = Math.round(20 + (r.safe ? 40 : 0) + Math.min(120, r.gain / 8) + Math.min(60, 10 * r.hits) + (r.win ? 30 : 0));
+    this.addXP(d, out.xp, out);
+    out.lvlAfter = levelOf(d.xp);
+    return out;
+  },
+  claimMission(d, i) {
+    const m = d.daily && d.daily.missions[i]; if (!m || m.claimed || m.prog < m.goal) return null;
+    m.claimed = true; d.bank += m.r; const out = { coins: m.r, levels: [] }; this.addXP(d, 40, out); return out;
+  },
+  claimBonus(d) {
+    if (!d.daily || d.daily.bonus || !d.daily.missions.every(m => m.claimed)) return null;
+    d.daily.bonus = true; d.bank += DAILY_BONUS.coins; const out = { coins: DAILY_BONUS.coins, levels: [] }; this.addXP(d, DAILY_BONUS.xp, out); return out;
+  },
+  claimWeekly(d) {
+    const w = d.weekly; if (!w || w.claimed || w.prog < w.goal) return null;
+    w.claimed = true; d.bank += WEEKLY_REWARD.coins; const out = { coins: WEEKLY_REWARD.coins, levels: [] }; this.addXP(d, WEEKLY_REWARD.xp, out); return out;
+  },
+  achState(d, a) { const v = a.st(d) || 0; return { v: Math.min(v, a.goal), done: v >= a.goal, claimed: !!d.ach[a.id] }; },
+  claimAch(d, id) {
+    const a = ACHIEVEMENTS.find(x => x.id === id); if (!a) return null;
+    const st = this.achState(d, a); if (!st.done || st.claimed) return null;
+    d.ach[id] = true; d.bank += a.r; return { coins: a.r };
+  },
+  /** Alınmayı bekleyen ödül sayısı (menüdeki kırmızı nokta). */
+  pending(d) {
+    let n = 0;
+    if (d.daily) { n += d.daily.missions.filter(m => !m.claimed && m.prog >= m.goal).length; if (!d.daily.bonus && d.daily.missions.every(m => m.claimed)) n++; }
+    if (d.weekly && !d.weekly.claimed && d.weekly.prog >= d.weekly.goal) n++;
+    n += ACHIEVEMENTS.filter(a => { const s = this.achState(d, a); return s.done && !s.claimed; }).length;
+    if (this.loginState(d).can) n++;
+    return n;
   },
 };
 
@@ -3755,6 +4064,12 @@ class UI {
     $('arenaPill').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openLevels(); });
     $('levelsBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
     $('modePill').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openModes(); });
+    $('rewardsBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openRewards('missions'); });
+    $('lvlChip').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openRewards('season'); });
+    $('menuMissions').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openRewards('missions'); });
+    $('rewardsBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
+    document.querySelectorAll('.rtab').forEach(b => b.addEventListener('click', () => { game.audio.click(); this.rewardsTab = b.dataset.rtab; this.renderRewards(); }));
+    $('loginClaim').addEventListener('click', () => this.claimLogin());
     $('modesBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
     $('nextBtn').addEventListener('click', () => {
       const nx = this.nextArena; if (!nx) return;
@@ -3763,10 +4078,10 @@ class UI {
     $('installBtn').addEventListener('click', () => game.install());
     $('menuSound').addEventListener('click', () => { game.audio.unlock(); game.toggleSound(); });
     $('skipBtn').addEventListener('click', () => game.skipToEnd());
-    document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { this.shopTab = b.dataset.tab; game.audio.click(); this.renderShop(); }));
+    document.querySelectorAll('.tab[data-tab]').forEach(b => b.addEventListener('click', () => { this.shopTab = b.dataset.tab; game.audio.click(); this.renderShop(); }));
     this.updateMenu(); this.updateSound();
   }
-  show(name) { ['menu', 'shop', 'results', 'levels', 'online', 'modes'].forEach(n => this.$(n).classList.toggle('hidden', n !== name)); }
+  show(name) { ['menu', 'shop', 'results', 'levels', 'online', 'modes', 'rewards'].forEach(n => this.$(n).classList.toggle('hidden', n !== name)); }
   showSkip(v) { this.$('skipBtn').classList.toggle('hidden', !v); }
   updateMenu() {
     const d = Store.data;
@@ -3779,6 +4094,137 @@ class UI {
     this.$('modePill').style.setProperty('--ac', M.color);
     this.updateRules(M);
     this.$('menuStats').textContent = d.games > 0 ? `En iyi tur: ${fmt(d.best)} • Kaçış: ${d.escapes}/${d.games}` : 'İlk turun seni bekliyor!';
+    this.updateProgressUI();
+  }
+  /** Menüdeki seviye rozeti, ödül noktası ve günlük görev paneli. */
+  updateProgressUI() {
+    const d = Store.data; if (!d.daily) return;
+    const L = levelOf(d.xp);
+    this.$('lvlNum').textContent = L.lvl; this.$('lvlFill').style.width = (L.need ? 100 * L.into / L.need : 100) + '%';
+    const n = Progress.pending(d);
+    this.$('rewardsDot').classList.toggle('hidden', n === 0);
+    // yeni oyuncular kuralları görür; sonra kuralların yerini günlük görevler alır
+    const showM = d.games >= 2, box = this.$('menuMissions');
+    document.querySelector('#menu .rules').classList.toggle('hidden', showM);
+    box.classList.toggle('hidden', !showM);
+    if (!showM) return;
+    box.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'mm-head';
+    head.innerHTML = '<span>GÜNLÜK GÖREVLER</span>'; const sm = document.createElement('small'); sm.id = 'mmReset'; sm.textContent = this.resetText(); head.append(sm); box.append(head);
+    d.daily.missions.forEach(m => {
+      const row = document.createElement('div'), done = m.prog >= m.goal; row.className = 'mm-row' + (done ? ' done' : '');
+      const t = document.createElement('div'); t.className = 't'; t.textContent = Progress.missionText(m);
+      const r = document.createElement('div'); r.className = 'r' + (done && !m.claimed ? ' ok' : ''); r.textContent = m.claimed ? '✓' : done ? 'AL!' : `${m.prog}/${m.goal}`;
+      const b = document.createElement('div'); b.className = 'b'; const i = document.createElement('i'); i.style.width = (100 * m.prog / m.goal) + '%'; b.append(i);
+      row.append(t, r, b); box.append(row);
+    });
+  }
+  resetText() { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), s = Math.max(0, Math.floor((m - n) / 1000)); return `Yenilenme ${pad2(Math.floor(s / 3600))}:${pad2(Math.floor(s / 60) % 60)}`; }
+  /** Günlük giriş ödülü penceresi (günde bir kez). */
+  showLoginIfNeeded() {
+    const d = Store.data; if (!d.daily) return;
+    const st = Progress.loginState(d);
+    if (!st.can || this.loginShown === dayKey()) return;
+    this.loginShown = dayKey();
+    this.$('loginSub').textContent = st.streak > 1 ? `${st.streak}. gün üst üste! Seriyi bozma.` : 'Her gün gir, ödüller büyüsün! 7. gün özel kostüm.';
+    this.renderLoginDays(this.$('loginDays'), st.day, false);
+    this.$('loginModal').classList.remove('hidden');
+  }
+  renderLoginDays(box, today, claimedToday) {
+    box.innerHTML = '';
+    LOGIN_REWARDS.forEach((rw, i) => {
+      const day = i + 1, el = document.createElement('div');
+      el.className = 'ld' + (day < today || (day === today && claimedToday) ? ' past' : day === today ? ' today' : '');
+      const sm = document.createElement('small'); sm.textContent = day + '. GÜN'; el.append(sm);
+      if (rw === 'streak') { const cv = document.createElement('canvas'); cv.width = 180; cv.height = 130; el.append(cv); this.drawSwatch(cv, 'skin', SKINS.find(s => s.id === 'streak')); }
+      const b = document.createElement('b'); b.textContent = rw === 'streak' ? 'KOSTÜM' : fmt(rw); el.append(b);
+      box.append(el);
+    });
+  }
+  claimLogin() {
+    const res = Store.update(d => Progress.claimLogin(d));
+    this.$('loginModal').classList.add('hidden');
+    if (res) {
+      this.game.audio.buy(); vib([30, 40, 30]);
+      this.toast(res.skin ? `🎁 ${res.day}. gün: ${res.skin.name} kostümü açıldı!` : `🎁 ${res.day}. gün ödülü: +${fmt(res.coins)}`);
+    }
+    this.updateMenu(); if (this.game.state === 'rewards') this.renderRewards();
+  }
+  /** ÖDÜLLER ekranı. */
+  renderRewards() {
+    const d = Store.data, tab = this.rewardsTab || 'missions', body = this.$('rwBody');
+    this.$('rewardsBank').textContent = fmt(d.bank);
+    document.querySelectorAll('.rtab').forEach(b => b.classList.toggle('active', b.dataset.rtab === tab));
+    const pm = (d.daily.missions.some(m => !m.claimed && m.prog >= m.goal) || (!d.daily.bonus && d.daily.missions.every(m => m.claimed)) || (!d.weekly.claimed && d.weekly.prog >= d.weekly.goal) || Progress.loginState(d).can);
+    const pa = ACHIEVEMENTS.some(a => { const st = Progress.achState(d, a); return st.done && !st.claimed; });
+    document.querySelector('[data-dot="missions"]').classList.toggle('hidden', !pm);
+    document.querySelector('[data-dot="ach"]').classList.toggle('hidden', !pa);
+    body.className = 'rw-body ' + tab; body.innerHTML = '';
+    const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+    const card = (title, sub, prog, goal, state, onClaim, reward) => {
+      const c = el('div', 'rw-card' + (state === 'claimed' ? ' claimed' : state === 'ready' ? ' done' : ''));
+      const t = el('div', 't', title); const btn = el('button', 'rw-btn' + (state === 'ready' ? ' go' : state === 'claimed' ? ' ok' : ''), state === 'ready' ? 'AL ' + reward : state === 'claimed' ? '✓ ALINDI' : reward);
+      if (state === 'ready') btn.addEventListener('click', onClaim);
+      c.append(t, btn);
+      if (goal) { const bar = el('div', 'bar'), i = el('i'); i.style.width = (100 * Math.min(1, prog / goal)) + '%'; bar.append(i); c.append(bar); }
+      if (sub) c.append(el('div', 's', sub));
+      return c;
+    };
+    const claimed = (res, label) => { if (!res) return; this.game.audio.buy(); vib(25); this.toast(`${label} +${fmt(res.coins)}` + (res.levels && res.levels.length ? ` • Seviye ${res.levels[res.levels.length - 1].lvl}!` : '')); this.renderRewards(); this.updateMenu(); };
+    if (tab === 'missions') {
+      const L = el('div', 'rw-col'), R = el('div', 'rw-col');
+      L.append(el('div', 'rw-h', 'GÜNLÜK GÖREVLER • ' + this.resetText().toUpperCase()));
+      d.daily.missions.forEach((m, i) => {
+        const st = m.claimed ? 'claimed' : m.prog >= m.goal ? 'ready' : 'open';
+        L.append(card(Progress.missionText(m), `${Math.min(m.prog, m.goal)} / ${m.goal}`, m.prog, m.goal, st, () => claimed(Store.update(dd => Progress.claimMission(dd, i)), 'Görev ödülü'), fmt(m.r)));
+      });
+      const allC = d.daily.missions.every(m => m.claimed), bst = d.daily.bonus ? 'claimed' : allC ? 'ready' : 'open';
+      L.append(card('🎁 Üç görevi de tamamla: bonus sandık', `+${DAILY_BONUS.xp} XP`, d.daily.missions.filter(m => m.claimed).length, 3, bst, () => claimed(Store.update(dd => Progress.claimBonus(dd)), 'Bonus sandık'), fmt(DAILY_BONUS.coins)));
+      const w = d.weekly, wst = w.claimed ? 'claimed' : w.prog >= w.goal ? 'ready' : 'open';
+      R.append(el('div', 'rw-h', 'HAFTALIK GÖREV'));
+      R.append(card(Progress.weeklyText(w), `${Math.min(w.prog, w.goal)} / ${w.goal} • +${WEEKLY_REWARD.xp} XP`, w.prog, w.goal, wst, () => claimed(Store.update(dd => Progress.claimWeekly(dd)), 'Haftalık ödül'), fmt(WEEKLY_REWARD.coins)));
+      const ls = Progress.loginState(d);
+      R.append(el('div', 'rw-h', `GİRİŞ SERİSİ • ${ls.can ? ls.streak - 1 : ls.streak} GÜN`));
+      const strip = el('div', 'login-strip'); this.renderLoginDays(strip, ls.day, !ls.can); R.append(strip);
+      if (ls.can) { const b = el('button', 'btn-secondary gold', 'BUGÜNÜN ÖDÜLÜNÜ AL'); b.addEventListener('click', () => this.claimLogin()); R.append(b); }
+      body.append(L, R);
+    } else if (tab === 'season') {
+      const Lv = levelOf(d.xp), head = el('div', 'ss-head');
+      head.append(el('div', 'big', 'SEVİYE ' + Lv.lvl));
+      const xp = el('div', 'xp'); xp.append(el('span', null, Lv.need ? `${Lv.into} / ${Lv.need} XP • sonraki ödül: ${this.rewardLabel(seasonReward(Lv.lvl + 1))}` : 'SEZON TAMAMLANDI! 🏆'));
+      const tr = el('i', 'track'), fi = el('i'); fi.style.width = (Lv.need ? 100 * Lv.into / Lv.need : 100) + '%'; tr.append(fi); xp.append(tr); head.append(xp);
+      const grid = el('div', 'ss-grid');
+      for (let l = 1; l <= SEASON_MAX; l++) {
+        const rw = l === 1 ? null : seasonReward(l), c = el('div', 'sl' + (l <= Lv.lvl ? ' got' : '') + (l === Lv.lvl + 1 ? ' cur' : '') + (l > Lv.lvl + 1 ? ' lock' : '') + (rw && rw.kind !== 'coins' ? ' item' : ''));
+        c.append(el('span', 'n', l));
+        if (!rw) c.append(el('div', 'v', 'BAŞLANGIÇ'));
+        else if (rw.kind === 'coins') c.append(el('div', 'v', fmt(rw.amount)));
+        else { const cv = document.createElement('canvas'); cv.width = 180; cv.height = 130; c.append(cv); this.drawSwatch(cv, rw.kind, rw.item); c.append(el('div', 'v', rw.kind === 'skin' ? 'KOSTÜM' : 'İZ')); c.title = rw.item.name; }
+        grid.append(c);
+      }
+      body.append(head, grid);
+    } else {
+      for (const a of ACHIEVEMENTS) {
+        const st = Progress.achState(d, a), state = st.claimed ? 'claimed' : st.done ? 'ready' : 'open';
+        body.append(card(a.name, `${a.desc} • ${st.v}/${a.goal}`, st.v, a.goal, state, () => claimed(Store.update(dd => Progress.claimAch(dd, a.id)), a.name), fmt(a.r)));
+      }
+    }
+  }
+  rewardLabel(rw) { return rw.kind === 'coins' ? fmt(rw.amount) : (rw.kind === 'skin' ? 'kostüm: ' : 'iz: ') + rw.item.name; }
+  /** Sonuç ekranı: kazanılan XP, seviye atlama, tamamlanan görevler. */
+  renderResultProgress(prog) {
+    const box = this.$('rpChips'); box.innerHTML = '';
+    if (!prog) return;
+    const a = prog.lvlBefore, b = prog.lvlAfter, up = b.lvl > a.lvl;
+    this.$('rpLvl').textContent = up ? `SEVİYE ${a.lvl} → ${b.lvl}!` : `SEZON SEVİYESİ ${b.lvl}`;
+    this.$('rpXp').textContent = `+${prog.xp} XP`;
+    this.xpAnim = { t: 0, from: up ? 0 : (a.need ? a.into / a.need : 1), to: b.need ? b.into / b.need : 1 };
+    this.$('rpFill').style.width = (100 * this.xpAnim.from) + '%';
+    let i = 0; const chip = (txt, cls) => { const c = document.createElement('span'); c.className = 'rp-chip' + (cls ? ' ' + cls : ''); c.textContent = txt; c.style.animationDelay = (1.2 + 0.25 * i++) + 's'; box.append(c); };
+    for (const l of prog.levels) chip(`⭐ SV ${l.lvl}: ${this.rewardLabel(l.rw)}`, 'lv');
+    for (const m of prog.missions) chip('✓ Görev: ' + Progress.missionText(m));
+    if (prog.weekly) chip('✓ Haftalık görev tamamlandı!');
+    if (prog.levels.length || prog.missions.length || prog.weekly) setTimeout(() => { if (this.game.state === 'results') { this.game.audio.buy(); vib([20, 30, 20]); } }, 1300);
   }
   nick() {
     let n = (this.$('nickInput').value || Store.data.nick || '').trim().slice(0, 14);
@@ -3819,14 +4265,14 @@ class UI {
   renderShop() {
     const d = Store.data, tab = this.shopTab, list = tab === 'skin' ? SKINS : TRAILS;
     const owned = tab === 'skin' ? d.ownedSkins : d.ownedTrails, eq = tab === 'skin' ? d.skin : d.trail;
-    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.tab[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     const grid = this.$('shopGrid'); grid.innerHTML = '';
     list.forEach(item => {
-      const card = document.createElement('button'), own = owned.includes(item.id), on = eq === item.id;
-      card.className = 'card' + (on ? ' equipped' : own ? ' owned' : d.bank < item.price ? ' locked' : '');
+      const card = document.createElement('button'), own = owned.includes(item.id), on = eq === item.id, earn = !!(item.season || item.streak);
+      card.className = 'card' + (on ? ' equipped' : own ? ' owned' : (earn || d.bank < item.price) ? ' locked' : '');
       const cv = document.createElement('canvas'); cv.width = 180; cv.height = 130;
       const nm = document.createElement('div'); nm.className = 'cname'; nm.textContent = item.name;
-      const st = document.createElement('div'); st.className = 'cstate'; st.textContent = on ? 'KUŞANILDI' : own ? 'KUŞAN' : fmt(item.price);
+      const st = document.createElement('div'); st.className = 'cstate'; st.textContent = on ? 'KUŞANILDI' : own ? 'KUŞAN' : item.season ? '🔒 SEZON SV ' + item.season : item.streak ? '🔒 7 GÜN SERİ' : fmt(item.price);
       card.append(cv, nm, st); grid.append(card);
       this.drawSwatch(cv, tab, item);
       card.addEventListener('click', () => this.shopAction(tab, item));
@@ -3853,11 +4299,13 @@ class UI {
       const owned = tab === 'skin' ? d.ownedSkins : d.ownedTrails;
       const equip = () => { if (tab === 'skin') d.skin = item.id; else d.trail = item.id; };
       if (owned.includes(item.id)) { equip(); return 'equip'; }
+      if (item.season || item.streak) return 'earn';
       if (d.bank >= item.price) { d.bank -= item.price; owned.push(item.id); equip(); return 'buy'; }
       return 'short:' + (item.price - d.bank);
     });
     if (res === 'equip') { A.click(); this.toast(item.name + ' kuşanıldı'); }
     else if (res === 'buy') { A.buy(); vib(25); this.toast('🔓 ' + item.name + ' açıldı!'); }
+    else if (res === 'earn') { A.error(); this.toast(item.season ? `Sezon Yolu ${item.season}. seviye ödülü` : '7 gün üst üste giriş ödülü'); }
     else { A.error(); vib([20, 30, 20]); this.toast('Yetersiz bakiye: ' + fmt(+res.slice(6)) + ' daha lazım'); }
     this.renderShop();
   }
@@ -3999,13 +4447,18 @@ class UI {
     const bonus = (M.team && teamWin === me.team && me.escaped) || (M.duel && duelWin > 0) ? Math.round(me.banked * 0.5) : 0;
     const gain = safe ? me.banked + bonus : 0;
     const rank = e.players.slice().sort((a, b) => b.score() - a.score()).indexOf(me) + 1;
-    let old = 0, newly = null;
+    const won = M.crown ? rank === 1 : M.team ? teamWin === me.team : M.duel ? duelWin > 0 : safe;
+    const rs = game.roundStats || { powers: 0, hurt: false };
+    let old = 0, newly = null, prog = null;
     const d = Store.update(d => {
       old = d.bank; d.bank = old + gain; d.games++; if (safe) d.escapes++; d.best = Math.max(d.best, gain);
       d.bestA[A.id] = Math.max(d.bestA[A.id] || 0, gain);
       for (const B of ARENAS) if (B.unlock && B.unlock.from === A.id && safe && gain >= B.unlock.loot && !d.unlocked.includes(B.id)) { d.unlocked.push(B.id); newly = B; }
+      prog = Progress.onRound(d, { safe, gain, win: won, mode: M, arena: A, hits: me.hits || 0, collected: me.collected || 0, crownSec: me.crownT || 0,
+        powers: rs.powers, hurt: rs.hurt || (me.timesHit || 0) > 0, online: game.mode !== 'solo' });
       return d;
     });
+    this.renderResultProgress(prog);
     const nx = ARENAS[A.no] && d.unlocked.includes(ARENAS[A.no].id) ? ARENAS[A.no] : null;
     this.nextArena = nx;
     this.$('nextBtn').classList.toggle('hidden', !nx || this.game.mode !== 'solo');
@@ -4053,13 +4506,13 @@ class UI {
       tb.append(row);
     });
     this.$('resGain').textContent = '+$0'; this.$('resBank').textContent = fmt(old);
-    this.anim = { t: 0, gain, old, tick: 0 };
+    this.anim = { t: 0, gain, old, tick: 0, final: d.bank };
     this.show('results'); this.updateMenu();
   }
   tick(dt) {
     const st = this.game.state;
     if (this.toastT > 0) { this.toastT -= dt; if (this.toastT <= 0) this.$('toast').classList.remove('show'); }
-    if (st === 'menu') this.drawPreview(this.$('preview'), this.game.time, false);
+    if (st === 'menu') { this.drawPreview(this.$('preview'), this.game.time, false); this._rt = (this._rt || 0) - dt; if (this._rt <= 0) { this._rt = 1; const r = document.getElementById('mmReset'); if (r) r.textContent = this.resetText(); } }
     if (st === 'shop') this.drawPreview(this.$('shopPreview'), this.game.time, true);
     if (st === 'results' && this.anim) {
       const a = this.anim; a.t += dt;
@@ -4067,7 +4520,13 @@ class UI {
       this.$('resGain').textContent = '+' + fmt(a.gain * k);
       this.$('resBank').textContent = fmt(a.old + a.gain * k);
       if (a.gain > 0 && k > 0 && k < 1) { a.tick -= dt; if (a.tick <= 0) { a.tick = 0.06; this.game.audio.tick(); } }
-      if (k >= 1) this.anim = null;
+      if (k >= 1) { this.$('resBank').textContent = fmt(a.final); this.anim = null; }
+    }
+    if (st === 'results' && this.xpAnim) {
+      const x = this.xpAnim; x.t += dt;
+      const k = easeOutCubic(clamp((x.t - 0.8) / 1.2, 0, 1));
+      this.$('rpFill').style.width = (100 * lerp(x.from, x.to, k)) + '%';
+      if (k >= 1) this.xpAnim = null;
     }
   }
 }
@@ -4429,7 +4888,8 @@ class Game {
     this.local.attach(this.renderer.c);
     this.ui = new UI(this);
     this.setupDemo();
-    this.ui.show('menu');
+    Store.update(d => Progress.ensure(d));
+    this.ui.show('menu'); this.ui.updateMenu(); this.ui.showLoginIfNeeded();
     this.intro = new Intro(this);
     this.setupInstall();
     const onResize = () => { this.layoutApp(); this.renderer.resize(); };
@@ -4448,7 +4908,7 @@ class Game {
     window.addEventListener('storage', ev => {
       if (ev.key !== Store.KEY) return;
       Store.load(); this.audio.setMuted(!!Store.data.muted); this.ui.updateSound(); this.ui.updateMenu();
-      if (this.state === 'shop') this.ui.renderShop(); else if (this.state === 'levels') this.ui.renderLevels();
+      if (this.state === 'shop') this.ui.renderShop(); else if (this.state === 'levels') this.ui.renderLevels(); else if (this.state === 'rewards') this.ui.renderRewards();
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.audio.suspend(); else { this.audio.resume(); this.last = performance.now(); } });
     // Mobilde kaydırma / yakınlaştırmayı engelle
@@ -4561,11 +5021,15 @@ class Game {
     players = this.assignTeams(players, mode);
     this.engine.setup(players, seed, arena, mode);
     if (this.mode === 'host') this.net.startMatch(players, seed, arena, mode);
-    this.local.reset(); this.renderer.resetRound(); this.acc = 0;
+    this.local.reset(); this.renderer.resetRound(); this.acc = 0; this.roundStats = { powers: 0, hurt: false };
     this.state = 'countdown'; this.countdown = 3;
     this.ui.show(null); this.ui.showSkip(false); this.audio.count();
   }
-  openMenu(resetDemo) { if (resetDemo) { this.setupDemo(); this.renderer.resetRound(); } this.state = 'menu'; this.ui.showSkip(false); this.ui.show('menu'); this.ui.updateMenu(); }
+  openMenu(resetDemo) {
+    if (resetDemo) { this.setupDemo(); this.renderer.resetRound(); }
+    Store.update(d => Progress.ensure(d));
+    this.state = 'menu'; this.ui.showSkip(false); this.ui.show('menu'); this.ui.updateMenu(); this.ui.showLoginIfNeeded();
+  }
   /* ---------- Online ---------- */
   openOnline() {
     if (!netSupported()) { this.ui.toast('Bu tarayıcı online oyunu desteklemiyor'); return; }
@@ -4601,7 +5065,7 @@ class Game {
     const arena = arenaById(m.arena), mode = modeById(m.mode);
     const players = m.roster.map(r => { const q = new Player(r.id, r.id === m.you ? 'SEN' : r.name, r.look, r.trail, r.tag, r.id === m.you); q.team = r.team != null ? r.team : null; return q; });
     this.engine.setup(players, m.seed, arena, mode); this.engine.state = 'ready';
-    this.local.reset(); this.renderer.resetRound(); this.acc = 0;
+    this.local.reset(); this.renderer.resetRound(); this.acc = 0; this.roundStats = { powers: 0, hurt: false };
     this.state = 'countdown'; this.countdown = 3;
     this.ui.show(null); this.ui.showSkip(false); this.audio.count();
   }
@@ -4619,8 +5083,9 @@ class Game {
   openShop() { this.state = 'shop'; this.ui.show('shop'); this.ui.renderShop(); }
   openLevels() { this.state = 'levels'; this.ui.show('levels'); this.ui.renderLevels(); }
   openModes() { this.state = 'modes'; this.ui.show('modes'); this.ui.renderModes(); }
+  openRewards(tab) { Store.update(d => Progress.ensure(d)); this.ui.rewardsTab = tab || 'missions'; this.state = 'rewards'; this.ui.show('rewards'); this.ui.renderRewards(); }
   toggleSound() { Store.update(d => { d.muted = !d.muted; }); this.audio.setMuted(Store.data.muted); this.ui.updateSound(); if (!Store.data.muted) this.audio.click(); }
-  isDemo() { return this.state === 'menu' || this.state === 'shop' || this.state === 'levels' || this.state === 'online' || this.state === 'modes'; }
+  isDemo() { return this.state === 'menu' || this.state === 'shop' || this.state === 'levels' || this.state === 'online' || this.state === 'modes' || this.state === 'rewards'; }
   simulate(dt, quiet) {
     const e = this.engine;
     if (e.hitStop > 0) { e.hitStop -= dt; return; }
@@ -4647,7 +5112,7 @@ class Game {
       case 'hit': { const me = isMe(ev.att) || isMe(ev.vic); A.hit(me ? 1 : 0.4); if (isMe(ev.vic)) vib([45, 30, 45]); else if (isMe(ev.att)) vib(35); break; }
       case 'laserWarn': A.laserWarn(); break;
       case 'laserOn': A.laserOn(); break;
-      case 'laserHit': A.laserHit(isMe(ev.pid) ? 1 : 0.4); if (isMe(ev.pid)) vib(60); break;
+      case 'laserHit': A.laserHit(isMe(ev.pid) ? 1 : 0.4); if (isMe(ev.pid)) { vib(60); if (this.roundStats && ev.amount > 0) this.roundStats.hurt = true; } break;
       case 'portalOpen': A.portalOpen(); vib([30, 60, 30]); break;
       case 'ventOn': {
         if (this.time - (this._fireT || 0) < 0.25) break; this._fireT = this.time;
@@ -4659,7 +5124,7 @@ class Game {
       case 'zapWarn': A.laserWarn(); break;
       case 'bump': A.bump(isMe(ev.pid) ? 1 : 0.35); if (isMe(ev.pid)) vib(20); break;
       case 'teleport': A.teleport(isMe(ev.pid) ? 1 : 0.3); break;
-      case 'power': if (isMe(ev.pid)) { A.power(ev.kind); vib(25); } break;
+      case 'power': if (isMe(ev.pid)) { A.power(ev.kind); vib(25); if (this.roundStats) this.roundStats.powers++; } break;
       case 'shock': A.shock(); if (isMe(ev.pid)) vib([20, 20, 40]); break;
       case 'block': A.block(); break;
       case 'crownTake': A.crown(true); if (isMe(ev.pid)) vib([20, 30, 20]); break;
@@ -4719,7 +5184,7 @@ class Game {
 window.addEventListener('load', () => {
   const game = new Game();
   // Hata ayıklama / ileride çok oyunculu entegrasyonu için dışa açık modüller
-  window.SonCikis = { game, GameEngine, BotBrain, LocalInput, RemoteInput, InputSource, Renderer, CFG, ARENAS, MODES, drawRunner, drawEmblem, glowSprite, Store };
+  window.SonCikis = { game, Progress, levelOf, dayKey, GameEngine, BotBrain, LocalInput, RemoteInput, InputSource, Renderer, CFG, ARENAS, MODES, drawRunner, drawEmblem, glowSprite, Store };
 });
 })();
 </script>
