@@ -1,0 +1,116 @@
+# SON ÇIKIŞ — arena nesneleri (Z yukarı, metre; 1 m = 40 oyun birimi). Taban z=0, merkez (0,0).
+def steel() = mat("steel", color=(0.2, 0.25, 0.37), metallic=0.7, roughness=0.35)
+def steeld() = mat("steel_dark", color=(0.08, 0.1, 0.16), metallic=0.6, roughness=0.5)
+def neonA() = mat("neonA", color=(0.18, 0.95, 1.0), emissive=(0.18, 0.95, 1.0), roughness=0.2)
+def neonB() = mat("neonB", color=(0.78, 0.3, 1.0), emissive=(0.78, 0.3, 1.0), roughness=0.2)
+def gold() = mat("gold", color=(1.0, 0.76, 0.18), emissive=(0.45, 0.28, 0.0), metallic=0.9, roughness=0.22)
+def goldE() = mat("goldE", color=(1.0, 0.8, 0.25), emissive=(1.0, 0.62, 0.08), metallic=0.5, roughness=0.2)
+def iron() = mat("iron", color=(0.28, 0.2, 0.16), metallic=0.7, roughness=0.55)
+def lava() = mat("lava", color=(1.0, 0.45, 0.1), emissive=(1.0, 0.4, 0.05), roughness=0.4)
+def ice() = mat("ice", color=(0.7, 0.9, 1.0, 0.82), roughness=0.05, metallic=0.1, alpha=0.82, transmission=0.3)
+def frost() = mat("frost", color=(0.95, 0.99, 1.0), roughness=0.7)
+def obsid() = mat("obsidian", color=(0.16, 0.1, 0.26), metallic=0.5, roughness=0.3)
+def sand() = mat("sandstone", color=(0.78, 0.6, 0.38), roughness=0.85)
+def sand2() = mat("sandstone2", color=(0.66, 0.48, 0.3), roughness=0.9)
+def yellow() = mat("hazard_yellow", color=(1.0, 0.76, 0.12), metallic=0.3, roughness=0.45)
+def black() = mat("hazard_black", color=(0.06, 0.06, 0.07), roughness=0.6)
+def chrome() = mat("chrome", color=(0.75, 0.78, 0.82), metallic=1.0, roughness=0.15)
+def green() = mat("neonG", color=(0.35, 1.0, 0.78), emissive=(0.3, 1.0, 0.72), roughness=0.2)
+def teal() = mat("teal_metal", color=(0.16, 0.26, 0.28), metallic=0.7, roughness=0.4)
+def pink() = mat("pink", color=(1.0, 0.25, 0.85), metallic=0.2, roughness=0.3)
+def pinkL() = mat("pinkL", color=(1.0, 0.7, 0.94), emissive=(0.5, 0.1, 0.4), roughness=0.25)
+def red() = mat("laser_red", color=(1.0, 0.18, 0.29), emissive=(1.0, 0.1, 0.2), roughness=0.2)
+def white() = mat("white", color=(1, 1, 1), emissive=(1, 1, 1))
+
+# 1) Neon Kasa sütunu
+pv_base = box(1.6, 1.6, 0.16, at=(0, 0, 0.08)) | bevel(all, 0.04) | steeld()
+pv_body = box(1.36, 1.36, 1.7, at=(0, 0, 1.0)) | bevel(vertical, 0.12, segs=2) | steel()
+pv_strip = [box(0.07, 0.07, 1.5, at=(sx * 0.66, sy * 0.66, 1.0)) for (sx, sy) in [(-1, -1), (1, -1), (1, 1), (-1, 1)]] | neonA()
+pv_panel = [box(0.7, 0.04, 0.5, at=(0, sy * 0.69, 1.1)) for sy in [-1, 1]] + [box(0.04, 0.7, 0.5, at=(sx * 0.69, 0, 1.1)) for sx in [-1, 1]] | neonB()
+pv_cap = box(1.56, 1.56, 0.18, at=(0, 0, 1.92)) | bevel(all, 0.05) | steeld()
+pv_top = box(0.9, 0.9, 0.05, at=(0, 0, 2.03)) | neonA()
+
+# 2) Dökümhane sütunu
+pf_base = box(1.6, 1.6, 0.2, at=(0, 0, 0.1)) | bevel(all, 0.05) | iron()
+pf_body = cyl(0.68, 1.7, segs=8, at=(0, 0, 1.0)) | iron()
+pf_ring = [torus(0.7, 0.06, segs=8, rings=8) | move(0, 0, z) for z in [0.4, 1.0, 1.6]] | steeld()
+pf_slit = [box(0.08, 0.06, 1.2, at=(0.66 * cos(a * pi / 2), 0.66 * sin(a * pi / 2), 1.0)) for a in range(4)] | lava()
+pf_rivet = [sphere(0.05, segs=8, rings=6) | move(0.72 * cos(a * pi / 4), 0.72 * sin(a * pi / 4), 0.4) for a in range(8)] + [sphere(0.05, segs=8, rings=6) | move(0.72 * cos(a * pi / 4), 0.72 * sin(a * pi / 4), 1.6) for a in range(8)] | chrome()
+pf_cap = cyl(0.78, 0.16, segs=8, at=(0, 0, 1.93)) | iron()
+
+# 3) Buz Deposu sütunu
+pi_body = box(1.4, 1.4, 1.9, at=(0, 0, 0.95)) | bevel(all, 0.14, segs=2) | ice()
+pi_core = box(0.8, 0.8, 1.4, at=(0, 0, 0.95)) | bevel(all, 0.1) | mat("ice_core", color=(0.55, 0.85, 1.0), emissive=(0.1, 0.35, 0.5), roughness=0.1)
+pi_frost = box(1.5, 1.5, 0.16, at=(0, 0, 1.95)) | bevel(all, 0.08, segs=2) | frost()
+pi_shard = [cone(0.16, 0.0, 0.55, segs=5) | rot(18 * sx, 18 * sy, 0) | move(sx * 0.5, sy * 0.5, 2.0) for (sx, sy) in [(-1, -1), (1, 1), (1, -1)]] | ice()
+
+# 4) Kara Çekirdek dikilitaşı
+pc_base = cyl(0.8, 0.18, segs=6, at=(0, 0, 0.09)) | obsid()
+pc_body = loft([(0.1, [(-0.6,-0.6),(0.6,-0.6),(0.6,0.6),(-0.6,0.6)]), (2.1, [(-0.32,-0.32),(0.32,-0.32),(0.32,0.32),(-0.32,0.32)])]) | obsid()
+pc_band = [box(1.2 - 0.26 * i, 1.2 - 0.26 * i, 0.06, at=(0, 0, 0.5 + 0.5 * i)) for i in range(3)] | goldE()
+pc_gem = icosphere(0.2, subdiv=1) | move(0, 0, 2.28) | neonB()
+
+# 5) Kum Fırtınası sütunu (üst üste taş bloklar)
+pd_b1 = box(1.5, 1.5, 0.55, at=(0, 0, 0.275)) | bevel(all, 0.06) | sand()
+pd_b2 = box(1.3, 1.36, 0.5, at=(0.04, -0.03, 0.8)) | rot(0, 0, 6) | bevel(all, 0.06) | sand2()
+pd_b3 = box(1.2, 1.2, 0.45, at=(-0.03, 0.04, 1.28)) | rot(0, 0, -5) | bevel(all, 0.06) | sand()
+pd_b4 = box(1.4, 1.4, 0.2, at=(0, 0, 1.6)) | bevel(all, 0.05) | sand2()
+pd_glyph = [box(0.3, 0.03, 0.08, at=(0, -0.76, 0.3 + 0.16 * i)) for i in range(2)] | mat("glyph", color=(0.18, 0.9, 0.84), emissive=(0.1, 0.7, 0.65))
+
+# 6) Pres bloğu (hareketli) ve hidrolik damga
+pp_body = box(1.75, 1.75, 1.6, at=(0, 0, 0.8)) | bevel(all, 0.08, segs=2) | yellow()
+pp_stripe = [box(0.16, 1.78, 0.3, at=(-0.7 + 0.35 * i, 0, 0.2)) | rot(0, 30, 0) for i in range(5)] | black()
+pp_top = box(1.3, 1.3, 0.12, at=(0, 0, 1.66)) | steeld()
+pp_piston = cyl(0.22, 1.4, at=(0, 0, 2.3)) | chrome()
+ps_head = cyl(1.0, 0.55, segs=40, at=(0, 0, 0.275)) | yellow()
+ps_ring = torus(1.0, 0.06, segs=40, rings=8) | move(0, 0, 0.05) | black()
+ps_plate = cyl(0.7, 0.06, segs=40, at=(0, 0, 0.58)) | steeld()
+ps_rod = cyl(0.25, 3.0, at=(0, 0, 2.1)) | chrome()
+
+# 7) Elektrik Santrali jeneratörü
+pg_base = box(1.5, 1.5, 0.2, at=(0, 0, 0.1)) | bevel(all, 0.05) | teal()
+pg_body = cyl(0.55, 1.6, segs=32, at=(0, 0, 1.0)) | teal()
+pg_coil = [torus(0.62, 0.07, segs=32, rings=8) | move(0, 0, 0.45 + 0.3 * i) for i in range(5)] | green()
+pg_dome = sphere(0.5, segs=24, rings=12) | cut(box(2, 2, 1, at=(0, 0, -0.5))) | move(0, 0, 1.8) | chrome()
+pg_rod = [cyl(0.05, 0.7, at=(sx * 0.62, sy * 0.62, 0.55)) for (sx, sy) in [(-1, -1), (1, -1), (1, 1), (-1, 1)]] | steeld()
+
+# Langırt tamponu (r = 0.75 m)
+bp_base = cyl(0.82, 0.18, segs=40, at=(0, 0, 0.09)) | steeld()
+bp_body = cyl(0.7, 0.5, segs=40, at=(0, 0, 0.43)) | pink()
+bp_ring = torus(0.72, 0.05, segs=40, rings=8) | move(0, 0, 0.42) | neonA()
+bp_cap = cyl(0.8, 0.14, segs=40, at=(0, 0, 0.75)) | bevel(top_rim, 0.05) | pinkL()
+bp_star = extrude2d([(0.0000, 0.3600), (-0.0952, 0.1311), (-0.3424, 0.1112), (-0.1541, -0.0501), (-0.2116, -0.2912), (-0.0000, -0.1620), (0.2116, -0.2912), (0.1541, -0.0501), (0.3424, 0.1112), (0.0952, 0.1311)], 0.82, 0.86) | goldE()
+
+# Lazer yuvası (taban + dönen kafa)
+le_base = cyl(0.6, 0.32, segs=32, at=(0, 0, 0.16)) | steeld()
+le_dome = sphere(0.42, segs=24, rings=12) | cut(box(1, 1, 0.5, at=(0, 0, -0.25))) | move(0, 0, 0.32) | steel()
+le_head = box(1.6, 0.22, 0.22, at=(0, 0, 0.0)) | bevel(all, 0.05) | steeld()
+le_tip = [box(0.1, 0.24, 0.24, at=(sx * 0.82, 0, 0)) for sx in [-1, 1]] | red()
+
+# Kristaller ve para
+cr_small = revolve([(0.0, 0.0), (0.16, 0.14), (0.13, 0.36), (0.0, 0.48)], segs=6) | goldE()
+cr_big = [revolve([(0.0, 0.0), (0.22, 0.2), (0.17, 0.55), (0.0, 0.72)], segs=6),
+          revolve([(0.0, 0.0), (0.12, 0.1), (0.09, 0.3), (0.0, 0.4)], segs=6) | rot(0, 28, 0) | move(0.22, 0, 0.02),
+          revolve([(0.0, 0.0), (0.1, 0.1), (0.08, 0.26), (0.0, 0.34)], segs=6) | rot(0, -30, 40) | move(-0.2, 0.06, 0.02)] | goldE()
+coin = cyl(0.2, 0.05, segs=24, axis=y) | bevel(all, 0.015) | gold()
+
+# Güç kutusu (çerçeve; çekirdek rengi oyunda verilir)
+pu_frame = [box(0.08, 0.08, 0.7, at=(sx * 0.31, sy * 0.31, 0)) for (sx, sy) in [(-1, -1), (1, -1), (1, 1), (-1, 1)]]
+  + [box(0.7, 0.08, 0.08, at=(0, sy * 0.31, sz * 0.31)) for (sy, sz) in [(-1, -1), (-1, 1), (1, -1), (1, 1)]]
+  + [box(0.08, 0.7, 0.08, at=(sx * 0.31, 0, sz * 0.31)) for (sx, sz) in [(-1, -1), (-1, 1), (1, -1), (1, 1)]] | chrome()
+pu_core = box(0.5, 0.5, 0.5) | bevel(all, 0.1, segs=2) | mat("pu_core", color=(1, 1, 1, 0.85), emissive=(0.6, 0.6, 0.6), alpha=0.85, roughness=0.1)
+
+# Taç
+crown_band = pipe(0.3, 0.25, 0.18) | move(0, 0, 0.09) | gold()
+crown_points = [cone(0.08, 0.0, 0.24, segs=6) | move(0.275 * cos(i * 2 * pi / 5), 0.275 * sin(i * 2 * pi / 5), 0.3) for i in range(5)] | gold()
+crown_gems = [sphere(0.045, segs=10, rings=6) | move(0.3 * cos(i * 2 * pi / 5 + pi / 5), 0.3 * sin(i * 2 * pi / 5 + pi / 5), 0.09) for i in range(5)] | red()
+crown_tips = [sphere(0.035, segs=8, rings=6) | move(0.275 * cos(i * 2 * pi / 5), 0.275 * sin(i * 2 * pi / 5), 0.43) for i in range(5)] | neonA()
+
+# Portal halkası (yarıçap 1.85 m = 74 birim; oyunda ölçeklenir)
+portal_ring = torus(1.85, 0.12, segs=64, rings=12) | gold()
+portal_seg = [box(0.16, 0.34, 0.1, at=(2.02 * cos(i * pi / 4), 2.02 * sin(i * pi / 4), 0.04)) | rot(0, 0, 0) for i in range(8)] | neonA()
+portal_base = pipe(2.15, 1.9, 0.08) | steeld()
+
+# Işınlanma pedi
+pad_ring = pipe(0.78, 0.66, 0.1) | steeld()
+pad_glow = torus(0.6, 0.04, segs=40, rings=8) | move(0, 0, 0.08) | white()

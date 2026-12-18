@@ -30,13 +30,15 @@ jobs:
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js .nojekyll _site/
           cp -r icons _site/
+          cp r3d.js _site/ && mkdir -p _site/models && cp models/*.glb _site/models/
       # Kopyalama listesi bilinçli olarak dar tutuluyor (README, api/ vb. yayınlanmasın).
       # Oyunun başvurduğu bir dosya listede yoksa yayın sessizce bozulmasın, iş akışı dursun.
       - name: Eksik dosya denetimi
         run: |
           refs=$( { grep -oE '(src|href)="[^"#?]+"' _site/index.html | sed -E 's/^(src|href)="//; s/"$//';
                     grep -oE '"src": *"[^"]+"' _site/manifest.webmanifest | sed -E 's/.*"([^"]+)"$/\1/';
-                    grep -oE "'\./[^']+'" _site/sw.js | tr -d "'"; } | grep -vE '^(https?:|data:|mailto:|/|#)' | sort -u )
+                    grep -oE "'\./[^']+'" _site/sw.js | tr -d "'";
+                    grep -oE "models/[a-z0-9_-]+\.glb" _site/r3d.js; } | grep -vE '^(https?:|data:|mailto:|/|#)' | sort -u )
           missing=0
           for f in $refs; do
             [ -e "_site/$f" ] || { echo "::error::'$f' oyunda kullanılıyor ama _site'a kopyalanmadı (pages.yml listesine ekle)"; missing=1; }
