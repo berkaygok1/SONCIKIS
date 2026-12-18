@@ -23,8 +23,7 @@ body{display:flex;align-items:center;justify-content:center;touch-action:none;us
 #app{position:relative;width:100vw;height:100vh;overflow:hidden;background:#070a14;touch-action:none;flex:none}
 #app.framed{border-radius:22px;box-shadow:0 0 0 1px rgba(46,242,255,.25),0 0 70px rgba(46,242,255,.12),0 30px 90px rgba(0,0,0,.75)}
 #app.rot{position:fixed;top:0;transform-origin:0 0;transform:rotate(90deg)}
-#game,#game3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#game3d{pointer-events:none}
+#game{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .hidden{display:none!important}
 button{font-family:inherit;border:0;outline:0;cursor:pointer;color:inherit;background:none}
 button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -1736,9 +1735,7 @@ class GameEngine {
    elmas olarak çizer. Girdi katmanı ekran yönünü dünya yönüne çevirir.
    ===================================================================== */
 const ISO = { KX: 0.68, KY: 0.34, CX: 640, CY: 102 };
-/** 3D açıkken PROJ, dünya noktasını 3D kameranın ekranına izdüşürür (2D katman: parçacıklar, isimler, oklar). */
-let PROJ = null;
-function isoP(x, y) { if (PROJ) return PROJ(x, y); return { x: ISO.CX + (x - y) * ISO.KX, y: ISO.CY + (x + y) * ISO.KY }; }
+function isoP(x, y) { return { x: ISO.CX + (x - y) * ISO.KX, y: ISO.CY + (x + y) * ISO.KY }; }
 /** Ekran yönü (joystick/klavye) → dünya yönü; büyüklük korunur. */
 function screenDirToWorld(mx, my) {
   const m = Math.min(1, Math.hypot(mx, my)); if (m < 1e-4) return { x: 0, y: 0 };
@@ -2053,7 +2050,6 @@ class Renderer {
     ISO.CX = W / 2; ISO.CY = 102;
     this.layout = { W, H, joyX: 150, joyY: 590, joyR: 70, dashX: W - 150, dashY: 590, dashR: 58, sound: { x: W - 60, y: 12, w: 44, h: 44 } };
     this.buildStatic();
-    if (this.r3d) this.r3d.resize(this);
   }
   toView(cx, cy) {
     let lx, ly;
@@ -2077,8 +2073,7 @@ class Renderer {
     g.restore();
   }
   neonW(g, a, b, col, w, alpha) { const p = isoP(a[0], a[1]), q = isoP(b[0], b[1]); this.neon(g, p.x, p.y - (a[2] || 0), q.x, q.y - (b[2] || 0), col, w, alpha); }
-  buildStatic() { const saved = PROJ; PROJ = null; try { this.buildStatic2D(); } finally { PROJ = saved; } }
-  buildStatic2D() {
+  buildStatic() {
     const L = this.layout, W = L.W, H = L.H, k = this.s * this.dpr * ZOOM_RES, S = CFG.ARENA.w, e = this.game.engine, A = e.arena, th = A.theme;
     this.builtFor = A.id;
     const mk = (cv) => { cv.width = Math.max(1, Math.round(W * k)); cv.height = Math.max(1, Math.round(H * k)); const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return g; };
@@ -2104,39 +2099,11 @@ class Renderer {
     }
     // --- dış platform ve zemin (izometrik dönüşüm altında)
     g.save(); this.isoT(g);
-    this.drawFloorWorld(g, S, R, th, A, e);
-    g.restore();
-    // --- zemin neon çerçeveleri
-    const ins = 46;
-    this.neonW(g, [ins, ins], [S - ins, ins], th.neonA, 1.8, 0.45); this.neonW(g, [ins, ins], [ins, S - ins], th.neonA, 1.8, 0.45);
-    this.neonW(g, [S - ins, ins], [S - ins, S - ins], th.neonB, 1.8, 0.45); this.neonW(g, [ins, S - ins], [S - ins, S - ins], th.neonB, 1.8, 0.45);
-    for (const [x, y, sx, sy] of [[18, 18, 1, 1], [S - 18, 18, -1, 1], [18, S - 18, 1, -1], [S - 18, S - 18, -1, -1]]) {
-      this.neonW(g, [x, y], [x + sx * 110, y], th.neonA, 2.6); this.neonW(g, [x, y], [x, y + sy * 110], th.neonA, 2.6);
-    }
-    // --- arka duvarlar
-    this.drawBackWalls(g, S, R, th);
-    // --- ön korkuluklar (ayrı katman: karakterlerin önünden geçer)
-    const fg = mk(this.fg || (this.fg = document.createElement('canvas')));
-    fg.clearRect(0, 0, W, H);
-    this.drawFrontRails(fg, S, th);
-    this.fgY = Math.max(0, Math.floor(isoP(S, 0).y - RAIL_H - 24));
-    // --- vinyet önbelleği
-    const vw = 240, vh = 135;
-    const vg = (col) => {
-      const v = document.createElement('canvas'); v.width = vw; v.height = vh; const c = v.getContext('2d');
-      const r1 = c.createRadialGradient(vw / 2, vh / 2, vh * 0.45, vw / 2, vh / 2, vw * 0.62);
-      r1.addColorStop(0, hexA(col, 0)); r1.addColorStop(1, hexA(col, 1)); c.fillStyle = r1; c.fillRect(0, 0, vw, vh); return v;
-    };
-    this.vig = vg('#000000'); this.vigRed = vg('#ff1030');
-    this.buildLightStatic(S, th, A);
-  }
-  /** Zemin ve tehlike tabanları, dünya koordinatlarında (0..S). 2D'de izometrik dönüşümle, 3D'de zemin dokusu olarak çizilir. */
-  drawFloorWorld(g, S, R, th, A, e) {
     g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(-90, -90, S + 180, S + 180);
     g.fillStyle = th.rim; g.fillRect(-60, -60, S + 120, S + 120);
     g.strokeStyle = 'rgba(255,255,255,0.035)'; g.lineWidth = 2;
     for (let i = -60; i <= S + 60; i += 30) { g.beginPath(); g.moveTo(i, -60); g.lineTo(i, 0); g.moveTo(-60, i); g.lineTo(0, i); g.moveTo(i, S); g.lineTo(i, S + 60); g.moveTo(S, i); g.lineTo(S + 60, i); g.stroke(); }
-    let gr = g.createRadialGradient(S / 2, S / 2, 40, S / 2, S / 2, S * 0.78);
+    gr = g.createRadialGradient(S / 2, S / 2, 40, S / 2, S / 2, S * 0.78);
     gr.addColorStop(0, th.floor[0]); gr.addColorStop(1, th.floor[1]);
     g.fillStyle = gr; g.fillRect(0, 0, S, S);
     const T = 86;
@@ -2280,6 +2247,30 @@ class Renderer {
     }
     gr = g.createLinearGradient(0, 0, 0, 70); gr.addColorStop(0, 'rgba(0,0,0,0.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, S, 70);
     gr = g.createLinearGradient(0, 0, 70, 0); gr.addColorStop(0, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 70, S);
+    g.restore();
+    // --- zemin neon çerçeveleri
+    const ins = 46;
+    this.neonW(g, [ins, ins], [S - ins, ins], th.neonA, 1.8, 0.45); this.neonW(g, [ins, ins], [ins, S - ins], th.neonA, 1.8, 0.45);
+    this.neonW(g, [S - ins, ins], [S - ins, S - ins], th.neonB, 1.8, 0.45); this.neonW(g, [ins, S - ins], [S - ins, S - ins], th.neonB, 1.8, 0.45);
+    for (const [x, y, sx, sy] of [[18, 18, 1, 1], [S - 18, 18, -1, 1], [18, S - 18, 1, -1], [S - 18, S - 18, -1, -1]]) {
+      this.neonW(g, [x, y], [x + sx * 110, y], th.neonA, 2.6); this.neonW(g, [x, y], [x, y + sy * 110], th.neonA, 2.6);
+    }
+    // --- arka duvarlar
+    this.drawBackWalls(g, S, R, th);
+    // --- ön korkuluklar (ayrı katman: karakterlerin önünden geçer)
+    const fg = mk(this.fg || (this.fg = document.createElement('canvas')));
+    fg.clearRect(0, 0, W, H);
+    this.drawFrontRails(fg, S, th);
+    this.fgY = Math.max(0, Math.floor(isoP(S, 0).y - RAIL_H - 24));
+    // --- vinyet önbelleği
+    const vw = 240, vh = 135;
+    const vg = (col) => {
+      const v = document.createElement('canvas'); v.width = vw; v.height = vh; const c = v.getContext('2d');
+      const r1 = c.createRadialGradient(vw / 2, vh / 2, vh * 0.45, vw / 2, vh / 2, vw * 0.62);
+      r1.addColorStop(0, hexA(col, 0)); r1.addColorStop(1, hexA(col, 1)); c.fillStyle = r1; c.fillRect(0, 0, vw, vh); return v;
+    };
+    this.vig = vg('#000000'); this.vigRed = vg('#ff1030');
+    this.buildLightStatic(S, th, A);
   }
   hazardRing(g, cx, cy, r0, r1) {
     g.save(); g.beginPath(); g.arc(cx, cy, r1, 0, TAU); g.arc(cx, cy, r0, 0, TAU, true); g.clip();
@@ -2731,11 +2722,7 @@ class Renderer {
   }
 
   /* ---------- Ana çizim ---------- */
-  /** 3D sahne (r3d.js) bağlanır; WebGL tuvali bu 2D tuvalin altına yerleşir, 2D tuval üst katman olur. */
-  attach3D(r3d) { this.r3d = r3d; this.c.parentNode.insertBefore(r3d.canvas, this.c); r3d.resize(this); }
-  get use3D() { return !!(this.r3d && this.r3d.active); }
   render(mode) {
-    if (this.use3D) { this.renderOverlay(mode); return; }
     const g = this.g, e = this.eng, L = this.layout, dpr = this.dpr, s = this.s;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     g.fillStyle = '#04060d'; g.fillRect(0, 0, this.c.width, this.c.height);
@@ -2794,33 +2781,9 @@ class Renderer {
       g.globalAlpha = this.flash.a * (1 - this.flash.t / 0.45); g.fillStyle = this.flash.color; g.fillRect(0, 0, this.c.width, this.c.height); g.globalAlpha = 1;
     }
   }
-  /** 3D modunda: dünya WebGL'de çizilir, bu tuvalde yalnızca parçacıklar, isimler, HUD ve kontroller kalır. */
-  renderOverlay(mode) {
-    const g = this.g, e = this.eng, L = this.layout, dpr = this.dpr, s = this.s;
-    const shx = (Math.random() * 2 - 1) * this.shake, shy = (Math.random() * 2 - 1) * this.shake;
-    this.r3d.render(this, mode, shx, shy);
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    g.clearRect(0, 0, this.c.width, this.c.height);
-    g.setTransform(dpr * s, 0, 0, dpr * s, dpr * (this.ox + s * shx), dpr * (this.oy + s * shy));
-    this.drawParticles();
-    if (mode === 'game') this.drawPortalArrow();
-    this.drawNameTags();
-    g.setTransform(dpr * s, 0, 0, dpr * s, dpr * this.ox, dpr * this.oy);
-    this.drawMotes();
-    g.globalAlpha = 0.75; g.drawImage(this.vig, 0, 0, L.W, L.H); g.globalAlpha = 1;
-    if (mode === 'game' && e.state === 'playing' && e.time <= 10 && e.mode && e.mode.portal > 0) {
-      const fr = e.time - Math.floor(e.time), beat = Math.max(0, (fr - 0.6) / 0.4);
-      g.globalAlpha = 0.18 + 0.35 * beat * (1 - e.time / 12); g.drawImage(this.vigRed, 0, 0, L.W, L.H); g.globalAlpha = 1;
-    }
-    if (mode === 'game') { this.drawHUD(); this.drawControls(); this.drawOverlays(); }
-    if (this.flash) {
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.globalAlpha = this.flash.a * (1 - this.flash.t / 0.45); g.fillStyle = this.flash.color; g.fillRect(0, 0, this.c.width, this.c.height); g.globalAlpha = 1;
-    }
-  }
-  drawFloorFx(g = this.g, iso = true) {
-    const e = this.eng, t = this.t, S = e.A.w, P = e.portal, th = e.arena.theme;
-    g.save(); if (iso) this.isoT(g);
+  drawFloorFx() {
+    const g = this.g, e = this.eng, t = this.t, S = e.A.w, P = e.portal, th = e.arena.theme;
+    g.save(); this.isoT(g);
     // zeminde gezen ışık taraması
     g.save(); g.beginPath(); g.rect(0, 0, S, S); g.clip(); g.globalCompositeOperation = 'lighter';
     const bx = ((t * 150) % (S * 2 + 600)) - 300, sg = g.createLinearGradient(bx - 90, bx - 90, bx + 90, bx + 90);
@@ -4503,12 +4466,7 @@ class Game {
     P.t += dt; P.n++;
     if (P.t >= 2) {
       const fps = P.n / P.t; P.t = 0; P.n = 0;
-      if (window.__fixedQuality) return;
-      const r = this.renderer;
-      if (fps < 45) {
-        if (r.use3D) { r.r3d.lower(r); P.warm = 1.5; }
-        else if (r.quality > 0) { r.quality--; P.warm = 1; }
-      }
+      if (fps < 45 && this.renderer.quality > 0) { this.renderer.quality--; P.warm = 1; }
     }
   }
   /** Yatay oyun alanı: masaüstünde ortalanmış 16:9, mobilde tam ekran; telefon dikey tutulursa sahne 90° döner. */
@@ -4761,10 +4719,9 @@ class Game {
 window.addEventListener('load', () => {
   const game = new Game();
   // Hata ayıklama / ileride çok oyunculu entegrasyonu için dışa açık modüller
-  window.SonCikis = { game, isoP, setProj: f => { PROJ = f; }, lookPal, THEMES, POWERUPS, TEAM_COLORS, GameEngine, BotBrain, LocalInput, RemoteInput, InputSource, Renderer, CFG, ARENAS, MODES, drawRunner, drawEmblem, glowSprite, Store };
+  window.SonCikis = { game, GameEngine, BotBrain, LocalInput, RemoteInput, InputSource, Renderer, CFG, ARENAS, MODES, drawRunner, drawEmblem, glowSprite, Store };
 });
 })();
 </script>
-<script type="module" src="r3d.js"></script>
 </body>
 </html>

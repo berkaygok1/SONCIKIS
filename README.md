@@ -44,12 +44,6 @@ Menüden **ONLİNE** → **ODA KUR** ile 4 harfli bir kod al ve arkadaşlarına 
   eklenip yeniden yayınlanır. `api/room.js` geçici kimlik bilgilerini oyunculara dağıtır; tanımlı değilse yalnızca STUN ile denenir.
 - GitHub Pages'ten açılan kopya da online oynayabilir: sinyal isteklerini `https://soncikis.vercel.app/api/room` adresine gönderir (CORS açık).
 
-## 3D çizim (Three.js + Sculta)
-Oyun dünyası WebGL destekleyen cihazlarda **gerçek 3D** çizilir; oyun kuralları, botlar, online ve modlar aynıdır.
-- **Modeller:** `models/char.glb` (koşucu; eklem eklem ayrı parçalar, kodla koşar/dash atar/sersemler, kostüm renkleri işlenir) ve `models/props.glb` (8 temanın sütunları, pres blokları, tamponlar, lazer yuvası, hidrolik damga, kristal, para, güç kutusu, taç, portal, ışınlanma pedi). [Sculta](https://github.com/wrong-nebula/sculta) ile modellendi; kaynak betikler `models/*.sculta`. Yeniden üretmek için: `npx -y sculta-3d eval --no-strict --scene --out models/props.glb models/props.sculta` (betiklerdeki `def ...() = mat(...)` kısaltmaları üretimden önce yerine yazılır).
-- **Kod:** `src/r3d.js` → `npm run build:3d` ile `r3d.js` (Three.js dahil, küçültülmüş). Zemin dokusu ve zemin efektleri mevcut 2D arena çiziminden üretilir; parçacıklar, isimler, HUD ve kontroller üstteki 2D katmanda kalır.
-- **Performans:** parçalar renk gruplarına göre birleştirilir (karakter başına ~15 çizim). Telefonlarda bloom kapalı başlar; FPS düşükse önce gölgeler kapanır, gerekirse oyun kendiliğinden 2D çizime döner. WebGL yoksa ya da `?3d=0` ile açılırsa 2D kullanılır.
-
 ## Grafik
 - Işık haritası: sahne karanlık, neon şeritler, kristaller, portal, lazerler, lav ve oyuncular gerçek ışık kaynağı gibi aydınlatır
 - Parlak zeminlerde (özellikle Buz Deposu) yansımalar, yerel oyuncuyu izleyen ve vuruşlarda tepki veren kamera
