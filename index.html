@@ -49,6 +49,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .logo::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--u)*84);height:calc(var(--u)*40);transform:translate(-50%,-50%);
   background:radial-gradient(ellipse,rgba(46,242,255,.16),rgba(198,75,255,.08) 45%,transparent 70%);z-index:-1}
 .logo{flex-direction:column;align-items:center}
+.logo-word{width:calc(var(--u)*74);max-width:100%;height:auto;display:block;filter:drop-shadow(0 0 calc(var(--u)*3) rgba(46,242,255,.35));pointer-events:none;user-select:none;
+  animation:embFloat 3.6s ease-in-out infinite}
+.logo.has-word .logo-svg,.logo.has-word .logo-emblem{display:none}
 .logo-svg{width:calc(var(--u)*72);max-width:100%;height:auto;display:block;overflow:visible;margin-top:calc(var(--u)*-3)}
 .logo-emblem{width:calc(var(--u)*24);height:calc(var(--u)*24);display:block;filter:drop-shadow(0 0 calc(var(--u)*3) rgba(46,242,255,.45));animation:embFloat 3.2s ease-in-out infinite;pointer-events:none;user-select:none}
 @keyframes embFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(calc(var(--u)*-1.2)) rotate(2deg)}}
@@ -125,6 +128,12 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 
 /* ---------- SONUÇ ---------- */
 #results{background:radial-gradient(ellipse at 30% 30%,rgba(20,30,60,.78),rgba(4,6,14,.95) 70%);grid-template-columns:.95fr 1.05fr}
+#results.bg-win{background:linear-gradient(90deg,rgba(4,6,14,.72),rgba(4,6,14,.86)),url(art/bg-win.webp) center/cover,#070a14}
+#results.bg-lose{background:linear-gradient(90deg,rgba(4,6,14,.72),rgba(4,6,14,.86)),url(art/bg-lose.webp) center/cover,#070a14}
+.md-art{width:calc(var(--u)*15);height:calc(var(--u)*15);object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 0 calc(var(--u)*2) var(--acg))}
+.lv-art{width:100%;flex:1;min-height:0;display:block;object-fit:cover;border-radius:calc(var(--u)*2)}
+.lv.locked .lv-art{filter:grayscale(1) brightness(.45)}
+.row .nm img.av{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;object-fit:cover;border:2px solid;background:#0a1022;flex:0 0 auto}
 .res-title{font-size:calc(var(--u)*13);font-weight:900;font-style:italic;letter-spacing:.02em;text-align:center;line-height:1;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .res-title.win{background:linear-gradient(180deg,#fffbd0,#ffd23f 45%,#3dff8f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 calc(var(--u)*.7) 0 #0d4a26) drop-shadow(0 0 calc(var(--u)*4) rgba(61,255,143,.5))}
@@ -400,6 +409,8 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     <div class="col">
       <div class="logo">
         <img class="logo-emblem" src="icons/emblem.webp" alt="" draggable="false">
+        <img id="logoWord" class="logo-word hidden" src="art/wordmark.webp" alt="SON ÇIKIŞ" draggable="false"
+          onload="this.classList.remove('hidden');this.parentNode.classList.add('has-word')">
         <svg class="logo-svg" viewBox="0 0 600 320" role="img" aria-label="SON ÇIKIŞ">
           <defs>
             <linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1">
@@ -756,6 +767,24 @@ function glowSprite(color) {
   gr.addColorStop(0, hexA(color, 1)); gr.addColorStop(0.3, hexA(color, 0.5)); gr.addColorStop(1, hexA(color, 0));
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64); glowCache.set(color, c); return c;
 }
+
+/* ---------- GÖRSELLER (Codex / gpt-image ile üretildi, art/ klasörü) ----------
+   İsteğe bağlı: yüklenemezse oyun prosedürel çizime döner. Görsel yüklenince ilgili çizim yenilenir. */
+const Art = {
+  imgs: new Map(), listeners: [],
+  /** Görseli döndürür (hazır değilse null) ve yüklemeyi başlatır. */
+  get(name) {
+    let r = this.imgs.get(name);
+    if (!r) {
+      const img = new Image(); r = { img, ok: false }; this.imgs.set(name, r);
+      img.onload = () => { r.ok = true; for (const f of this.listeners) f(name); };
+      img.src = 'art/' + name + '.webp';
+    }
+    return r.ok ? r.img : null;
+  },
+  url(name) { return 'art/' + name + '.webp'; },
+  onLoad(f) { this.listeners.push(f); },
+};
 
 /* =====================================================================
    1. YAPILANDIRMA, KATALOG, KAYIT
@@ -2432,6 +2461,7 @@ class Renderer {
       const r = Math.random();
       this.motes.push({ x: Math.random() * 1600, y: Math.random() * 720, vx: (Math.random() - 0.5) * 10, vy: -4 - Math.random() * 12, s: 1 + Math.random() * 2.4, ph: Math.random() * TAU, c: r < 0.45 ? '#2ef2ff' : (r < 0.75 ? '#c64bff' : '#ffd23f') });
     }
+    Art.onLoad(name => { if (name.startsWith('floor-')) this.builtFor = null; }); // zemin görseli gelince statik katmanı yeniden çiz
     this.resize();
   }
   get eng() { return this.game.engine; }
@@ -2500,8 +2530,14 @@ class Renderer {
     gr = g.createRadialGradient(S / 2, S / 2, 40, S / 2, S / 2, S * 0.78);
     gr.addColorStop(0, th.floor[0]); gr.addColorStop(1, th.floor[1]);
     g.fillStyle = gr; g.fillRect(0, 0, S, S);
-    const T = 86;
-    for (let x = 0; x < S; x += T) for (let y = 0; y < S; y += T) {
+    const T = 86, floorImg = Art.get('floor-' + th.deco);
+    if (floorImg) { // üretilmiş zemin görseli + kenarlara doğru koyulaşma (karakterler okunaklı kalsın)
+      g.drawImage(floorImg, 0, 0, S, S);
+      const sh = g.createRadialGradient(S / 2, S / 2, S * 0.2, S / 2, S / 2, S * 0.75);
+      const dim = { ice: 0.4, desert: 0.36, pinball: 0.3, press: 0.22, foundry: 0.18 }[th.deco] || 0.16;
+      sh.addColorStop(0, `rgba(0,0,0,${dim})`); sh.addColorStop(1, `rgba(0,0,0,${dim + 0.3})`); g.fillStyle = sh; g.fillRect(0, 0, S, S);
+    }
+    if (!floorImg) for (let x = 0; x < S; x += T) for (let y = 0; y < S; y += T) {
       const v = R();
       g.fillStyle = v < 0.5 ? `rgba(255,255,255,${v * 0.045})` : `rgba(0,0,0,${(v - 0.5) * 0.24})`; g.fillRect(x, y, T, T);
       g.fillStyle = 'rgba(255,255,255,0.055)'; g.fillRect(x, y, T, 2); g.fillRect(x, y, 2, T);
@@ -3452,9 +3488,12 @@ class Renderer {
       poly(g, [p0, p1, { x: p1.x, y: p1.y + H }, { x: p0.x, y: p0.y + H }]); g.fillStyle = hexA(P.color, i % 2 ? 0.55 : 0.75); g.fill(); g.strokeStyle = '#ffffff'; g.lineWidth = 1.2; g.stroke();
     }
     poly(g, pts); g.fillStyle = hexA('#ffffff', 0.85); g.fill(); g.strokeStyle = P.color; g.lineWidth = 2; g.stroke();
+    if (Art.get('pu-' + b.kind)) { const k = 50 * pop; g.drawImage(Art.get('pu-' + b.kind), c.x - k / 2, y - k * 0.2, k, k); return; }
     this.puIcon(g, b.kind, c.x, y + H * 0.55, sz * 0.8);
   }
   puIcon(g, kind, x, y, s) {
+    const im = Art.get('pu-' + kind);
+    if (im) { const k = s * 2.6; g.drawImage(im, x - k / 2, y - k / 2, k, k); return; }
     g.save(); g.translate(x, y); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#0a0d18'; g.lineWidth = Math.max(1.5, s * 0.22); g.fillStyle = '#0a0d18';
     if (kind === 'shield') { g.beginPath(); g.moveTo(0, -s); g.lineTo(s * 0.85, -s * 0.55); g.lineTo(s * 0.7, s * 0.35); g.lineTo(0, s); g.lineTo(-s * 0.7, s * 0.35); g.lineTo(-s * 0.85, -s * 0.55); g.closePath(); g.stroke(); }
     else if (kind === 'magnet') { g.beginPath(); g.arc(0, 0, s * 0.7, Math.PI, 0, false); g.moveTo(-s * 0.7, 0); g.lineTo(-s * 0.7, s * 0.8); g.moveTo(s * 0.7, 0); g.lineTo(s * 0.7, s * 0.8); g.stroke(); }
@@ -4030,6 +4069,7 @@ class Intro {
     this.img = new Image(); this.img.src = 'icons/emblem.webp';
     const logo = document.querySelector('#menu .logo-svg');
     if (logo) document.getElementById('introLogo').innerHTML = logo.outerHTML.replace(/lg([A-Z])/g, 'li$1');
+    { const w = new Image(); w.onload = () => { const box = document.getElementById('introLogo'); if (!box) return; box.innerHTML = ''; w.style.width = '100%'; box.append(w); }; w.src = 'art/wordmark.webp'; }
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) this.t0 -= 10000;
     if (navigator.webdriver && !/[?&]intro=1/.test(location.search)) { this.finish(true); return; } // otomatik testlerde açılışı atla
@@ -4314,6 +4354,7 @@ class UI {
     this.$('chBank').textContent = fmt(d.bank);
     this.$('chTitle').textContent = `GÜNÜN MEYDAN OKUMASI #${ch.num}`;
     this.drawArenaThumb(this.$('chThumb'), ch.arena);
+    { const cv = this.$('chThumb'), im = new Image(); im.onload = () => { const g = cv.getContext('2d'), W = cv.width, H = cv.height, k = Math.max(W / im.width, H / im.height); g.drawImage(im, (W - im.width * k) / 2, (H - im.height * k) / 2, im.width * k, im.height * k); }; im.src = Art.url('card-' + ch.arena.id); }
     const locked = !d.unlocked.includes(ch.arena.id);
     this.$('chInfo').innerHTML = ''; this.$('chInfo').append(`${ch.arena.name} • ${ch.mode.name}`);
     const sm = document.createElement('small'); sm.textContent = (locked ? '🔓 Kilitli bölüm — bugün sadece burada oynanabilir! ' : '') + 'Herkes aynı başlangıçla oynar.'; this.$('chInfo').append(sm);
@@ -4482,6 +4523,7 @@ class UI {
       card.className = 'md' + (sel ? ' sel' : '');
       card.style.setProperty('--ac', M.color); card.style.setProperty('--acg', hexA(M.color, 0.3));
       card.innerHTML = this.modeIcon(M);
+      { const im = new Image(); im.className = 'md-art'; im.alt = ''; im.onload = () => { const sv = card.querySelector('svg'); if (sv) sv.replaceWith(im); }; im.src = Art.url('mode-' + M.id); }
       for (const [cls, text] of [['nm', M.name], ['tg', M.short], ['ds', M.desc], ['go', sel ? '✓ SEÇİLİ' : 'SEÇ']]) { const el = document.createElement('div'); el.className = cls; el.textContent = text; card.append(el); }
       card.addEventListener('click', () => {
         this.game.audio.click(); Store.update(dd => { dd.modeId = M.id; });
@@ -4513,6 +4555,7 @@ class UI {
       if (!open) { const lk = document.createElement('div'); lk.className = 'lock'; lk.textContent = '🔒'; card.append(lk); }
       grid.append(card);
       this.drawArenaThumb(cv, A);
+      { const im = new Image(); im.className = 'lv-art'; im.alt = ''; im.onload = () => cv.replaceWith(im); im.src = Art.url('card-' + A.id); }
       card.addEventListener('click', () => {
         if (!open) { this.game.audio.error(); vib([20, 30, 20]); this.toast(`Önce ${req.name} bölümünden en az ${fmt(A.unlock.loot)} ile kaç!`); return; }
         this.game.audio.click(); Store.update(dd => { dd.arena = A.id; }); this.game.startRound();
@@ -4652,6 +4695,7 @@ class UI {
         : (me.burned > 0 ? `Elindeki ${fmt(me.burned)} portalla birlikte yandı!` : 'Portala yetişemedin!');
     }
     title.className = 'res-title ' + (win ? 'win' : 'lose');
+    this.$('results').classList.toggle('bg-win', !!win); this.$('results').classList.toggle('bg-lose', !win);
     title.textContent = tt;
     void title.offsetWidth; // pop animasyonunu yeniden başlat
     this.$('resSub').textContent = sub;
@@ -4666,6 +4710,8 @@ class UI {
       const col = p.team != null ? TEAM_COLORS[p.team] : (p.isLocal ? '#2ef2ff' : p.tagColor);
       const st = p.kept ? (p.crownT > 0.5 ? `♛ TAÇ ${Math.round(p.crownT)} sn` : 'KASADA') : p.escaped ? '✓ KAÇTI · 00:' + pad2(Math.ceil(p.escapeTime)) : 'YANDI';
       const nm = document.createElement('span'); nm.className = 'nm'; nm.innerHTML = `<i style="background:${col};color:${col}"></i>`; nm.append(p.isLocal ? 'SEN' : p.name);
+      const bm = /^Bot_(\w+)/.exec(p.name || '');
+      if (bm && !p.isLocal) { const im = new Image(); im.className = 'av'; im.alt = ''; im.style.borderColor = col; im.onload = () => nm.querySelector('i').replaceWith(im); im.src = Art.url('bot-' + bm[1].toLowerCase()); }
       row.innerHTML = `<span class="rk">${i + 1}.</span>`;
       row.append(nm);
       row.insertAdjacentHTML('beforeend', `<span class="st">${st}</span><span class="am">${fmt(ok ? p.banked : p.burned)}</span>`);

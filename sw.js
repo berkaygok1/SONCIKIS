@@ -7,11 +7,12 @@
      ya da oyunun başka bir yoldaki kopyasına dokunulmaz.
    - Kurulum önce ayrı bir hazırlık önbelleğine yazar; yalnızca başarılı olursa asıl önbelleğe aktarır,
      böylece başarısız bir güncelleme çalışan sürümün dosyalarını asla silmez. */
-const VERSION = 'v19';
+const VERSION = 'v20';
 const SCOPE = new URL(self.registration.scope).pathname;          // ör. /SONCIKIS/
 const PREFIX = 'soncikis:' + SCOPE + ':';
 const CACHE = PREFIX + VERSION;
 const STAGE = CACHE + ':kurulum';
+const ART = PREFIX + 'gorseller';   // art/ görselleri: sürümden bağımsız, ilk kullanımda saklanır
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/emblem.webp'];
 const CORE = './index.html';
 const abs = a => new URL(a, self.registration.scope);
@@ -70,7 +71,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   // Yalnızca bu kurulumun (aynı scope) eski sürümleri silinir.
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE && k !== STAGE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE && k !== STAGE && k !== ART).map(k => caches.delete(k))))
     .catch(() => {})
     .then(() => self.clients.claim()));
 });
@@ -85,6 +86,14 @@ self.addEventListener('fetch', e => {
       if (isPage) e.waitUntil(store(CORE, res.clone()));                          // yalnızca oyun sayfası saklanır
       return res;
     }).catch(() => isPage ? lookup(CORE).then(hit => hit || Response.error()) : Response.error()));
+    return;
+  }
+  // görseller: önce önbellek, yoksa ağdan indirip sakla (dosya adı değişmedikçe içerik değişmez)
+  if (url.pathname.startsWith(abs('./art/').pathname) && /\.(webp|png)$/.test(url.pathname)) {
+    const key = assetKey(url);
+    e.respondWith(caches.open(ART).then(c => c.match(key)).catch(() => undefined).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) e.waitUntil(store(key, res.clone(), ART)); return res;
+    })));
     return;
   }
   if (!ASSET_PATHS.has(url.pathname)) return; // bilinmeyen dosyalar doğrudan ağdan

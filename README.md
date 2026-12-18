@@ -60,6 +60,7 @@ Menüden **ONLİNE** → **ODA KUR** ile 4 harfli bir kod al ve arkadaşlarına 
 - GitHub Pages'ten açılan kopya da online oynayabilir: sinyal isteklerini `https://soncikis.vercel.app/api/room` adresine gönderir (CORS açık).
 
 ## Grafik
+- **Yapay zekâyla üretilmiş görseller (`art/`)**: logo yazısı, uygulama amblemi, 8 arena zemini ve bölüm kartı, 6 mod ikonu, 4 güç ikonu, 5 bot avatarı ve kazanma/kaybetme arka planları ChatGPT'nin (Codex) görsel üretimiyle çizildi ve webp'ye çevrildi. Oyun bunları arka planda yükler; bir görsel yüklenmezse kodla çizilen eski hâline döner. Service worker görselleri ayrı bir önbellekte tutar, ikinci açılışta internet gerekmez.
 - Işık haritası: sahne karanlık, neon şeritler, kristaller, portal, lazerler, lav ve oyuncular gerçek ışık kaynağı gibi aydınlatır
 - Parlak zeminlerde (özellikle Buz Deposu) yansımalar, yerel oyuncuyu izleyen ve vuruşlarda tepki veren kamera
 - Hacimli gölgelendirilmiş karakterler, diz/dirsek hareketli koşu döngüsü, nefes alma, dash'te uzama, vuruşta parlama

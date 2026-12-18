@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js .nojekyll _site/
-          cp -r icons _site/
+          cp -r icons art _site/
       # Kopyalama listesi bilinçli olarak dar tutuluyor (README, api/ vb. yayınlanmasın).
       # Oyunun başvurduğu bir dosya listede yoksa yayın sessizce bozulmasın, iş akışı dursun.
       - name: Eksik dosya denetimi
