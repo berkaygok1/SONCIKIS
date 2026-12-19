@@ -147,6 +147,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .res-gain b{font-size:calc(var(--u)*10);font-weight:900;color:var(--gold);text-shadow:0 0 calc(var(--u)*4) rgba(255,180,40,.55)}
 .res-gain.zero b{color:#6f7d9c;text-shadow:none}
 .res-table{width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.res-hi{width:100%;display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.2);justify-content:center;margin-top:calc(var(--u)*1.6)}
+.res-hi:empty{display:none}
+.hi{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*2);border-radius:99px;font-size:calc(var(--u)*2.5);font-weight:900;letter-spacing:.05em;
+  background:rgba(10,16,32,.9);border:1px solid var(--hc,#2ef2ff);color:var(--hc,#2ef2ff);box-shadow:0 0 calc(var(--u)*3) color-mix(in srgb,var(--hc,#2ef2ff) 30%,transparent);animation:pop .45s both cubic-bezier(.2,1.6,.4,1)}
 .row{display:grid;grid-template-columns:calc(var(--u)*6) minmax(0,1fr) auto calc(var(--u)*15);align-items:center;gap:calc(var(--u)*2);
   padding:calc(var(--u)*1.6) calc(var(--u)*3);border-radius:calc(var(--u)*2.2);background:rgba(12,18,36,.9);border:1px solid rgba(255,255,255,.06);
   font-size:calc(var(--u)*3.2);font-weight:800;opacity:0;animation:rowIn .35s ease forwards}
@@ -312,6 +316,24 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .modal-sub{font-size:calc(var(--u)*2.9);font-weight:700;color:#b9c7e6}
 .login-days{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--u)*1.2)}
 .modal .btn-primary{max-width:calc(var(--u)*60)}
+#settings{grid-template-rows:auto 1fr auto;align-items:stretch;background:rgba(4,7,16,.94)}
+#settings .shop-head{grid-column:1/-1}
+.set-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2) calc(var(--u)*3);align-content:center}
+.set-row{display:flex;align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*2.8);border-radius:calc(var(--u)*2.6);
+  background:rgba(12,20,40,.88);border:1px solid rgba(46,242,255,.22);min-height:calc(var(--u)*11)}
+.set-row>span{flex:0 0 calc(var(--u)*25);font-size:calc(var(--u)*2.7);font-weight:900;letter-spacing:.08em;color:#cfe0ff}
+.set-row em{font-style:normal;flex:0 0 calc(var(--u)*7);text-align:right;font-weight:900;font-size:calc(var(--u)*2.8);color:var(--cyan)}
+.set-row input[type=range]{flex:1;accent-color:#2ef2ff;height:calc(var(--u)*4)}
+.tgl{margin-left:auto;width:calc(var(--u)*12);height:calc(var(--u)*6.4);border-radius:99px;background:#1b2440;border:1px solid rgba(255,255,255,.2);position:relative;transition:background .2s}
+.tgl i{position:absolute;top:calc(var(--u)*.7);left:calc(var(--u)*.7);width:calc(var(--u)*4.8);height:calc(var(--u)*4.8);border-radius:50%;background:#8fa3c7;transition:transform .2s,background .2s}
+.tgl.on{background:rgba(46,242,255,.35);border-color:var(--cyan)}.tgl.on i{transform:translateX(calc(var(--u)*5.6));background:#e9fdff;box-shadow:0 0 calc(var(--u)*2) var(--cyan)}
+.seg{margin-left:auto;display:flex;border-radius:calc(var(--u)*2);overflow:hidden;border:1px solid rgba(46,242,255,.35)}
+.seg button{padding:calc(var(--u)*1.3) calc(var(--u)*1.9);font-size:calc(var(--u)*2.3);font-weight:900;letter-spacing:.05em;color:#8fa3c7;background:rgba(6,10,22,.6)}
+.seg button.on{background:linear-gradient(180deg,#2ef2ff,#16a9c9);color:#04202a}
+.set-btn{margin-left:auto;width:auto;height:calc(var(--u)*7);padding:0 calc(var(--u)*3);font-size:calc(var(--u)*2.6)}
+.pause-box{gap:calc(var(--u)*3)}
+.pause-row{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.pause-row .btn-secondary{font-size:calc(var(--u)*3.2)}
 .res-prog{width:100%;max-width:calc(var(--u)*80);display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
 .rp-top{display:flex;justify-content:space-between;font-size:calc(var(--u)*2.6);font-weight:900}
 .rp-lvl{color:#d9b8ff;letter-spacing:.08em}.rp-xp{color:#7ff6ff}
@@ -376,6 +398,15 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .ol-status{width:100%;font-size:calc(var(--u)*2.7);color:#a9b8d8;line-height:1.4;text-align:center}
 .ol-status.err{color:#ff8a9a}
 #menu .row2>button{font-size:calc(var(--u)*3.1)}
+#tut{position:absolute;z-index:4;left:50%;top:calc(var(--u)*24);transform:translateX(-50%);display:flex;align-items:center;gap:calc(var(--u)*2.4);
+  padding:calc(var(--u)*1.6) calc(var(--u)*2) calc(var(--u)*1.6) calc(var(--u)*2.6);border-radius:calc(var(--u)*3);background:rgba(6,12,28,.9);
+  border:1px solid rgba(255,210,63,.6);box-shadow:0 0 calc(var(--u)*6) rgba(255,180,40,.25);max-width:80%;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+#tut.hidden{display:none}
+#tut b{flex:0 0 auto;font-size:calc(var(--u)*2.6);font-weight:900;color:#2a1300;background:var(--gold);border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*1.6)}
+#tut span{font-size:calc(var(--u)*3.3);font-weight:900;color:#fff;letter-spacing:.02em;line-height:1.25}
+#tut span em{font-style:normal;color:var(--gold)}
+#tut button{flex:0 0 auto;font-size:calc(var(--u)*2.3);font-weight:900;color:#8fa3c7;letter-spacing:.08em;padding:calc(var(--u)*1) calc(var(--u)*1.6);border-radius:99px;border:1px solid rgba(143,163,199,.4)}
+#tut.done{border-color:var(--green)}#tut.done b{background:var(--green)}
 #skipBtn{position:absolute;z-index:4;left:50%;bottom:calc(var(--u)*4);transform:translateX(-50%);padding:calc(var(--u)*2.2) calc(var(--u)*6);border-radius:999px;
   font-size:calc(var(--u)*3.6);font-weight:900;letter-spacing:.08em;color:#062014;background:linear-gradient(180deg,#9dffc6,#3dff8f);
   box-shadow:0 0 calc(var(--u)*6) rgba(61,255,143,.5),0 calc(var(--u)*.9) 0 #14713c;animation:pulse 1.2s infinite}
@@ -392,6 +423,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   </div>
   <canvas id="game"></canvas>
   <button id="skipBtn" class="hidden">SONUCU GÖR ››</button>
+  <div id="tut" class="tut hidden"><b id="tutStep">1/4</b><span id="tutText"></span><button id="tutSkip">ATLA ››</button></div>
 
   <!-- ===== ANA MENÜ ===== -->
   <div id="menu" class="screen">
@@ -402,6 +434,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     <button id="lvlChip" class="lvl-chip corner-l2" aria-label="Sezon Yolu"><b id="lvlNum">1</b><span><em>SEZON YOLU</em><i class="lvl-bar"><i id="lvlFill"></i></i></span></button>
     <div class="corner-r">
     <button id="installBtn" class="install hidden">⬇ YÜKLE</button>
+    <button id="menuSettings" class="icon-btn" aria-label="Ayarlar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2ef2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" fill="rgba(46,242,255,.25)"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.4"/></svg>
+    </button>
     <button id="menuSound" class="icon-btn" aria-label="Ses">
       <svg viewBox="0 0 24 24" fill="none" stroke="#2ef2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="rgba(46,242,255,.25)"/><g class="wave"><path d="M16 9.5a4 4 0 0 1 0 5"/><path d="M18.5 7a7.5 7.5 0 0 1 0 10"/></g><g class="xmark" stroke="#ff3b5c"><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></g></svg>
     </button>
@@ -646,6 +681,40 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
   <div id="toast" class="toast"></div>
 
   <!-- ===== TUR SONU ===== -->
+  <!-- ===== AYARLAR ===== -->
+  <div id="settings" class="screen hidden">
+    <div class="shop-head">
+      <button id="setBack" class="icon-btn back" aria-label="Geri">‹</button>
+      <h2>AYARLAR</h2>
+      <div class="chip"><span>SES</span><b id="setMuteState">AÇIK</b></div>
+    </div>
+    <div class="set-grid">
+      <label class="set-row"><span>MÜZİK</span><input type="range" id="setMusic" min="0" max="100" step="5"><em id="setMusicV"></em></label>
+      <label class="set-row"><span>EFEKTLER</span><input type="range" id="setSfx" min="0" max="100" step="5"><em id="setSfxV"></em></label>
+      <div class="set-row"><span>TİTREŞİM</span><button class="tgl" data-set="vibe" aria-label="Titreşim"><i></i></button></div>
+      <div class="set-row"><span>EKRAN SARSINTISI</span><button class="tgl" data-set="shake" aria-label="Ekran sarsıntısı"><i></i></button></div>
+      <div class="set-row"><span>GRAFİK</span><div class="seg" data-set="quality"><button data-v="auto">OTOMATİK</button><button data-v="high">YÜKSEK</button><button data-v="low">DÜŞÜK</button></div></div>
+      <div class="set-row"><span>BOTLAR</span><div class="seg" data-set="diff"><button data-v="easy">KOLAY</button><button data-v="normal">NORMAL</button><button data-v="hard">ZOR</button></div></div>
+      <div class="set-row"><span>JOYSTICK</span><div class="seg" data-set="hand"><button data-v="right">SOLDA</button><button data-v="left">SAĞDA</button></div></div>
+      <div class="set-row"><span>EĞİTİM</span><button id="setTutorial" class="btn-secondary set-btn">TEKRAR OYNA ›</button></div>
+    </div>
+    <div class="lv-hint">Bot zorluğu tek başına ve oda kurduğun online maçlarda geçerli; günün meydan okuması herkes için NORMAL.</div>
+  </div>
+
+  <!-- ===== DURAKLAT ===== -->
+  <div id="pause" class="modal hidden">
+    <div class="modal-box pause-box">
+      <div class="modal-title">DURAKLATILDI</div>
+      <div id="pauseSub" class="modal-sub"></div>
+      <button id="pResume" class="btn-primary">DEVAM ▶</button>
+      <div class="pause-row">
+        <button id="pRestart" class="btn-secondary">YENİDEN</button>
+        <button id="pSettings" class="btn-secondary">AYARLAR</button>
+        <button id="pQuit" class="btn-secondary gold">MENÜ</button>
+      </div>
+    </div>
+  </div>
+
   <div id="results" class="screen hidden">
     <div class="col">
       <div id="resArena" class="res-arena"></div>
@@ -673,6 +742,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
     </div>
     <div class="col">
       <div id="resTable" class="res-table"></div>
+      <div id="resHi" class="res-hi"></div>
     </div>
   </div>
 </div>
@@ -737,7 +807,7 @@ function resolveCircleRect(o, r, rc) {
 }
 const fmt = n => '$' + Math.max(0, Math.round(n)).toLocaleString('tr-TR');
 const pad2 = n => String(Math.max(0, n)).padStart(2, '0');
-function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) { /* yok say */ } }
+function vib(p) { try { if (typeof Store !== 'undefined' && Store.data && Store.data.settings && Store.data.settings.vibe === false) return; if (navigator.vibrate) navigator.vibrate(p); } catch (_) { /* yok say */ } }
 function hexA(hex, a) {
   let h = hex.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join('');
   const n = parseInt(h, 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
@@ -798,6 +868,8 @@ const CFG = {
   LASER: { idle: 4.2, warn: 1.15, active: 1.5, len: 250, speed: 1.75, width: 8, spill: 0.15 },
   PORTAL_R_MAX: 74, PORTAL_R_MIN: 16,
   GOAL: 600, SMALL_MAX: 18, BIG_MAX: 4,
+  COMBO_WINDOW: 2.2, COMBO_MAX: 6, COMBO_BONUS: [0, 0, 0.1, 0.2, 0.3, 0.4, 0.5],
+  REVENGE_TIME: 8, REVENGE_SPILL: 0.15, LEADER_MIN: 150, LEADER_SPILL: 0.1,
 };
 
 const SKINS = [
@@ -829,6 +901,17 @@ const TRAILS = [
   { id: 'regal', name: 'Kraliyet', price: 0, season: 18, colors: ['#ffd23f', '#c64bff'] },
   { id: 'arcadeT', name: 'Atari Işığı', price: 0, season: 23, colors: ['#ff3fd8', '#2ef2ff', '#ffe066'] },
   { id: 'galaxy', name: 'Galaksi', price: 0, season: 28, colors: ['#8a4dff', '#2ef2ff', '#ff7cf5', '#ffffff'] },
+];
+const TIPS = [
+  'Kristalleri 2 sn içinde art arda topla: SERİ ×6\'ya kadar +%50 değer.',
+  'Seni vuranın üstünde İNTİKAM yazar: 8 sn içinde vurursan +%15 fazla saçar.',
+  'Kafasında nişangâh olan HEDEF\'tir: en zengin oyuncu. Onu vurmak +%10 saçtırır.',
+  'HEDEF sen olunca herkes peşine düşer: portal açılınca ilk sen kaç.',
+  'Tek dash\'ta iki kişiye çarparsan ÇİFTE VURUŞ!',
+  'Son 2,5 saniyede portala girersen SON SANİYE kaçışı sayılır.',
+  'Çarpışan iki dash ÇAT! olur: ikisi de biraz ganimet saçar.',
+  'Dash bekleme süresindeyken kaçmak, yanlış zamanda saldırmaktan iyidir.',
+  'Ayarlar\'dan joystick tarafını, bot zorluğunu ve müziği değiştirebilirsin.',
 ];
 const BOT_DEFS = [
   { name: 'Bot_Rex', kind: 'hunter', tag: '#ff9a5c', trail: ['#ff6a2b', '#ffb03a'],
@@ -962,7 +1045,8 @@ const Store = {
   KEY: 'sonCikis_save_v1', data: null,
   defaults() { return { bank: 0, best: 0, games: 0, escapes: 0, skin: 'neon', trail: 'cyan', ownedSkins: ['neon'], ownedTrails: ['cyan'], muted: false, arena: 'vault', unlocked: ['vault'], bestA: {}, nick: '', modeId: 'classic',
       xp: 0, stats: {}, ach: {}, daily: null, weekly: null, login: { last: '', streak: 0, claimed: '', best: 0 },
-      chal: null, chHist: [], chStreak: { last: '', n: 0 }, chPar: null }; },
+      chal: null, chHist: [], chStreak: { last: '', n: 0 }, chPar: null, settings: Store.defSettings() }; },
+  defSettings() { return { music: 0.5, sfx: 1, vibe: true, shake: true, quality: 'auto', diff: 'normal', hand: 'right', tutDone: false }; },
   /** Diskteki kaydı okur. ok=false: depolama kullanılamıyor (gizli mod, izin yok vb.). */
   read() {
     try { const raw = localStorage.getItem(this.KEY); return { ok: true, d: raw ? JSON.parse(raw) : null }; }
@@ -984,6 +1068,7 @@ const Store = {
     if (!v.login || typeof v.login !== 'object') v.login = { last: '', streak: 0, claimed: '', best: 0 };
     if (!Array.isArray(v.chHist)) v.chHist = [];
     if (!v.chStreak || typeof v.chStreak !== 'object') v.chStreak = { last: '', n: 0 };
+    v.settings = Object.assign(this.defSettings(), v.settings && typeof v.settings === 'object' ? v.settings : {});
     return v;
   },
   load() { this.data = this.normalize(this.read().d); },
@@ -1028,6 +1113,9 @@ const MISSIONS = [
   { id: 'arena', goals: [1, 2], r: 90, txt: m => `${arenaById(m.arg).name} bölümünde ${m.goal} kez kaç` },
   { id: 'rounds', goals: [3, 5], r: 50, txt: m => `${m.goal} tur oyna` },
   { id: 'clean', goals: [1, 2], r: 90, txt: m => `Hiç ganimet düşürmeden ${m.goal} kez kaç` },
+  { id: 'combo', goals: [3, 4, 5], r: 70, txt: m => `Bir turda ×${m.goal} kristal serisi yap` },
+  { id: 'revenge', goals: [1, 2, 3], r: 80, txt: m => `${m.goal} kez intikam al (seni vuranı vur)` },
+  { id: 'target', goals: [1, 2], r: 80, txt: m => `${m.goal} kez HEDEF'i (lideri) düşür` },
 ];
 const WEEKLY = [
   { id: 'escape', goal: 20, txt: 'Bu hafta 20 kez kaç' }, { id: 'loot', goal: 4000, txt: 'Bu hafta toplam $4.000 kaçır' },
@@ -1052,6 +1140,10 @@ const ACHIEVEMENTS = [
   { id: 'streak7', name: 'Sadık Oyuncu', desc: '7 gün üst üste gir', st: d => d.login.best || 0, goal: 7, r: 500 },
   { id: 'ch7', name: 'Meydan Okuyucu', desc: '7 günün meydan okumasını tamamla', st: d => d.stats.chDone || 0, goal: 7, r: 500 },
   { id: 'ch3', name: 'Üç Yıldız', desc: 'Bir meydan okumada 3 yıldız al', st: d => d.stats.chThree || 0, goal: 1, r: 300 },
+  { id: 'combo6', name: 'Seri Katili', desc: 'Maksimum ×6 kristal serisi yap', st: d => d.stats.maxCombo || 0, goal: 6, r: 300 },
+  { id: 'rev10', name: 'Soğuk Servis', desc: '10 kez intikam al', st: d => d.stats.revenges || 0, goal: 10, r: 400 },
+  { id: 'lead15', name: 'Ödül Avcısı', desc: "15 kez HEDEF'i düşür", st: d => d.stats.leaderHits || 0, goal: 15, r: 500 },
+  { id: 'clutch3', name: 'Kıl Payı', desc: 'Son 2,5 saniyede 3 kez kaç', st: d => d.stats.clutch || 0, goal: 3, r: 300 },
   { id: 'lvl10', name: 'Sezon Yolcusu', desc: "Sezon Yolu'nda 10. seviyeye ulaş", st: d => levelOf(d.xp).lvl, goal: 10, r: 500 },
   { id: 'lvl30', name: 'Efsane', desc: "Sezon Yolu'nu bitir (30. seviye)", st: d => levelOf(d.xp).lvl, goal: 30, r: 2000 },
 ];
@@ -1114,6 +1206,8 @@ const Progress = {
     const S = d.stats;
     S.hits = (S.hits || 0) + r.hits; S.powers = (S.powers || 0) + r.powers; S.crownSec = (S.crownSec || 0) + r.crownSec;
     if (r.online) S.online = (S.online || 0) + 1;
+    S.maxCombo = Math.max(S.maxCombo || 0, r.maxCombo || 0); S.revenges = (S.revenges || 0) + (r.revenges || 0);
+    S.leaderHits = (S.leaderHits || 0) + (r.leaderHits || 0); if (r.clutch) S.clutch = (S.clutch || 0) + 1;
     if (r.mode.duel && r.win) S.duelWins = (S.duelWins || 0) + 1;
     if (r.mode.team && r.win) S.teamWins = (S.teamWins || 0) + 1;
     const inc = (m, v) => { if (m.prog >= m.goal || v <= 0) return; m.prog = Math.min(m.goal, m.prog + v); if (m.prog >= m.goal) out.missions.push(m); };
@@ -1129,6 +1223,9 @@ const Progress = {
         case 'arena': inc(m, r.safe && r.arena.id === m.arg ? 1 : 0); break;
         case 'rounds': inc(m, 1); break;
         case 'clean': inc(m, r.safe && !r.hurt ? 1 : 0); break;
+        case 'combo': if ((r.maxCombo || 0) >= m.goal) inc(m, m.goal); break;
+        case 'revenge': inc(m, r.revenges || 0); break;
+        case 'target': inc(m, r.leaderHits || 0); break;
       }
     }
     const w = d.weekly, wv = { escape: r.safe ? 1 : 0, loot: r.gain, bam: r.hits, rounds: 1 }[w.id] || 0;
@@ -1245,10 +1342,11 @@ class LocalInput extends InputSource {
     if (e.pointerType === 'touch') this.touchUsed = true;
     const R = this.game.renderer, w = R.toView(e.clientX, e.clientY), L = R.layout;
     if (R.hitSound(w)) { this.game.toggleSound(); return; }
+    if (R.hitPause(w)) { this.game.audio.click(); this.game.pause(); return; }
     if (st !== 'playing' && st !== 'countdown') return;
     try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* yok */ }
     if (Math.hypot(w.x - L.dashX, w.y - L.dashY) < L.dashR * 1.35) { this.dashQ = true; this.aim = null; this.btnPress = 0.15; return; }
-    if (w.x < L.W * 0.5 && !this.joy.active) {
+    if ((L.joyX < L.W * 0.5 ? w.x < L.W * 0.5 : w.x > L.W * 0.5) && !this.joy.active) { // joystick yarısı (sol el modunda sağ)
       Object.assign(this.joy, { active: true, id: e.pointerId, bx: w.x, by: w.y, kx: w.x, ky: w.y });
     } else {
       // sağ yarı ya da joystick tutulurken gelen ikinci parmak: hızlı kaydırma = dash
@@ -1391,7 +1489,7 @@ class BotBrain extends InputSource {
   reset() { this.greed = Math.random(); this.follow = null; this.dashReq = null; this.unstick = 0; this.lastX = null; this.wx = null; this.curId = -1; this.stuckAcc = 0; }
   getAction(p, e, dt) {
     this.think -= dt;
-    if (this.think <= 0) { const iv = 0.1 + Math.random() * 0.1; this.think = iv; this.trackStuck(p, iv); this.decide(p, e); }
+    if (this.think <= 0) { const iv = (0.1 + Math.random() * 0.1) * (e.diff === 'easy' ? 1.9 : e.diff === 'hard' ? 0.65 : 1); this.think = iv; this.trackStuck(p, iv); this.decide(p, e); if (e.diff === 'easy' && this.dashReq && Math.random() < 0.45) this.dashReq = null; }
     let tx = this.tx, ty = this.ty;
     if (this.follow && !this.follow.escaped) { tx = this.follow.x + this.follow.vx * 0.25; ty = this.follow.y + this.follow.vy * 0.25; }
     let mx, my;
@@ -1491,6 +1589,11 @@ class BotBrain extends InputSource {
     };
     const aimAt = o => unit(o.x + o.vx * 0.12 - p.x, o.y + o.vy * 0.12 - p.y);
     const canHit = (o, range) => o.invuln <= 0 && o.stun <= 0 && Math.hypot(o.x - p.x, o.y - p.y) < range && e.clearPath(p.x, p.y, o.x, o.y, 10);
+    // İntikam refleksi: seni az önce vuran yakındaysa (ve kaçış vakti değilse) karşılık ver
+    if (K !== 'coward' && p.revT > 0 && ready && this.greed > 0.35 && !(P.open && T <= travel + 1)) {
+      const foe = others.find(o => o.id === p.revId);
+      if (foe && canHit(foe, K === 'hunter' ? 190 : 150)) { this.follow = foe; this.setT(e, foe.x, foe.y); this.dashReq = aimAt(foe); return; }
+    }
 
     // Güç kutuları: yakındaysa ve kaçış zamanı değilse al
     if (e.powerups.length && (!P.open || T > travel + 4)) {
@@ -1626,9 +1729,10 @@ class Player {
     this.lastDX = 0; this.lastDY = 1; this.facing = 1; this.anim = Math.random() * 6; this.moving = 0;
     this.collected = 0; this.hits = 0; this.timesHit = 0;
     this.shield = 0; this.magnet = 0; this.turbo = 0; this.kept = false; this.tpT = 0; this.bumpT = 0; this.crownT = 0;
+    this.combo = 0; this.comboT = 0; this.maxCombo = 0; this.revId = -1; this.revT = 0; this.dashHits = 0; this.revenges = 0; this.leaderHits = 0; this.clutch = false;
   }
   speed() {
-    return CFG.BASE_SPEED * (1 - CFG.MAX_SLOW * Math.min(1, this.carried / CFG.SLOW_CAP)) * (this.turbo > 0 ? 1.35 : 1) * (this.hasCrown ? 0.93 : 1);
+    return (this.spdMul || 1) * CFG.BASE_SPEED * (1 - CFG.MAX_SLOW * Math.min(1, this.carried / CFG.SLOW_CAP)) * (this.turbo > 0 ? 1.35 : 1) * (this.hasCrown ? 0.93 : 1);
   }
   score() { return (this.escaped || this.kept) ? this.banked : this.carried; }
 }
@@ -1666,7 +1770,7 @@ class GameEngine {
     this.roundTime = M.time; this.portalTime = M.portal; this.dashCDMax = M.dashCD || CFG.DASH_CD; this.spawnMul = M.spawn || 1;
     this.rng = new RNG(seed);
     this.players = players; this.crystals = []; this.coins = []; this.events = []; this.uid = 1; this.powerups = []; this.puT = 3.5;
-    this.time = this.roundTime; this.elapsed = 0; this.state = 'ready'; this.hitStop = 0;
+    this.time = this.roundTime; this.elapsed = 0; this.state = 'ready'; this.hitStop = 0; this.leaderId = -1;
     this.crown = M.crown ? { holder: -1, x: this.cx, y: this.cy, lockId: -1, lockT: 0, acc: 0 } : null;
     this.updateMovers();
     const d = this.arena;
@@ -1751,6 +1855,7 @@ class GameEngine {
     this.collidePlayers();
     this.updateCoins(dt);
     this.pickups();
+    this.updateLeader();
     this.checkHazardHits();
     this.checkPortal();
     for (const b of this.bumpers) b.hitT = Math.max(0, b.hitT - dt);
@@ -1763,7 +1868,8 @@ class GameEngine {
   applyAction(p, a, dt) {
     p.stun = Math.max(0, p.stun - dt); p.invuln = Math.max(0, p.invuln - dt); p.dashCD = Math.max(0, p.dashCD - dt * (p.turbo > 0 ? 2 : 1));
     p.shield = Math.max(0, p.shield - dt); p.magnet = Math.max(0, p.magnet - dt); p.turbo = Math.max(0, p.turbo - dt);
-    p.tpT = Math.max(0, p.tpT - dt); p.bumpT = Math.max(0, p.bumpT - dt);
+    p.tpT = Math.max(0, p.tpT - dt); p.bumpT = Math.max(0, p.bumpT - dt); p.revT = Math.max(0, p.revT - dt);
+    if (p.comboT > 0) { p.comboT -= dt; if (p.comboT <= 0) { p.comboT = 0; p.combo = 0; } }
     let mx = +a.moveX || 0, my = +a.moveY || 0; const ml = Math.hypot(mx, my);
     if (ml > 1) { mx /= ml; my /= ml; }
     if (ml > 0.2) { p.lastDX = mx / ml; p.lastDY = my / ml; }
@@ -1774,7 +1880,7 @@ class GameEngine {
         let dx = a.aimX != null ? a.aimX : mx, dy = a.aimY != null ? a.aimY : my;
         if (Math.hypot(dx, dy) < 0.1) { dx = p.lastDX; dy = p.lastDY; }
         const u = unit(dx, dy);
-        p.dashX = u.x; p.dashY = u.y; p.dashT = CFG.DASH_TIME; p.dashCD = this.dashCDMax;
+        p.dashX = u.x; p.dashY = u.y; p.dashT = CFG.DASH_TIME; p.dashCD = this.dashCDMax; p.dashHits = 0;
         if (Math.abs(u.x) > 0.05) p.facing = u.x > 0 ? 1 : -1;
         this.emit({ type: 'dash', pid: p.id, x: p.x, y: p.y, dx: u.x, dy: u.y });
       }
@@ -1865,13 +1971,18 @@ class GameEngine {
       return;
     }
     this.dropCrown(vic, nx, ny);
+    // İntikam: seni son vuranı 8 sn içinde vurursan daha çok saçar. Lider: en çok taşıyanı vurmak da öyle.
+    const revenge = att.revId === vic.id && att.revT > 0, lead = this.leaderId === vic.id && vic.carried >= CFG.LEADER_MIN;
     vic.vx = nx * CFG.HIT_KNOCK; vic.vy = ny * CFG.HIT_KNOCK; vic.stun = CFG.STUN_TIME; vic.invuln = CFG.HIT_INVULN; vic.dashT = 0;
+    vic.combo = 0; vic.comboT = 0; vic.revId = revenge ? -1 : att.id; vic.revT = revenge ? 0 : CFG.REVENGE_TIME; // intikama karşı intikam yok
     att.dashT = 0; att.vx = nx * 70; att.vy = ny * 70;
-    const amt = Math.floor(vic.carried * CFG.SPILL_RATIO);
+    if (revenge) { att.revId = -1; att.revT = 0; att.revenges++; }
+    if (lead) att.leaderHits++;
+    const amt = Math.floor(vic.carried * (CFG.SPILL_RATIO + (revenge ? CFG.REVENGE_SPILL : 0) + (lead ? CFG.LEADER_SPILL : 0)));
     vic.carried -= amt; this.spill(vic.x, vic.y, amt, nx, ny, vic.id);
-    att.hits++; vic.timesHit++;
-    this.hitStop = 0.05;
-    this.emit({ type: 'hit', att: att.id, vic: vic.id, x: (att.x + vic.x) / 2, y: (att.y + vic.y) / 2, amount: amt, nx, ny, vx: vic.x, vy: vic.y });
+    att.hits++; vic.timesHit++; att.dashHits++;
+    this.hitStop = revenge || lead ? 0.08 : 0.05;
+    this.emit({ type: 'hit', att: att.id, vic: vic.id, x: (att.x + vic.x) / 2, y: (att.y + vic.y) / 2, amount: amt, nx, ny, vx: vic.x, vy: vic.y, revenge, lead, multi: att.dashHits });
   }
   clash(a, b, nx, ny) {
     for (const [p, sx, sy] of [[a, -nx, -ny], [b, nx, ny]]) {
@@ -1912,8 +2023,10 @@ class GameEngine {
       for (let i = this.crystals.length - 1; i >= 0; i--) {
         const c = this.crystals[i];
         if (Math.hypot(c.x - p.x, c.y - p.y) < p.r + c.r) {
-          p.carried += c.value; p.collected += c.value; this.crystals.splice(i, 1);
-          this.emit({ type: 'pickup', pid: p.id, x: c.x, y: c.y, value: c.value, big: c.big });
+          p.combo = p.comboT > 0 ? Math.min(CFG.COMBO_MAX, p.combo + 1) : 1; p.comboT = CFG.COMBO_WINDOW; p.maxCombo = Math.max(p.maxCombo, p.combo);
+          const bonus = Math.round(c.value * CFG.COMBO_BONUS[p.combo]), v = c.value + bonus;
+          p.carried += v; p.collected += v; this.crystals.splice(i, 1);
+          this.emit({ type: 'pickup', pid: p.id, x: c.x, y: c.y, value: v, bonus, combo: p.combo, big: c.big });
         }
       }
       for (let i = this.coins.length - 1; i >= 0; i--) {
@@ -1966,7 +2079,7 @@ class GameEngine {
       this.emit({ type: 'block', pid: p.id, x: p.x, y: p.y }); return;
     }
     this.dropCrown(p, nx, ny);
-    p.vx = nx * knock; p.vy = ny * knock; p.stun = stun; p.invuln = 1.0; p.dashT = 0;
+    p.vx = nx * knock; p.vy = ny * knock; p.stun = stun; p.invuln = 1.0; p.dashT = 0; p.combo = 0; p.comboT = 0;
     const amt = p.carried > 0 ? Math.max(Math.min(5, p.carried), Math.floor(p.carried * ratio)) : 0;
     p.carried -= amt; this.spill(p.x, p.y, amt, nx, ny, p.id);
     this.emit({ type: 'laserHit', kind, pid: p.id, x: p.x, y: p.y, amount: amt });
@@ -2010,6 +2123,15 @@ class GameEngine {
       }
     }
   }
+  /** Lider (hedef): sahada en çok ganimet taşıyan. Onu vurmak daha çok saçtırır; değişince olay yayınlanır. */
+  updateLeader() {
+    let best = null;
+    for (const p of this.players) if (!p.escaped && p.carried >= CFG.LEADER_MIN && (!best || p.carried > best.carried)) best = p;
+    const cur = this.leaderId >= 0 ? this.players[this.leaderId] : null;
+    if (best && cur && cur !== best && !cur.escaped && cur.carried >= best.carried - 20) best = cur; // küçük farkla el değiştirmesin
+    const id = best ? best.id : -1;
+    if (id !== this.leaderId) { this.leaderId = id; if (best) this.emit({ type: 'leader', pid: id, x: best.x, y: best.y }); }
+  }
   updatePortal(dt) {
     const P = this.portal;
     if (this.portalTime <= 0) return;
@@ -2027,8 +2149,9 @@ class GameEngine {
       if (p.escaped) continue;
       if (Math.hypot(p.x - P.x, p.y - P.y) < P.r * 0.85 + 6) {
         p.escaped = true; p.escapeT = 0; p.banked = p.carried; p.ex = p.x; p.ey = p.y; p.escapeTime = Math.max(0, this.time);
-        p.vx = p.vy = 0; p.dashT = 0;
-        this.emit({ type: 'escape', pid: p.id, x: p.x, y: p.y, amount: p.banked });
+        p.vx = p.vy = 0; p.dashT = 0; p.clutch = this.time <= 2.5;
+        if (this.leaderId === p.id) this.leaderId = -1;
+        this.emit({ type: 'escape', pid: p.id, x: p.x, y: p.y, amount: p.banked, clutch: p.clutch });
       }
     }
   }
@@ -2454,7 +2577,7 @@ class Renderer {
     this.c = canvas; this.g = canvas.getContext('2d'); this.game = game;
     this.quality = 2; // 2: yansıma + ışık, 1: yalnızca ışık, 0: düz (otomatik düşer)
     this.particles = []; this.ghosts = []; this.flashLights = []; this.shake = 0; this.flash = null; this.banner = null; this.t = 0;
-    this.hud = { carried: 0, pulse: 0, lastC: 0 };
+    this.hud = { carried: 0, pulse: 0, lastC: 0, comboPop: 0 }; this.feed = [];
     this.isTouch = game.isTouch;
     this.motes = [];
     for (let i = 0; i < 46; i++) {
@@ -2472,7 +2595,8 @@ class Renderer {
     const H = 720, W = clamp(H * cw / ch, 1180, 1600);
     this.s = Math.min(cw / W, ch / H); this.ox = (cw - W * this.s) / 2; this.oy = (ch - H * this.s) / 2;
     ISO.CX = W / 2; ISO.CY = 102;
-    this.layout = { W, H, joyX: 150, joyY: 590, joyR: 70, dashX: W - 150, dashY: 590, dashR: 58, sound: { x: W - 60, y: 12, w: 44, h: 44 } };
+    const L = !!this.lefty;
+    this.layout = { W, H, joyX: L ? W - 150 : 150, joyY: 590, joyR: 70, dashX: L ? 150 : W - 150, dashY: 590, dashR: 58, sound: { x: W - 60, y: 12, w: 44, h: 44 }, pause: { x: W - 112, y: 12, w: 44, h: 44 } };
     this.buildStatic();
   }
   toView(cx, cy) {
@@ -2484,6 +2608,10 @@ class Renderer {
   hitSound(w) {
     const st = this.game.state; if (st !== 'playing' && st !== 'countdown' && st !== 'ending') return false;
     const b = this.layout.sound; return w.x >= b.x - 6 && w.x <= b.x + b.w + 6 && w.y >= b.y - 6 && w.y <= b.y + b.h + 6;
+  }
+  hitPause(w) {
+    const st = this.game.state; if (st !== 'playing' && st !== 'countdown') return false;
+    const b = this.layout.pause; return w.x >= b.x - 6 && w.x <= b.x + b.w + 3 && w.y >= b.y - 6 && w.y <= b.y + b.h + 6;
   }
   isoT(g) { g.transform(ISO.KX, ISO.KY, -ISO.KX, ISO.KY, ISO.CX, ISO.CY); }
 
@@ -2896,9 +3024,9 @@ class Renderer {
   }
 
   /* ---------- Efektler ---------- */
-  resetRound() { this.particles.length = 0; this.ghosts.length = 0; this.flashLights.length = 0; this.shake = 0; this.flash = null; this.banner = null; this.hud.carried = 0; this.hud.pulse = 0; this.hud.lastC = 0; }
+  resetRound() { this.tip = null; this.particles.length = 0; this.ghosts.length = 0; this.flashLights.length = 0; this.shake = 0; this.flash = null; this.banner = null; this.hud.carried = 0; this.hud.pulse = 0; this.hud.lastC = 0; this.hud.comboPop = 0; this.feed = []; this.leadWarned = false; }
   clearFx() { this.particles.length = 0; this.ghosts.length = 0; this.shake = 0; }
-  addShake(m) { this.shake = Math.max(this.shake, m); }
+  addShake(m) { if (!this.noShake) this.shake = Math.max(this.shake, m); }
   showBanner(text, color, sub) { this.banner = { text, color, sub: sub || '', t: 0, life: 1.5 }; }
   flashScreen(color, a) { this.flash = { color, a, t: 0 }; }
   spawn(o) {
@@ -2925,7 +3053,48 @@ class Renderer {
   }
   lightFlash(x, y, color, r, life = 0.35) { this.flashLights.push({ x, y, color, r, life, max: life }); }
   text(x, y, s, color, size, life = 0.9) { this.spawn({ type: 'text', x, y, vy: -55, text: s, color, size, life }); }
+  /** Oyuncuya dönük anlatım: olay akışı, duyuru yazıları, seri baloncukları (demo sırasında sessiz). */
+  narrate(ev) {
+    const e = this.eng, P = e.players, me = P.find(q => q.isLocal), isMe = id => me && id === me.id, N = q => this.feedName(q);
+    switch (ev.type) {
+      case 'hit': {
+        const a = P[ev.att], v = P[ev.vic]; if (!a || !v) break;
+        const tag = ev.clash ? ['ÇATIŞMA', '#ffd23f'] : ev.revenge ? ['İNTİKAM', '#ff5a6e'] : ev.lead ? ['HEDEF', '#ff8a9a'] : ['⚔', '#ffd23f'];
+        const parts = [N(a), tag, N(v)]; if (ev.amount > 0) parts.push(['-$' + ev.amount, '#ff5a6e']);
+        this.pushFeed(parts, isMe(ev.att) ? 'rgba(46,242,255,0.6)' : isMe(ev.vic) ? 'rgba(255,90,110,0.7)' : null);
+        if (isMe(ev.att) && !ev.clash) {
+          if (ev.revenge) this.showBanner('İNTİKAM!', '#ff5a6e', 'Seni vuranı geri vurdun • +%15 saçtı');
+          else if (ev.lead) this.showBanner('HEDEF DÜŞTÜ!', '#ffd23f', 'Liderin ganimeti saçıldı');
+          else if (ev.multi >= 2) this.showBanner(ev.multi >= 3 ? 'ÜÇLÜ VURUŞ!' : 'ÇİFTE VURUŞ!', '#ff8a3d', 'Tek dash, ' + ev.multi + ' kurban');
+        }
+        break;
+      }
+      case 'escape': {
+        const q = P[ev.pid]; if (!q) break;
+        this.pushFeed([N(q), ['KAÇTI', '#3dff8f'], ['$' + ev.amount, '#3dff8f']].concat(ev.clutch && isMe(ev.pid) ? [['SON SANİYE', '#ffe066']] : []), isMe(ev.pid) ? 'rgba(61,255,143,0.6)' : null);
+        if (isMe(ev.pid) && ev.clutch) this.showBanner('SON SANİYE!', '#3dff8f', 'Kıl payı kurtuldun');
+        break;
+      }
+      case 'leader': {
+        const q = P[ev.pid]; if (!q) break;
+        if (isMe(ev.pid)) this.pushFeed([N(q), ['artık HEDEF', '#ff8a9a']], 'rgba(255,59,92,0.45)');
+        if (isMe(ev.pid) && !this.leadWarned) { this.leadWarned = true; this.showBanner('HEDEF SENSİN!', '#ff3b5c', 'En zengin sensin — herkes peşinde'); }
+        break;
+      }
+      case 'crownTake': { const q = P[ev.pid]; if (q) this.pushFeed([N(q), ['♛ TACI KAPTI', '#ffd23f']]); break; }
+      case 'pickup':
+        if (isMe(ev.pid) && ev.combo >= 2) {
+          this.hud.comboPop = 1;
+          if (ev.combo === 4 || ev.combo === CFG.COMBO_MAX) { const q = P[ev.pid], s = isoP(q.x, q.y); this.text(s.x, s.y - 128, ev.combo === CFG.COMBO_MAX ? 'MAKS SERİ!' : 'SERİ ×4!', '#ffb347', 24, 1.1); }
+        }
+        break;
+      case 'second':
+        if (ev.t === 10 && e.portal.open && me && !me.escaped && !e.crown && !this.game.tutorial) this.showBanner('SON 10 SANİYE', '#ff4d5e', me.carried > 0 ? 'Portala koş!' : '');
+        break;
+    }
+  }
   onEvent(ev, quiet) {
+    if (!quiet) this.narrate(ev);
     const e = this.eng, p = ev.pid != null ? e.players[ev.pid] : null;
     const local = id => id != null && e.players[id] && e.players[id].isLocal;
     const s = ev.x != null ? isoP(ev.x, ev.y) : null;
@@ -2945,7 +3114,7 @@ class Renderer {
         const col = p ? p.trail[0] : '#2ef2ff', d = screenOf(ev.dx, ev.dy);
         this.spawn({ type: 'iring', x: s.x, y: s.y, r0: 8, r1: 50, life: 0.32, size: 5, color: col });
         this.smoke(s.x - d.x * 10, s.y, 4, 'rgba(170,185,215,', 16, 20);
-        if (local(ev.pid) && !quiet && this.cam) this.cam.kick = Math.max(this.cam.kick, 0.025);
+        if (local(ev.pid) && !quiet && this.cam && !this.noShake) this.cam.kick = Math.max(this.cam.kick, 0.025);
         for (let i = 0; i < 8; i++) this.spawn({ type: 'dot', x: s.x + (Math.random() - 0.5) * 16, y: s.y - 2, vx: -d.x * (60 + Math.random() * 130) + (Math.random() - 0.5) * 60, vy: -d.y * (60 + Math.random() * 130) - 18, drag: 4, life: 0.42, size: 7, color: '#8fa3c7' });
         break;
       }
@@ -2958,7 +3127,7 @@ class Renderer {
         this.smoke(s.x, s.y - 10, 7, 'rgba(200,190,180,', 30, 50);
         this.lightFlash(s.x, s.y - 30, '#ffe6b0', 170, 0.25);
         const vp = e.players[ev.vic]; if (vp) vp._flash = 1;
-        if (me && !quiet && this.cam) this.cam.kick = Math.max(this.cam.kick, 0.05);
+        if (me && !quiet && this.cam && !this.noShake) this.cam.kick = Math.max(this.cam.kick, 0.05);
         if (ev.amount > 0) this.text(vs.x, vs.y - 92, '-$' + ev.amount, '#ff5a6e', me ? 24 : 18, 1.0);
         if (!quiet) { this.addShake(me ? 10 : 5); if (local(ev.vic)) this.flashScreen('#ff2040', 0.18); }
         break;
@@ -3148,7 +3317,8 @@ class Renderer {
         if (Math.abs(target - this.hud.carried) < 0.5) this.hud.carried = target;
       }
     }
-    this.hud.pulse = Math.max(0, this.hud.pulse - dt * 4);
+    this.hud.pulse = Math.max(0, this.hud.pulse - dt * 4); this.hud.comboPop = Math.max(0, this.hud.comboPop - dt * 5);
+    for (const f of this.feed) f.t += dt; while (this.feed.length && this.feed[this.feed.length - 1].t > 4.2) this.feed.pop();
   }
 
   /* ---------- Ana çizim ---------- */
@@ -3671,11 +3841,28 @@ class Renderer {
       txt(g, name, s.x, ny + 0.5, fs, col, 'center', null, 0, 900);
       g.beginPath(); g.moveTo(s.x - 5, ny + h / 2 + 1); g.lineTo(s.x + 5, ny + h / 2 + 1); g.lineTo(s.x, ny + h / 2 + 7); g.closePath(); g.fillStyle = col; g.fill();
       if (p.carried > 0) txt(g, '$' + p.carried, s.x, ny - h / 2 - 9, 13, '#ffd23f', 'center', '#05070e', 3.5, 900);
+      if (mode !== 'game') continue;
+      const me = this.eng.players.find(q => q.isLocal);
+      if (this.eng.leaderId === p.id) { // hedef: en çok taşıyan
+        const ty = ny - h / 2 - 34, pu = 1 + 0.12 * Math.sin(this.t * 8), r = 10 * pu;
+        g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.5; g.drawImage(glowSprite('#ff3b5c'), s.x - 26, ty - 26, 52, 52); g.restore();
+        g.strokeStyle = '#ff3b5c'; g.lineWidth = 2.5; g.beginPath(); g.arc(s.x, ty, r, 0, TAU); g.stroke();
+        g.beginPath(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(s.x + dx * (r - 4), ty + dy * (r - 4)); g.lineTo(s.x + dx * (r + 5), ty + dy * (r + 5)); } g.stroke();
+        g.beginPath(); g.arc(s.x, ty, 2.5, 0, TAU); g.fillStyle = '#ff3b5c'; g.fill();
+        txt(g, p.isLocal ? 'HEDEF SENSİN' : 'HEDEF', s.x + r + 8, ty + 0.5, 13, '#ff8a9a', 'left', '#05070e', 3, 900);
+      }
+      if (me && !p.isLocal && me.revT > 0 && me.revId === p.id) { // seni son vuran: intikam fırsatı
+        const rx = s.x + w / 2 + 6; g.font = font(12, 900); const rw = g.measureText('İNTİKAM').width + 12;
+        rrect(g, rx, ny - 9, rw, 18, 9); g.fillStyle = 'rgba(90,10,24,0.92)'; g.fill(); g.strokeStyle = '#ff5a6e'; g.lineWidth = 1.2; g.stroke();
+        txt(g, 'İNTİKAM', rx + rw / 2, ny + 0.5, 12, '#ffb3bd', 'center', null, 0, 900);
+        rrect(g, rx + 2, ny + 7, (rw - 4) * clamp(me.revT / CFG.REVENGE_TIME, 0, 1), 2, 1); g.fillStyle = '#ff5a6e'; g.fill();
+      }
     }
   }
   drawPortalArrow() {
     const g = this.g, e = this.eng, me = e.players.find(p => p.isLocal);
     let P = e.portal;
+    if (this.guide) P = { open: true, x: this.guide.x, y: this.guide.y, r: 30 };
     if (e.crown) { if (e.crown.holder === (me && me.id) || e.elapsed < 1.5) return; P = { open: true, x: e.crown.x, y: e.crown.y, r: 20 }; }
     if (!P.open || !me || me.escaped || e.state !== 'playing') return;
     const d = Math.hypot(P.x - me.x, P.y - me.y); if (d < P.r + 60) return;
@@ -3764,7 +3951,8 @@ class Renderer {
     let sc = 1;
     if (secs <= 10 && gs === 'playing') { const fr = T - Math.floor(T); sc = 1 + 0.14 * Math.max(0, (fr - 0.72) / 0.28); }
     g.translate(CX, 40); g.scale(sc, sc);
-    txt(g, pad2(Math.floor(secs / 60)) + ':' + pad2(secs % 60), 0, 0, 52, secs <= 10 ? '#ff4d5e' : '#ffffff', 'center', '#05070e', 6, 900);
+    if (this.game.tutorial) txt(g, 'EĞİTİM', 0, 0, 40, '#ffd23f', 'center', '#05070e', 6, 900);
+    else txt(g, pad2(Math.floor(secs / 60)) + ':' + pad2(secs % 60), 0, 0, 52, secs <= 10 ? '#ff4d5e' : '#ffffff', 'center', '#05070e', 6, 900);
     g.restore();
     // Aşama şeridi
     if (M.crown) {
@@ -3775,6 +3963,8 @@ class Renderer {
       const msg = gs === 'countdown' ? 'TACI KAP, ELİNDE TUT!' : !H ? 'TAÇ YERDE — KAP!' : mine ? 'TAÇ SENDE! +$' + Math.round(12 * e.mult) + '/sn' : 'TAÇ: ' + H.name;
       txt(g, msg, CX + 10, 101.5, 15, mine ? '#ffe066' : H ? (H.isLocal ? '#2ef2ff' : H.tagColor) : '#ffd23f', 'center', null, 0, 900);
       txt(g, 'PORTAL YOK • SÜRE SONUNDA HERKES KASAYA KOYAR', CX, 128, 11, '#8fa3c7', 'center', '#05070e', 3, 800);
+    } else if (!e.portal.open && this.game.tutorial) {
+      // eğitimde aşama şeridi yok
     } else if (!e.portal.open) {
       rrect(g, CX - 108, 86, 216, 28, 14); g.fillStyle = 'rgba(8,14,30,0.86)'; g.fill(); g.strokeStyle = 'rgba(46,242,255,0.55)'; g.lineWidth = 1.5; g.stroke();
       txt(g, gs === 'countdown' ? 'HAZIRLAN!' : 'TOPLA & ÇAL!', CX, 100.5, 15, '#2ef2ff', 'center', null, 0, 900);
@@ -3873,6 +4063,20 @@ class Renderer {
         g.beginPath(); g.moveTo(lx + 196, y + 13); g.lineTo(lx + 201, y + 18); g.lineTo(lx + 210, y + 7); g.stroke();
       }
     });
+    // Seri (kombo) göstergesi
+    if (me.combo >= 2 && !me.escaped) {
+      const k = clamp(me.comboT / CFG.COMBO_WINDOW, 0, 1), bx = 264, pop = 1 + this.hud.comboPop * 0.25;
+      g.save(); g.translate(bx + 58, 44); g.scale(pop, pop);
+      rrect(g, -58, -28, 116, 56, 12); g.fillStyle = 'rgba(40,18,0,0.88)'; g.fill(); g.strokeStyle = '#ff9a1f'; g.lineWidth = 2; g.stroke();
+      txt(g, 'SERİ ×' + me.combo, 0, -8, 22, me.combo >= CFG.COMBO_MAX ? '#ffe066' : '#ffb347', 'center', '#2a1200', 4, 900);
+      txt(g, '+%' + Math.round(CFG.COMBO_BONUS[me.combo] * 100) + ' KRİSTAL', 0, 13, 11, '#ffd9a0', 'center', null, 0, 900);
+      rrect(g, -50, 21, 100 * k, 4, 2); g.fillStyle = k < 0.3 ? '#ff5a3d' : '#ffb347'; g.fill();
+      g.restore();
+    }
+    this.drawFeed(lx, 66 + shownRows.length * 30 + 6);
+    // Duraklat
+    const pb = this.layout.pause; this.panel(pb.x, pb.y, pb.w, pb.h, 10, '#2ef2ff');
+    g.fillStyle = '#2ef2ff'; rrect(g, pb.x + 14, pb.y + 12, 6, 20, 2); g.fill(); rrect(g, pb.x + 24, pb.y + 12, 6, 20, 2); g.fill();
     // Ses ikonu
     const sb = this.layout.sound, muted = this.game.audio.muted;
     this.panel(sb.x, sb.y, sb.w, sb.h, 10, '#2ef2ff');
@@ -3883,6 +4087,25 @@ class Renderer {
     if (muted) { g.strokeStyle = '#ff3b5c'; g.beginPath(); g.moveTo(ix + 17, iy - 6); g.lineTo(ix + 26, iy + 6); g.moveTo(ix + 26, iy - 6); g.lineTo(ix + 17, iy + 6); g.stroke(); }
     else { g.strokeStyle = '#2ef2ff'; g.beginPath(); g.arc(ix + 13, iy, 7, -0.8, 0.8); g.stroke(); g.beginPath(); g.arc(ix + 13, iy, 13, -0.8, 0.8); g.stroke(); }
   }
+  /** Olay akışı: kim kimi vurdu, kim kaçtı (sağ üst, skor tablosunun altında). */
+  pushFeed(parts, accent) { this.feed.unshift({ parts, accent: accent || 'rgba(255,255,255,0.1)', t: 0 }); if (this.feed.length > 4) this.feed.length = 4; }
+  drawFeed(lx, y0) {
+    const g = this.g;
+    this.feed.forEach((f, i) => {
+      const a = f.t < 0.15 ? f.t / 0.15 : f.t > 3.6 ? Math.max(0, (4.2 - f.t) / 0.6) : 1; if (a <= 0) return;
+      const y = y0 + i * 27, slide = (1 - Math.min(1, f.t / 0.15)) * 30;
+      g.save(); g.globalAlpha = a * (1 - i * 0.15);
+      g.font = font(13, 900); let tw = 12; for (const [t] of f.parts) tw += g.measureText(t).width + 5;
+      const w = Math.min(236, Math.max(120, tw)), x0 = lx + 220 - w + slide;
+      rrect(g, x0, y, w, 23, 7); g.fillStyle = 'rgba(6,10,22,0.8)'; g.fill(); g.strokeStyle = f.accent; g.lineWidth = 1.4; g.stroke();
+      g.save(); g.beginPath(); g.rect(x0, y, w, 23); g.clip();
+      let x = x0 + 7;
+      for (const [t, c] of f.parts) { g.font = font(13, 900); txt(g, t, x, y + 12, 13, c, 'left', null, 0, 900); x += g.measureText(t).width + 5; }
+      g.restore();
+      g.restore();
+    });
+  }
+  feedName(p) { return p ? [p.isLocal ? 'SEN' : p.name, p.isLocal ? '#2ef2ff' : (p.team != null ? TEAM_COLORS[p.team] : p.tagColor)] : ['?', '#fff']; }
   drawControls() {
     const g = this.g, L = this.layout, inp = this.game.local, me = this.eng.players.find(p => p.isLocal), t = this.t;
     const touch = inp.touchUsed || this.isTouch;
@@ -3904,7 +4127,7 @@ class Renderer {
       g.beginPath(); g.arc(bx + kx, by + ky, 30, 0, TAU); g.fillStyle = kg; g.fill(); g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 2; g.stroke();
       g.restore();
     } else {
-      txt(g, 'WASD / YÖN TUŞLARI', 150, L.dashY + 40, 14, '#7f90b5', 'center', '#05070e', 3, 800);
+      txt(g, 'WASD / YÖN TUŞLARI', L.joyX, L.dashY + 40, 14, '#7f90b5', 'center', '#05070e', 3, 800);
     }
     const cx = L.dashX, cy = L.dashY, R = L.dashR;
     const cd = me ? clamp(me.dashCD / this.eng.dashCDMax, 0, 1) : 0, ready = cd <= 0 && me && !me.escaped;
@@ -3924,7 +4147,7 @@ class Renderer {
     txt(g, 'DASH', 0, 35, 15, ic, 'center', null, 0, 900);
     g.restore();
     txt(g, 'FİSKE AT!', cx, cy + R + 28, 20, '#ffffff', 'center', '#05070e', 5, 900);
-    if (!touch) txt(g, 'SPACE / SHIFT', cx - R - 64, cy + 8, 12, '#7f90b5', 'center', '#05070e', 3, 800);
+    if (!touch) txt(g, 'SPACE / SHIFT', cx + (cx < L.W / 2 ? R + 64 : -R - 64), cy + 8, 12, '#7f90b5', 'center', '#05070e', 3, 800);
     inp.btnPress = Math.max(0, inp.btnPress - 1 / 60);
   }
   drawOverlays() {
@@ -3940,6 +4163,8 @@ class Renderer {
       txt(g, `BÖLÜM ${AR.no}`, CX, cy - 168, 18, AR.theme.neonA, 'center', '#05070e', 5, 900);
       txt(g, AR.name, CX, cy - 134, 40, '#ffffff', 'center', '#05070e', 8, 900);
       txt(g, AR.desc, CX, cy + 112, 17, '#d8e4ff', 'center', '#05070e', 5, 800);
+      const tip = this.tip || (this.tip = TIPS[Math.floor(Math.random() * TIPS.length)]);
+      txt(g, 'İPUCU: ' + tip, CX, cy + 142, 15, '#ffd23f', 'center', '#05070e', 4, 800);
     }
     const b = this.banner;
     if (b) {
@@ -3969,6 +4194,7 @@ class AudioFX {
         const comp = this.ctx.createDynamicsCompressor();
         comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 5; comp.attack.value = 0.002; comp.release.value = 0.2;
         this.master.connect(comp); comp.connect(this.ctx.destination);
+        this.sfx = this.ctx.createGain(); this.sfx.gain.value = this.sfxVol != null ? this.sfxVol : 1; this.sfx.connect(this.master);
         const len = Math.floor(this.ctx.sampleRate), b = this.ctx.createBuffer(1, len, this.ctx.sampleRate), ch = b.getChannelData(0);
         for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
         this.nbuf = b;
@@ -3980,6 +4206,7 @@ class AudioFX {
   resume() { try { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); } catch (_) { /* yok */ } }
   get ok() { return !!this.ctx && !this.muted && this.ctx.state === 'running'; }
   setMuted(m) { this.muted = m; if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.75, this.ctx.currentTime, 0.03); }
+  setSfxVolume(v) { this.sfxVol = v; if (this.sfx) this.sfx.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03); }
   get now() { return this.ctx.currentTime + 0.005; }
   tone(type, f0, f1, t0, dur, vol) {
     const c = this.ctx, o = c.createOscillator(), g = c.createGain();
@@ -3987,7 +4214,7 @@ class AudioFX {
     if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t0 + dur);
     g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g); g.connect(this.master); o.start(t0); o.stop(t0 + dur + 0.03);
+    o.connect(g); g.connect(this.sfx); o.start(t0); o.stop(t0 + dur + 0.03);
   }
   noise(t0, dur, vol, ftype, f0, f1, q) {
     const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
@@ -3995,12 +4222,12 @@ class AudioFX {
     if (f1) fl.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
     fl.Q.value = q || 1;
     g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    s.connect(fl); fl.connect(g); g.connect(this.master); s.start(t0, Math.random() * 0.4); s.stop(t0 + dur + 0.05);
+    s.connect(fl); fl.connect(g); g.connect(this.sfx); s.start(t0, Math.random() * 0.4); s.stop(t0 + dur + 0.05);
   }
-  crystal(big) {
+  crystal(big, combo) {
     if (!this.ok) return;
     const t = this.now;
-    this.combo = (t - this.lastPick < 1.4) ? Math.min(this.combo + 1, 10) : 0; this.lastPick = t;
+    this.combo = combo ? Math.min(combo - 1, 10) : ((t - this.lastPick < 1.4) ? Math.min(this.combo + 1, 10) : 0); this.lastPick = t;
     const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], f = (big ? 659.25 : 880) * Math.pow(2, scale[this.combo] / 12);
     this.tone('sine', f, f, t, 0.35, 0.22); this.tone('triangle', f * 2, f * 2, t, 0.18, 0.07); this.tone('sine', f * 3.01, f * 3.01, t + 0.01, 0.12, 0.035);
     if (big) { this.tone('sine', f * 1.5, f * 1.5, t + 0.06, 0.45, 0.14); this.tone('sine', f * 2, f * 2, t + 0.12, 0.5, 0.1); }
@@ -4056,6 +4283,105 @@ class AudioFX {
   press(v = 1) { if (!this.ok) return; const t = this.now; this.tone('sine', 90, 30, t, 0.35, 0.8 * v); this.noise(t, 0.25, 0.45 * v, 'lowpass', 1600, 120, 0.7); this.tone('square', 60, 40, t, 0.1, 0.12 * v); }
   crown(take) { if (!this.ok) return; const t = this.now; (take ? [784, 988, 1319] : [988, 784, 523]).forEach((f, i) => { this.tone('triangle', f, f, t + i * 0.07, 0.3, 0.1); this.tone('sine', f * 2, f * 2, t + i * 0.07, 0.15, 0.04); }); }
   pay() { if (!this.ok) return; this.tone('sine', 2093, 2093, this.now, 0.1, 0.05); }
+  /** Kısa müzikal vurgular: intikam, hedef, çoklu vuruş, son saniye kaçışı. */
+  sting(kind) {
+    if (!this.ok) return; const t = this.now;
+    const seq = { revenge: [[392, 0], [466.2, 0.07], [587.3, 0.14], [784, 0.21]], lead: [[523.3, 0], [659.3, 0.06], [784, 0.12], [1046.5, 0.18]],
+      multi: [[659.3, 0], [880, 0.05], [1318.5, 0.1]], clutch: [[783.99, 0], [987.8, 0.08], [1174.7, 0.16], [1568, 0.24]], target: [[440, 0], [415.3, 0.12], [440, 0.24], [415.3, 0.36]] }[kind] || [];
+    const wave = kind === 'target' ? 'square' : 'sawtooth';
+    for (const [f, d] of seq) { this.tone(wave, f, f, t + d, 0.22, kind === 'target' ? 0.05 : 0.07); this.tone('sine', f * 2, f * 2, t + d, 0.18, 0.05); }
+    if (kind === 'revenge' || kind === 'lead') this.tone('sine', 110, 55, t, 0.5, 0.35);
+  }
+}
+
+/** Dinamik müzik: Web Audio ile tamamen kodla çalınan, oyunun gidişine göre katman ekleyen müzik.
+    'menu' sakin synthwave; 'match' seviye 0 → portal açılınca 1 → son 10 sn 2 (tempo + gerilim). */
+class Music {
+  constructor(fx) { this.fx = fx; this.track = null; this.level = 0; this.step = 0; this.next = 0; this.vol = 0.5; this.timer = null; }
+  get ctx() { return this.fx.ctx; }
+  ensure() {
+    const c = this.ctx; if (!c || !this.fx.master) return false;
+    if (!this.bus) {
+      this.bus = c.createGain(); this.bus.gain.value = 0; this.bus.connect(this.fx.master);
+      this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 700; this.lp.Q.value = 6; this.lp.connect(this.bus);
+      this.pad = c.createBiquadFilter(); this.pad.type = 'lowpass'; this.pad.frequency.value = 1100; this.pad.connect(this.bus);
+      this.dly = c.createDelay(1); this.fb = c.createGain(); this.fb.gain.value = 0.33; const wet = c.createGain(); wet.gain.value = 0.32;
+      this.dly.connect(this.fb); this.fb.connect(this.dly); this.dly.connect(wet); wet.connect(this.bus);
+      this.fade(this.vol, 0.6);
+    }
+    return true;
+  }
+  fade(v, tc) { if (this.bus) { const t = this.ctx.currentTime; this.bus.gain.cancelScheduledValues(t); this.bus.gain.setTargetAtTime(v, t, tc || 0.2); } }
+  setVolume(v) { this.vol = v; if (this.bus && this.track) this.fade(v, 0.05); }
+  play(track) {
+    if (this.track === track) return;
+    this.track = track; this.level = 0; this.step = 0; this.next = 0;
+    if (!track) { if (this.bus) this.fade(0, 0.25); return; }
+    if (this.bus) this.fade(this.vol, 0.15);
+    if (!this.timer) this.timer = setInterval(() => this.pump(), 25);
+  }
+  setLevel(l) { if (this.track === 'match' && l > this.level) { this.level = l; if (this.bus) { const t = this.ctx.currentTime; this.lp.frequency.setTargetAtTime(700 + l * 900, t, 0.4); } } }
+  bpm() { return this.track === 'menu' ? 96 : this.level >= 2 ? 138 : 124; }
+  pump() {
+    if (!this.track || !this.ensure()) return;
+    const c = this.ctx; if (c.state !== 'running') return;
+    const now = c.currentTime;
+    if (this.next < now - 0.3 || this.next === 0) this.next = now + 0.06;
+    while (this.next < now + 0.14) { this.sched(this.step, this.next); this.next += 60 / this.bpm() / 4; this.step++; }
+  }
+  /* --- sesler --- */
+  osc(type, f, t, dur, vol, dest, att = 0.005, detune = 0) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (detune) o.detune.setValueAtTime(detune, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05); return g;
+  }
+  kick(t, v) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(44, t + 0.11);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    o.connect(g); g.connect(this.bus); o.start(t); o.stop(t + 0.32);
+  }
+  hiss(t, dur, v, type, f, q) {
+    const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.fx.nbuf; fl.type = type; fl.frequency.value = f; fl.Q.value = q || 1;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(fl); fl.connect(g); g.connect(this.bus); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+  }
+  /** Akorlar: kök (La'dan yarım ton) ve akor tonları. Gerilimde Am-Am-F-E. */
+  chord(bar) {
+    const calm = [[0, [0, 3, 7]], [-4, [-4, 0, 3]], [3, [3, 7, 10]], [-2, [-2, 2, 5]]];
+    const tense = [[0, [0, 3, 7]], [0, [0, 3, 7]], [-4, [-4, 0, 3]], [-5, [-5, -1, 2]]];
+    return (this.level >= 2 ? tense : calm)[bar % 4];
+  }
+  sched(i, t) {
+    const s = i % 16, bar = Math.floor(i / 16), [root, tones] = this.chord(bar), sd = 60 / this.bpm() / 4, L = this.level;
+    const hz = (base, st) => base * Math.pow(2, st / 12);
+    if (this.track === 'menu') {
+      if (s === 0) {
+        for (const st of tones) for (const dt of [-7, 7]) this.osc('sawtooth', hz(220, st), t, sd * 16 * 1.02, 0.05, this.pad, 0.6, dt);
+        this.osc('triangle', hz(55, root), t, sd * 15, 0.34, this.bus, 0.05); this.osc('sine', hz(110, root), t, sd * 15, 0.1, this.bus, 0.05);
+      }
+      if (s === 0 || s === 8) this.kick(t, 0.55);
+      if (s % 4 === 2) this.hiss(t, 0.05, 0.07, 'highpass', 8000);
+      if (s % 2 === 0) { const st = tones[(s / 2) % 3] + (s >= 8 ? 12 : 0); this.osc('triangle', hz(440, st), t, sd * 2.2, 0.06, this.dly); this.osc('triangle', hz(440, st), t, sd * 1.5, 0.06, this.bus); }
+      return;
+    }
+    // maç
+    if (s % 4 === 0) this.kick(t, 0.55);
+    if (L >= 2 && s === 14) this.kick(t, 0.4);
+    if (s === 4 || s === 12) { if (L >= 1) { this.hiss(t, 0.14, 0.16, 'bandpass', 1500, 0.9); this.hiss(t + 0.012, 0.1, 0.1, 'bandpass', 2200, 1.2); } else if (s === 12) this.hiss(t, 0.05, 0.08, 'bandpass', 3000, 2); }
+    if (s % 2 === 1 || L >= 1) this.hiss(t, s % 2 === 1 ? 0.045 : 0.025, (s % 2 === 1 ? 0.05 : 0.025) * (L >= 2 ? 1.4 : 1), 'highpass', 9000);
+    if (s % 2 === 0) { const oct = (s / 2) % 2 ? 12 : 0; this.osc('sawtooth', hz(55, root + oct), t, sd * 1.7, 0.11, this.lp, 0.004); this.osc('square', hz(27.5, root), t, sd * 1.7, 0.05, this.lp, 0.004); }
+    if (L >= 1) { const seq = [0, 1, 2, 1, 0, 2, 1, 2], st = tones[seq[s % 8]] + (s >= 8 ? 12 : 0); this.osc('square', hz(440, st), t, sd * 0.9, 0.022, this.dly); this.osc('square', hz(440, st), t, sd * 0.8, 0.02, this.bus); }
+    if (L >= 2 && s % 8 === 0) this.osc('sine', hz(880, tones[2]), t, sd * 3, 0.03, this.dly, 0.01);
+  }
+  /** Tur sonu: kısa kapanış cümlesi (kazanınca majör, kaybedince düşen). */
+  outro(win) {
+    if (!this.ensure() || this.ctx.state !== 'running') return;
+    const t = this.ctx.currentTime + 0.05, seq = win ? [0, 4, 7, 12, 16] : [7, 3, 0, -5];
+    seq.forEach((st, k) => this.osc('triangle', 440 * Math.pow(2, st / 12), t + k * 0.11, 0.5, 0.06, this.dly));
+  }
 }
 
 /* =====================================================================
@@ -4167,7 +4493,7 @@ class UI {
     this.game = game; this.shopTab = 'skin'; this.anim = null; this.toastT = 0;
     const $ = id => document.getElementById(id); this.$ = $;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.logo-svg').forEach(v => v.pauseAnimations && v.pauseAnimations());
-    $('playBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.startRound(); });
+    $('playBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); if (!Store.data.settings.tutDone && game.mode === 'solo') game.startTutorial(true); else game.startRound(); });
     $('shopBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openShop(); });
     $('shopBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
     $('againBtn').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.again(); });
@@ -4200,6 +4526,22 @@ class UI {
     $('chPlay').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.startChallenge(); });
     $('chShare').addEventListener('click', () => { game.audio.click(); this.shareChallenge(); });
     $('modesBack').addEventListener('click', () => { game.audio.click(); game.openMenu(false); });
+    // Ayarlar
+    $('menuSettings').addEventListener('click', () => { game.audio.unlock(); game.audio.click(); game.openSettings('menu'); });
+    $('setBack').addEventListener('click', () => { game.audio.click(); game.closeSettings(); });
+    const setV = (k, v) => { Store.update(d => { d.settings[k] = v; }); game.applySettings(); this.renderSettings(); };
+    $('setMusic').addEventListener('input', e => { setV('music', e.target.value / 100); });
+    $('setSfx').addEventListener('input', e => { setV('sfx', e.target.value / 100); });
+    $('setSfx').addEventListener('change', () => game.audio.crystal(false));
+    document.querySelectorAll('#settings .tgl').forEach(b => b.addEventListener('click', () => { const k = b.dataset.set; setV(k, !Store.data.settings[k]); game.audio.click(); if (k === 'vibe' && Store.data.settings.vibe) vib(30); }));
+    document.querySelectorAll('#settings .seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { game.audio.click(); setV(sg.dataset.set, b.dataset.v); })));
+    $('setTutorial').addEventListener('click', () => { game.audio.click(); game.startTutorial(false); });
+    $('tutSkip').addEventListener('click', () => { game.audio.click(); game.endTutorial(true); });
+    // Duraklat
+    $('pResume').addEventListener('click', () => { game.audio.click(); game.resume(); });
+    $('pRestart').addEventListener('click', () => { game.audio.click(); game.restartFromPause(); });
+    $('pSettings').addEventListener('click', () => { game.audio.click(); game.openSettings('pause'); });
+    $('pQuit').addEventListener('click', () => { game.audio.click(); game.quitFromPause(); });
     $('nextBtn').addEventListener('click', () => {
       const nx = this.nextArena; if (!nx) return;
       game.audio.click(); Store.update(d => { d.arena = nx.id; }); game.startRound();
@@ -4210,8 +4552,21 @@ class UI {
     document.querySelectorAll('.tab[data-tab]').forEach(b => b.addEventListener('click', () => { this.shopTab = b.dataset.tab; game.audio.click(); this.renderShop(); }));
     this.updateMenu(); this.updateSound();
   }
-  show(name) { ['menu', 'shop', 'results', 'levels', 'online', 'modes', 'rewards', 'challenge'].forEach(n => this.$(n).classList.toggle('hidden', n !== name)); }
+  show(name) { ['menu', 'shop', 'results', 'levels', 'online', 'modes', 'rewards', 'challenge', 'settings'].forEach(n => this.$(n).classList.toggle('hidden', n !== name)); }
   showSkip(v) { this.$('skipBtn').classList.toggle('hidden', !v); }
+  renderSettings() {
+    const S = Store.data.settings, $ = this.$;
+    $('setMusic').value = Math.round(S.music * 100); $('setMusicV').textContent = Math.round(S.music * 100);
+    $('setSfx').value = Math.round(S.sfx * 100); $('setSfxV').textContent = Math.round(S.sfx * 100);
+    document.querySelectorAll('#settings .tgl').forEach(b => b.classList.toggle('on', !!S[b.dataset.set]));
+    document.querySelectorAll('#settings .seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', S[sg.dataset.set] === b.dataset.v)));
+    $('setMuteState').textContent = this.game.audio.muted ? 'KAPALI' : 'AÇIK';
+  }
+  showPause(v, online) {
+    this.$('pause').classList.toggle('hidden', !v); if (!v) return;
+    this.$('pauseSub').textContent = online ? 'Online maç arka planda sürüyor!' : this.game.challenge ? 'Meydan okumadan çıkarsan deneme hakkın yanar.' : 'Hazır olduğunda devam et.';
+    this.$('pRestart').classList.toggle('hidden', !!online || !!this.game.challenge || !!this.game.tutorial);
+  }
   updateMenu() {
     const d = Store.data;
     this.$('menuBank').textContent = fmt(d.bank); this.$('shopBank').textContent = fmt(d.bank); this.$('levelsBank').textContent = fmt(d.bank);
@@ -4642,7 +4997,8 @@ class UI {
       d.bestA[A.id] = Math.max(d.bestA[A.id] || 0, gain);
       for (const B of ARENAS) if (B.unlock && B.unlock.from === A.id && d.unlocked.includes(A.id) && safe && gain >= B.unlock.loot && !d.unlocked.includes(B.id)) { d.unlocked.push(B.id); newly = B; }
       prog = Progress.onRound(d, { safe, gain, win: won, mode: M, arena: A, hits: me.hits || 0, collected: me.collected || 0, crownSec: me.crownT || 0,
-        powers: rs.powers, hurt: rs.hurt || (me.timesHit || 0) > 0, online: game.mode !== 'solo' });
+        powers: rs.powers, hurt: rs.hurt || (me.timesHit || 0) > 0, online: game.mode !== 'solo',
+        maxCombo: me.maxCombo || 0, revenges: me.revenges || 0, leaderHits: me.leaderHits || 0, clutch: !!me.clutch });
       const ch = game.challenge;
       if (ch && !(d.chal && d.chal.day === ch.day)) { // ilk deneme puanlanır
         const par = d.chPar && d.chPar.day === ch.day ? d.chPar.par : 150, stars = chStars(gain, safe, par);
@@ -4659,7 +5015,7 @@ class UI {
     this.renderResultProgress(prog);
     const rc = this.$('resChal'); rc.classList.toggle('hidden', !chRes);
     // telefon ekranına sığsın: meydan okumada ganimet kutusu yerine yıldızlar; çok rozet varsa küçült
-    this.$('results').classList.toggle('compact', !!chRes || (prog && prog.levels.length + prog.missions.length + (prog.weekly ? 1 : 0) >= 2));
+    this.$('results').classList.toggle('compact', true); // ilerleme çubuğu her turda göründüğü için sıkı düzen hep açık (telefonda taşmasın)
     this.$('resGainBox').classList.toggle('hidden', !!chRes);
     if (chRes) this.$('resUnlock').classList.add('hidden');
     if (chRes) {
@@ -4702,6 +5058,18 @@ class UI {
     this.$('resGainBox').classList.toggle('zero', gain <= 0);
     const rows = M.crown ? e.players.slice().sort((a, b) => b.banked - a.banked)
       : e.players.slice().sort((a, b) => (b.escaped - a.escaped) || (b.escaped ? b.banked - a.banked : b.burned - a.burned));
+    { // turun öne çıkanları
+      const hi = this.$('resHi'); hi.innerHTML = ''; const me = this.game.engine.players.find(q => q.isLocal), list = [];
+      if (me) {
+        if (me.maxCombo >= 3) list.push(['SERİ ×' + me.maxCombo, '#ffb347']);
+        if (me.revenges) list.push([me.revenges + ' İNTİKAM', '#ff5a6e']);
+        if (me.leaderHits) list.push([me.leaderHits + ' HEDEF DÜŞÜRDÜN', '#ffd23f']);
+        if (me.hits >= 2) list.push([me.hits + ' BAM', '#2ef2ff']);
+        if (me.clutch) list.push(['SON SANİYE KAÇIŞI', '#3dff8f']);
+        if (me.escaped && !me.timesHit) list.push(['TERTEMİZ', '#7ff6ff']);
+      }
+      list.slice(0, 5).forEach(([t, c], i) => { const el = document.createElement('span'); el.className = 'hi'; el.style.setProperty('--hc', c); el.style.animationDelay = (0.6 + i * 0.12) + 's'; el.textContent = t; hi.appendChild(el); });
+    }
     const tb = this.$('resTable'); tb.innerHTML = '';
     rows.forEach((p, i) => {
       const row = document.createElement('div');
@@ -4795,7 +5163,8 @@ function encodeSnap(e) {
     t: 's', tm: r2(e.time), st: e.state,
     P: e.players.map(p => [r1(p.x), r1(p.y), r1(p.vx), r1(p.vy), p.carried, p.escaped ? 1 : 0, r2(p.escapeT), r2(p.stun), r2(p.invuln), r2(p.dashT),
       r2(p.dashX), r2(p.dashY), r2(p.anim), r2(p.moving), p.banked, p.burned, r2(p.escapeTime), r1(p.ex), r1(p.ey), r2(p.dashCD),
-      r2(p.shield), r2(p.magnet), r2(p.turbo), p.kept ? 1 : 0]),
+      r2(p.shield), r2(p.magnet), r2(p.turbo), p.kept ? 1 : 0, p.combo, r2(p.comboT), p.revId, r2(p.revT)]),
+    LD: e.leaderId,
     C: e.crystals.map(c => [c.id, r1(c.x), r1(c.y), c.big ? 1 : 0, c.value, r2(c.phase)]),
     K: e.coins.map(c => [c.id, r1(c.x), r1(c.y), r1(c.z), r2(c.spin), r2(c.life), c.value]),
     L: e.lasers.map(l => [PH.indexOf(l.phase), r2(l.t), r2(l.angle), l.dir]),
@@ -4810,13 +5179,14 @@ function encodeSnap(e) {
 /** Anlık görüntüyü katılımcının ayna motoruna uygular (konumlar ara değerlenir). */
 function applySnap(e, s) {
   const now = performance.now();
-  e.time = s.tm; e.state = s.st;
+  e.time = s.tm; e.state = s.st; e.leaderId = s.LD != null ? s.LD : -1;
   s.P.forEach((a, i) => {
     const p = e.players[i]; if (!p) return;
     p._tx = a[0]; p._ty = a[1]; p.vx = a[2]; p.vy = a[3]; p.carried = a[4]; p.escaped = !!a[5]; p.escapeT = a[6]; p.stun = a[7]; p.invuln = a[8];
     p.dashT = a[9]; p.dashX = a[10]; p.dashY = a[11]; p.anim = a[12]; p.moving = a[13]; p.banked = a[14]; p.burned = a[15]; p.escapeTime = a[16];
     p.ex = a[17]; p.ey = a[18]; p.dashCD = a[19]; p._at = now;
     p.shield = a[20] || 0; p.magnet = a[21] || 0; p.turbo = a[22] || 0; p.kept = !!a[23];
+    p.combo = a[24] || 0; p.comboT = a[25] || 0; p.revId = a[26] != null ? a[26] : -1; p.revT = a[27] || 0;
     if (!p._net || Math.hypot(p._tx - p.x, p._ty - p.y) > 160) { p.x = p._tx; p.y = p._ty; p._net = true; }
   });
   e.crystals = s.C.map(a => ({ id: a[0], x: a[1], y: a[2], big: !!a[3], value: a[4], r: a[3] ? 18 : 11, phase: a[5] }));
@@ -5088,7 +5458,7 @@ class Game {
   constructor() {
     Store.load();
     this.app = document.getElementById('app'); this.time = 0;
-    this.audio = new AudioFX(); this.audio.muted = !!Store.data.muted;
+    this.audio = new AudioFX(); this.audio.muted = !!Store.data.muted; this.music = new Music(this.audio);
     this.engine = new GameEngine();
     this.local = new LocalInput(this);
     this.state = 'menu'; this.acc = 0; this.countdown = 0; this.endTimer = 0; this.demoRestart = 0;
@@ -5099,9 +5469,11 @@ class Game {
     this.renderer = new Renderer(document.getElementById('game'), this);
     this.local.attach(this.renderer.c);
     this.ui = new UI(this);
+    if (Store.data.games > 0 && !Store.data.settings.tutDone) Store.update(d => { d.settings.tutDone = true; });
+    this.applySettings();
     this.setupDemo();
     Store.update(d => Progress.ensure(d));
-    this.ui.show('menu'); this.ui.updateMenu(); this.ui.showLoginIfNeeded();
+    this.ui.show('menu'); this.ui.updateMenu(); this.ui.showLoginIfNeeded(); this.music.play('menu');
     this.intro = new Intro(this);
     this.setupInstall();
     const onResize = () => { this.layoutApp(); this.renderer.resize(); };
@@ -5116,13 +5488,14 @@ class Game {
         if (this.state === 'menu' || this.state === 'results') { e.preventDefault(); this.audio.click(); this.startRound(); }
       }
       if (e.code === 'KeyM') this.toggleSound();
+      if (e.code === 'Escape' || e.code === 'KeyP') { if (this.state === 'playing' || this.state === 'countdown') this.pause(); else if (this.state === 'paused') this.resume(); }
     });
     window.addEventListener('storage', ev => {
       if (ev.key !== Store.KEY) return;
       Store.load(); this.audio.setMuted(!!Store.data.muted); this.ui.updateSound(); this.ui.updateMenu();
       if (this.state === 'shop') this.ui.renderShop(); else if (this.state === 'levels') this.ui.renderLevels(); else if (this.state === 'rewards') this.ui.renderRewards();
     });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) this.audio.suspend(); else { this.audio.resume(); this.last = performance.now(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { this.audio.suspend(); if (this.mode === 'solo' && (this.state === 'playing' || this.state === 'countdown')) this.pause(); } else { this.audio.resume(); this.last = performance.now(); } });
     // Mobilde kaydırma / yakınlaştırmayı engelle
     document.addEventListener('touchmove', e => { if (!e.target.closest('.scrollable')) e.preventDefault(); }, { passive: false });
     document.addEventListener('gesturestart', e => e.preventDefault());
@@ -5132,7 +5505,7 @@ class Game {
   }
   /** Otomatik kalite: 2 sn boyunca ortalama 45 FPS'in altı ölçülürse bir kademe düşürülür. */
   watchPerf(dt) {
-    if (document.hidden || dt <= 0 || dt > 0.5) return;
+    if (document.hidden || dt <= 0 || dt > 0.5 || this.renderer.qualityMode === 'high' || this.renderer.qualityMode === 'low') return;
     const P = this.perf || (this.perf = { t: 0, n: 0, warm: 1.5 });
     if (P.warm > 0) { P.warm -= dt; return; }
     P.t += dt; P.n++;
@@ -5214,7 +5587,7 @@ class Game {
   setupDemo() {
     const mode = this.currentMode();
     this.engine.setup(this.assignTeams(this.makeBots(0), mode), (Math.random() * 4294967296) >>> 0, this.currentArena(), mode);
-    this.engine.state = 'playing'; this.acc = 0; this.demoRestart = 0;
+    this.engine.state = 'playing'; this.engine.diff = 'normal'; this.acc = 0; this.demoRestart = 0;
   }
   /** Günün meydan okumasının hedef skoru: tur bir kez, tohumlu rastgelelikle botlarla simüle edilir (her cihazda aynı sonuç). */
   challengePar(ch) {
@@ -5265,6 +5638,7 @@ class Game {
   }
   startRound(opts = {}) {
     this.audio.unlock(); this.tryLandscape();
+    if (this.tutorial) { this.tutorial = null; this.renderer.guide = null; this.ui.$('tut').classList.add('hidden'); }
     if (this.mode === 'client') return;
     this.challenge = opts.challenge && this.mode === 'solo' ? opts.challenge : null;
     if (this.mode === 'host' && !this.net.connected.length) { this.ui.toast('Önce en az bir oyuncu bağlanmalı'); return; }
@@ -5280,10 +5654,12 @@ class Game {
       const rival = pool[ch ? ch.rivalIdx : Math.floor(Math.random() * pool.length)]; rival.id = 1; players = [me, rival];
     } else players = [me].concat(this.makeBots(1));
     players = this.assignTeams(players, mode);
-    this.engine.setup(players, seed, arena, mode);
+    const diff = ch ? 'normal' : Store.data.settings.diff; // meydan okuma herkes için aynı
+    for (const q of players) q.spdMul = q.input instanceof BotBrain ? (diff === 'easy' ? 0.92 : diff === 'hard' ? 1.04 : 1) : 1;
+    this.engine.setup(players, seed, arena, mode); this.engine.diff = diff;
     if (this.mode === 'host') this.net.startMatch(players, seed, arena, mode);
     this.local.reset(); this.renderer.resetRound(); this.acc = 0; this.roundStats = { powers: 0, hurt: false, tl: [] };
-    this.state = 'countdown'; this.countdown = 3;
+    this.state = 'countdown'; this.countdown = 3; this.music.play(null); this.music.play('match');
     this.ui.show(null); this.ui.showSkip(false); this.audio.count();
   }
   /** Zaman şeridi için: olayı turun 5 sn'lik dilimine işler. */
@@ -5293,10 +5669,11 @@ class Game {
     while (rs.tl.length <= i) rs.tl.push({}); rs.tl[i][key] = 1;
   }
   openMenu(resetDemo) {
+    if (this.tutorial) { this.tutorial = null; this.renderer.guide = null; } this.ui.$('tut').classList.add('hidden');
     if (resetDemo) { this.setupDemo(); this.renderer.resetRound(); }
     clearTimeout(this._parT); this._parT = setTimeout(() => this.warmChallengePar(), 1500);
     Store.update(d => Progress.ensure(d));
-    this.state = 'menu'; this.ui.showSkip(false); this.ui.show('menu'); this.ui.updateMenu(); this.ui.showLoginIfNeeded();
+    this.state = 'menu'; this.ui.showSkip(false); this.ui.show('menu'); this.ui.updateMenu(); this.ui.showLoginIfNeeded(); this.music.play('menu');
   }
   /* ---------- Online ---------- */
   openOnline() {
@@ -5334,7 +5711,7 @@ class Game {
     const players = m.roster.map(r => { const q = new Player(r.id, r.id === m.you ? 'SEN' : r.name, r.look, r.trail, r.tag, r.id === m.you); q.team = r.team != null ? r.team : null; return q; });
     this.engine.setup(players, m.seed, arena, mode); this.engine.state = 'ready';
     this.local.reset(); this.renderer.resetRound(); this.acc = 0; this.roundStats = { powers: 0, hurt: false, tl: [] }; this.challenge = null;
-    this.state = 'countdown'; this.countdown = 3;
+    this.state = 'countdown'; this.countdown = 3; this.music.play(null); this.music.play('match');
     this.ui.show(null); this.ui.showSkip(false); this.audio.count();
   }
   clientEvent(ev) {
@@ -5349,13 +5726,118 @@ class Game {
     this.openOnline();
     if (this.mode === 'client') this.ui.onlineStatus('Oda sahibinin yeni turu başlatması bekleniyor…');
   }
+  /* ---------- Eğitim ---------- */
+  /** 4 adımlı etkileşimli eğitim: hareket → kristal (seri) → kuklaya dash → portal. Süre işlemez, tehlike yoktur. */
+  startTutorial(thenPlay) {
+    if (this.mode !== 'solo') { this.ui.toast('Eğitim yalnızca tek başına oynanır'); return; }
+    this.audio.unlock(); this.tryLandscape();
+    const d = Store.data, skin = SKINS.find(q => q.id === d.skin) || SKINS[0], trail = TRAILS.find(t => t.id === d.trail) || TRAILS[0];
+    const me = new Player(0, 'SEN', skin, trail.colors, '#2ef2ff', true); me.input = this.local;
+    const B = BOT_DEFS[2], dummy = new Player(1, 'KUKLA', B.look, B.trail, '#ffd23f', false);
+    dummy.input = { reset() {}, getAction(p, e) { return { moveX: 0, moveY: 0, dash: false }; } };
+    this.challenge = null;
+    this.engine.setup([me, dummy], 12345, ARENAS[0], MODES[0]); this.engine.diff = 'normal';
+    const E = this.engine; E.lasers = []; E.vents = []; E.zaps = []; E.wells = [];
+    me.x = E.cx - 230; me.y = E.cy + 230; dummy.facing = -1;
+    const spot = [[E.cx + 40, E.cy + 210], [E.cx - 210, E.cy - 20], [E.cx + 210, E.cy + 40], [E.cx, E.cy + 260]].find(([x, y]) => !E.blocked(x, y, 70) && !E.blocked(x - 90, y, 40)) || [E.cx + 40, E.cy + 210];
+    dummy.x = spot[0]; dummy.y = spot[1];
+    this.local.reset(); this.renderer.resetRound(); this.acc = 0; this.roundStats = { powers: 0, hurt: false, tl: [] };
+    this.tutorial = { step: 0, thenPlay, moved: 0, lx: me.x, ly: me.y, picks: 0, done: false, t: 0 };
+    this.state = 'playing'; E.state = 'playing'; this.ui.show(null); this.ui.showSkip(false);
+    this.music.play(null); this.music.play('match');
+    this.renderer.showBanner('EĞİTİM', '#ffd23f', '1 dakikada öğren');
+    this.tutStep(0);
+  }
+  tutStep(n) {
+    const T = this.tutorial; if (!T) return; T.step = n; T.t = 0;
+    const touch = this.local.touchUsed || this.renderer.isTouch, E = this.engine;
+    const txt = [
+      touch ? 'Ekranın <em>sol yarısına</em> dokun ve sürükle: <em>koş!</em>' : '<em>WASD</em> ya da <em>yön tuşlarıyla</em> koş!',
+      '<em>Kristalleri</em> topla. Art arda alırsan <em>SERİ</em> bonusu!',
+      (touch ? '<em>DASH</em> düğmesine bas' : '<em>SPACE</em> tuşuna bas') + ' ve <em>KUKLA</em>\'ya çarp: ganimeti saçılır, sen kaparsın!',
+      'Portal açıldı! Ganimetinle <em>portala gir</em>. Dışarıda kalan her şey yanar!',
+    ][n];
+    const box = this.ui.$('tut'); box.classList.remove('hidden', 'done');
+    this.ui.$('tutStep').textContent = (n + 1) + '/4'; this.ui.$('tutText').innerHTML = txt;
+    box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+    if (n === 2) { const k = E.players[1]; k.carried = 120; k.invuln = 0; }
+    if (n === 3) { E.time = Math.min(E.time, E.portalTime + 0.05); }
+    this.renderer.guide = n === 2 ? E.players[1] : null;
+  }
+  tutTick(dt) {
+    const T = this.tutorial, E = this.engine; if (!T || T.done) return;
+    T.t += dt;
+    const me = E.players[0];
+    if (T.step < 3) E.time = Math.max(E.time, 40); // süre işlemesin
+    else E.time = Math.max(E.time, 6);
+    if (T.step === 0) { T.moved += Math.hypot(me.x - T.lx, me.y - T.ly); T.lx = me.x; T.ly = me.y; if (T.moved > 220) this.tutNext(); }
+    const k = E.players[1]; if (k && !k.escaped) { k.vx *= 0.9; k.vy *= 0.9; }
+  }
+  tutEvent(ev) {
+    const T = this.tutorial; if (!T || T.done) return;
+    if (T.step === 1 && ev.type === 'pickup' && ev.pid === 0 && ++T.picks >= 4) this.tutNext();
+    if (T.step === 2 && ev.type === 'hit' && ev.att === 0) this.tutNext();
+    if (T.step === 3 && ev.type === 'escape' && ev.pid === 0) {
+      T.done = true; const box = this.ui.$('tut'); box.classList.add('done');
+      this.ui.$('tutStep').textContent = '✓'; this.ui.$('tutText').innerHTML = 'Harika! Artık <em>gerçek tura</em> hazırsın.';
+      this.renderer.showBanner('EĞİTİM TAMAM!', '#3dff8f', '+$100 hediye');
+      setTimeout(() => this.endTutorial(false), 2200);
+    }
+  }
+  tutNext() { const T = this.tutorial, nx = T.step + 1; this.audio.buy(); vib(20); this.renderer.showBanner('✓', '#3dff8f'); T.step = 9; setTimeout(() => { if (this.tutorial === T && !T.done) this.tutStep(nx); }, 450); }
+  endTutorial(skipped) {
+    const T = this.tutorial; if (!T) return;
+    this.tutorial = null; this.renderer.guide = null; this.ui.$('tut').classList.add('hidden');
+    const first = !Store.data.settings.tutDone;
+    Store.update(d => { d.settings.tutDone = true; if (!skipped && first) d.bank += 100; });
+    if (!skipped && first) this.ui.toast('🎁 Eğitim ödülü: +$100');
+    if (T.thenPlay) this.startRound(); else this.openMenu(true);
+  }
+  /** Kayıttaki ayarları sese, görüntüye ve kontrollere uygular. */
+  applySettings() {
+    const S = Store.data.settings, R = this.renderer;
+    this.audio.setSfxVolume(S.sfx); this.music.setVolume(S.music);
+    R.noShake = !S.shake;
+    if (S.quality === 'high') R.quality = 2; else if (S.quality === 'low') R.quality = 0; else if (R.qualityMode !== 'auto') R.quality = 2;
+    R.qualityMode = S.quality;
+    if (R.lefty !== (S.hand === 'left')) { R.lefty = S.hand === 'left'; R.resize(); }
+  }
+  openSettings(from) {
+    this.setFrom = from;
+    if (from === 'pause') this.ui.showPause(false);
+    this.state = 'settings'; this.ui.show('settings'); this.ui.renderSettings();
+  }
+  closeSettings() {
+    if (this.setFrom === 'pause') { this.ui.show(null); this.state = this.pausedOnline ? this.pauseFrom : 'paused'; this.ui.showPause(true, this.pausedOnline); }
+    else this.openMenu(false);
+  }
+  /** Duraklat: tek başına oyunda zaman durur; online'da yalnızca menü açılır (maç sürer). */
+  pause() {
+    const st = this.state; if (st !== 'playing' && st !== 'countdown') return;
+    this.pauseFrom = st; this.pausedOnline = this.mode !== 'solo';
+    if (!this.pausedOnline) { this.state = 'paused'; this.music.fade && this.music.fade(this.music.vol * 0.35, 0.2); }
+    this.local.joy.active = false; this.local.keys.clear(); this.ui.showPause(true, this.pausedOnline);
+  }
+  resume() {
+    this.ui.showPause(false);
+    if (this.state === 'paused' || this.state === 'settings') { this.state = this.pauseFrom || 'playing'; this.last = performance.now(); this.acc = 0; this.music.setVolume(Store.data.settings.music); }
+  }
+  restartFromPause() { this.ui.showPause(false); if (this.mode === 'solo' && !this.challenge && !this.tutorial) this.startRound(); else this.resume(); }
+  quitFromPause() {
+    this.ui.showPause(false);
+    const ch = this.challenge;
+    if (ch && this.mode === 'solo') Store.update(d => { if (!(d.chal && d.chal.day === ch.day)) d.chal = { day: ch.day, num: ch.num, score: 0, safe: false, stars: 0, hits: 0, tl: '', arenaName: ch.arena.name, modeName: ch.mode.name, forfeit: true }; });
+    this.challenge = null; this.tutorial = null;
+    if (this.mode !== 'solo') { this.leaveNet(); }
+    this.openMenu(true);
+  }
   openShop() { this.state = 'shop'; this.ui.show('shop'); this.ui.renderShop(); }
   openLevels() { this.state = 'levels'; this.ui.show('levels'); this.ui.renderLevels(); }
   openChallenge() { this.challengePar(challengeOf()); this.state = 'challenge'; this.ui.show('challenge'); this.ui.renderChallenge(); }
   openModes() { this.state = 'modes'; this.ui.show('modes'); this.ui.renderModes(); }
   openRewards(tab) { Store.update(d => Progress.ensure(d)); this.ui.rewardsTab = tab || 'missions'; this.state = 'rewards'; this.ui.show('rewards'); this.ui.renderRewards(); }
   toggleSound() { Store.update(d => { d.muted = !d.muted; }); this.audio.setMuted(Store.data.muted); this.ui.updateSound(); if (!Store.data.muted) this.audio.click(); }
-  isDemo() { return this.state === 'menu' || this.state === 'shop' || this.state === 'levels' || this.state === 'online' || this.state === 'modes' || this.state === 'rewards' || this.state === 'challenge'; }
+  isDemo() { return this.state === 'menu' || this.state === 'shop' || this.state === 'levels' || this.state === 'online' || this.state === 'modes' || this.state === 'rewards' || this.state === 'challenge' || (this.state === 'settings' && this.setFrom !== 'pause'); }
   simulate(dt, quiet) {
     const e = this.engine;
     if (e.hitStop > 0) { e.hitStop -= dt; return; }
@@ -5370,20 +5852,22 @@ class Game {
   drainEvents(quiet) {
     const evs = this.engine.events; if (!evs.length) return;
     this.engine.events = [];
-    for (const ev of evs) { this.renderer.onEvent(ev, quiet); if (!quiet) this.feedback(ev); }
+    for (const ev of evs) { this.renderer.onEvent(ev, quiet); if (!quiet) { this.feedback(ev); if (this.tutorial) this.tutEvent(ev); } }
     if (!quiet && this.mode === 'host' && this.net && this.net.inMatch) this.net.outbox.push(...evs);
   }
   feedback(ev) {
     const A = this.audio, P = this.engine.players, isMe = id => id != null && P[id] && P[id].isLocal;
     switch (ev.type) {
-      case 'pickup': if (isMe(ev.pid)) { A.crystal(ev.big); this.mark('c'); } break;
+      case 'pickup': if (isMe(ev.pid)) { A.crystal(ev.big, ev.combo); this.mark('c'); if (ev.combo >= 4) vib(10); } break;
+      case 'leader': if (isMe(ev.pid)) { A.sting('target'); vib([15, 40, 15]); } break;
       case 'coin': if (isMe(ev.pid)) A.coin(); break;
       case 'dash': if (isMe(ev.pid)) { A.dash(1); vib(12); } else A.dash(0.25); break;
-      case 'hit': { const me = isMe(ev.att) || isMe(ev.vic); A.hit(me ? 1 : 0.4); if (isMe(ev.vic)) { vib([45, 30, 45]); if (ev.amount > 0) this.mark('x'); } else if (isMe(ev.att)) { vib(35); this.mark('h'); } break; }
+      case 'hit': { const me = isMe(ev.att) || isMe(ev.vic); A.hit(me ? 1 : 0.4);
+        if (isMe(ev.att) && !ev.clash) { if (ev.revenge) A.sting('revenge'); else if (ev.lead) A.sting('lead'); else if (ev.multi >= 2) A.sting('multi'); } if (isMe(ev.vic)) { vib([45, 30, 45]); if (ev.amount > 0) this.mark('x'); } else if (isMe(ev.att)) { vib(35); this.mark('h'); } break; }
       case 'laserWarn': A.laserWarn(); break;
       case 'laserOn': A.laserOn(); break;
       case 'laserHit': A.laserHit(isMe(ev.pid) ? 1 : 0.4); if (isMe(ev.pid)) { vib(60); if (this.roundStats && ev.amount > 0) { this.roundStats.hurt = true; this.mark('x'); } } break;
-      case 'portalOpen': A.portalOpen(); vib([30, 60, 30]); break;
+      case 'portalOpen': A.portalOpen(); vib([30, 60, 30]); this.music.setLevel(1); break;
       case 'ventOn': {
         if (this.time - (this._fireT || 0) < 0.25) break; this._fireT = this.time;
         const me = P.find(p => p.isLocal), near = me && !me.escaped && Math.hypot(me.x - ev.x, me.y - ev.y) < 260;
@@ -5400,10 +5884,15 @@ class Game {
       case 'crownTake': A.crown(true); if (isMe(ev.pid)) vib([20, 30, 20]); break;
       case 'crownDrop': A.crown(false); break;
       case 'crownPay': if (isMe(ev.pid)) A.pay(); break;
-      case 'escape': if (isMe(ev.pid)) { this.mark('e'); A.escape(); vib([40, 40, 90]); if (this.mode === 'solo') this.ui.showSkip(true); } else A.botEscape(); break;
-      case 'second': if (ev.t <= 10 && ev.t > 0) A.heartbeat(ev.t); break;
+      case 'escape': if (isMe(ev.pid)) { this.mark('e'); A.escape(); if (ev.clutch) A.sting('clutch'); vib([40, 40, 90]); if (this.mode === 'solo' && !this.tutorial) this.ui.showSkip(true); } else A.botEscape(); break;
+      case 'second': {
+        const E = this.engine; if (ev.t <= 10 && ev.t > 0) A.heartbeat(ev.t);
+        if (E.crown && ev.t <= E.roundTime / 2) this.music.setLevel(1);
+        if (ev.t <= 10 && (E.portal.open || E.crown)) this.music.setLevel(2);
+        break;
+      }
       case 'burn': if (isMe(ev.pid) && ev.amount > 0) A.burn(); break;
-      case 'end': { const me = P.find(p => p.isLocal), safe = !!(me && (me.escaped || me.kept)); A.timeUp(!safe); if (!safe) vib([80, 50, 120]); this.ui.showSkip(false); break; }
+      case 'end': { const me = P.find(p => p.isLocal), safe = !!(me && (me.escaped || me.kept)); A.timeUp(!safe); this.music.play(null); this.music.outro(safe); if (!safe) vib([80, 50, 120]); this.ui.showSkip(false); break; }
     }
   }
   skipToEnd() {
@@ -5411,7 +5900,7 @@ class Game {
     const e = this.engine; let guard = 0;
     while (e.state === 'playing' && guard < 6000) { e.hitStop = 0; e.step(CFG.STEP); guard++; this.drainEvents(true); }
     this.renderer.clearFx(); this.renderer.showBanner('SÜRE DOLDU', '#ffd23f', 'Portal kapandı');
-    this.audio.timeUp(false);
+    this.audio.timeUp(false); this.music.play(null);
     this.state = 'ending'; this.endTimer = 1.1; this.ui.showSkip(false);
   }
   frame(ts) {
@@ -5433,17 +5922,20 @@ class Game {
         this.state = 'playing'; if (this.mode !== 'client') this.engine.state = 'playing'; this.local.dashQ = false; this.acc = 0;
         this.audio.go(); this.renderer.showBanner('KAP!', '#ffd23f', 'Topla • Çarp • Kaç'); vib(25);
       }
-    } else if (st === 'playing') {
+    } else if (st === 'paused' || (st === 'settings' && this.setFrom === 'pause' && !this.pausedOnline)) {
+      // zaman durdu: yalnızca çizim
+    } else if (st === 'playing' || (st === 'settings' && this.setFrom === 'pause' && this.pausedOnline)) {
       if (this.mode === 'client') { this.net.tick(dt); smoothMirror(this.engine, dt); }
       else {
         this.simulate(dt, false);
+        if (this.tutorial) this.tutTick(dt);
         if (this.mode === 'host') this.net.tick(dt);
         if (this.engine.state === 'ended') { this.state = 'ending'; this.endTimer = 1.9; this.ui.showSkip(false); }
       }
     } else if (st === 'ending') {
       if (this.mode === 'client') smoothMirror(this.engine, dt); else if (this.mode === 'host') this.net.tick(dt);
       this.endTimer -= dt;
-      if (this.endTimer <= 0) { this.state = 'results'; this.ui.showResults(); }
+      if (this.endTimer <= 0) { this.state = 'results'; this.ui.showResults(); setTimeout(() => { if (this.state === 'results') this.music.play('menu'); }, 1400); }
     }
     this.ui.tick(dt);
     this.renderer.update(dt);

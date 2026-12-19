@@ -2,7 +2,7 @@
 
 45 saniyelik, yatay oynanan, izometrik 2.5D refleks ve risk-ödül (extraction) odaklı mobil web oyunu.
 Kristal topla, rakiplere dash at, son 15 saniyede açılan daralan portala yetiş — dışarıda kalanın ganimeti yanar.
-Harici kütüphane, görsel ya da ses dosyası yoktur: tüm grafik prosedürel Canvas 2D, tüm sesler Web Audio API.
+Harici kütüphane ya da ses dosyası yoktur: çizim Canvas 2D (zemin, kart ve ikon görselleri `art/` klasöründe), tüm ses efektleri ve müzik Web Audio API ile kodla üretilir.
 
 ## Bölümler
 | # | Arena | Tehlike | Ganimet | Kilit |
@@ -15,6 +15,23 @@ Harici kütüphane, görsel ya da ses dosyası yoktur: tüm grafik prosedürel C
 | 6 | Pres Fabrikası | İleri geri kayan pres blokları + inen hidrolik damgalar | ×2.2 | Langırt Salonu'ndan $280+ ile kaç |
 | 7 | Kum Fırtınası | Yavaşlatan bataklık kumu + arenada gezen iki kum hortumu | ×2.4 | Pres Fabrikası'ndan $300+ ile kaç |
 | 8 | Elektrik Santrali | Sırayla elektriklenen dört şerit | ×2.6 | Kum Fırtınası'ndan $320+ ile kaç |
+
+## Oynanış derinliği
+- **Seri (kombo):** Kristalleri 2,2 sn içinde art arda topla; her ek kristal %10 daha değerli (×6'da +%50). Vurulunca seri sıfırlanır. Sol üstte SERİ göstergesi.
+- **İntikam:** Seni vuran oyuncunun üstünde 8 sn boyunca **İNTİKAM** etiketi çıkar. O süre içinde onu vurursan normalden %15 fazla ganimet saçar. İntikama karşı intikam yoktur (zincir oluşmaz).
+- **Hedef (lider):** $150+ taşıyan en zengin oyuncunun başında nişangâh belirir. Hedefi vurmak %10 fazla saçtırır; hedef sen olunca herkes peşine düşer.
+- **Çifte vuruş** (tek dash'ta iki kurban) ve **son saniye kaçışı** (son 2,5 sn) duyurulur.
+- **Olay akışı:** Sağ üstte kim kimi vurdu, kim kaçtı; önemli anlar büyük duyuru yazısıyla ve kısa müzikal vurgularla gelir.
+- Botlar yeni kuralları bilir: avcı hedefi kovalar, vurulan botlar fırsat bulursa intikam peşine düşer.
+- Sonuç ekranında turun öne çıkanları (en uzun seri, intikam, hedef, BAM, son saniye, tertemiz kaçış). Yeni görevler ve 4 yeni başarım.
+
+## Müzik
+Kodla çalınan dinamik müzik: menüde sakin synthwave; maçta davul + bas, portal açılınca arpej ve clap katmanı, son 10 saniyede tempo 124 → 138 BPM ve gerilim akorları. Tur sonunda kazanınca/kaybedince kısa kapanış.
+
+## Ayarlar, duraklatma, eğitim
+- **Ayarlar** (menüde dişli simgesi): müzik ve efekt seviyesi, titreşim, ekran sarsıntısı, grafik kalitesi (otomatik/yüksek/düşük), bot zorluğu (kolay/normal/zor), joystick tarafı (sol el modu), eğitimi tekrar oynama. Günün meydan okuması herkes için NORMAL zorluktadır.
+- **Duraklatma:** Oyun içinde sağ üstteki ⏸ ya da Esc/P. Tek başına oyunda zaman durur; uygulama arka plana alınınca otomatik duraklar. Online'da menü açılır ama maç sürer. Meydan okumadan çıkmak deneme hakkını yakar.
+- **Eğitim:** İlk kez OYNA'ya basan oyuncu 4 adımlık etkileşimli eğitimle başlar (koş → kristal ve seri → kuklaya dash → portal). Atlanabilir; bitirene $100. Daha önce oynamış oyunculara gösterilmez.
 
 ## Açılış ve logo
 Oyun açılırken amblem (`icons/emblem.webp`) dönerek büyür, arkasında ışık halkaları patlar ve üzerinden parıltı geçer. Amblem menüde de yer alır. Ardından logo gelir; **dokununca** (ses de açılır) menüye geçilir. Uygulama ikonları aynı amblemden üretilir.
@@ -36,7 +53,7 @@ Hepsi cihazda saklanır (sunucu gerekmez).
 - **Günlük giriş serisi:** 7 günlük ödül takvimi ($50 → $300); 7. gün **Seri Ustası** kostümü. Bir gün kaçırılırsa seri baştan başlar.
 - **Günlük görevler:** Her gün 3 yeni görev (tarihten türetildiği için o gün herkesin görevleri aynı). Üçü de alınınca bonus sandık. Ayrıca bir **haftalık görev**.
 - **Sezon Yolu:** Her tur XP kazandırır (katılım, kaçış, ganimet, BAM, galibiyet). 30 seviye; ödüller para, 6 özel kostüm (Siber Kurt, Lav Avcısı, Buz Hayaleti, Taç Prensi, Langırt Yıldızı, Son Çıkış Efsanesi) ve 6 özel iz. Bu öğeler mağazada satılmaz, kazanılır.
-- **Başarımlar:** 17 rozet (ilk kaçış, 150 BAM, tek turda $1.500, tüm bölümler, 7 gün seri, 30. seviye…), her biri para ödüllü.
+- **Başarımlar:** 23 rozet (ilk kaçış, 150 BAM, tek turda $1.500, tüm bölümler, 7 gün seri, 30. seviye…), her biri para ödüllü.
 - Menüde seviye rozeti ve günlük görev paneli; alınmayı bekleyen ödül varsa **ÖDÜL** düğmesinde kırmızı nokta. Sonuç ekranında kazanılan XP, seviye atlama ve tamamlanan görevler görünür.
 
 ## Günün Meydan Okuması
