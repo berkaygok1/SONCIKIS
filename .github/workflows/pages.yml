@@ -1,0 +1,49 @@
+name: GitHub Pages'e yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Yeni bir push sıraya girer ama yayında olan dağıtımı yarıda kesmez.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # Yalnızca oyunun kendi dosyaları yayınlanır (README, iş akışları vb. değil).
+      - name: Site dosyalarını topla
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js .nojekyll _site/
+          cp -r icons art _site/
+      # Kopyalama listesi bilinçli olarak dar tutuluyor (README, api/ vb. yayınlanmasın).
+      # Oyunun başvurduğu bir dosya listede yoksa yayın sessizce bozulmasın, iş akışı dursun.
+      - name: Eksik dosya denetimi
+        run: |
+          refs=$( { grep -oE '(src|href)="[^"#?]+"' _site/index.html | sed -E 's/^(src|href)="//; s/"$//';
+                    grep -oE '"src": *"[^"]+"' _site/manifest.webmanifest | sed -E 's/.*"([^"]+)"$/\1/';
+                    grep -oE "'\./[^']+'" _site/sw.js | tr -d "'"; } | grep -vE '^(https?:|data:|mailto:|/|#)' | sort -u )
+          missing=0
+          for f in $refs; do
+            [ -e "_site/$f" ] || { echo "::error::'$f' oyunda kullanılıyor ama _site'a kopyalanmadı (pages.yml listesine ekle)"; missing=1; }
+          done
+          exit $missing
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
